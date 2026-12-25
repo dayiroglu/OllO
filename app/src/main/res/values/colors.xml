@@ -1,0 +1,7 @@
+<resources>
+    <color name="background">#101216</color>
+    <color name="text">#F2F3F5</color>
+    <color name="muted">#8A9099</color>
+    <color name="orange">#FF7A1A</color>
+    <color name="ic_launcher_background">#101216</color>
+</resources>
