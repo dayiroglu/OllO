@@ -1,0 +1,47 @@
+package com.dayiroglu.ollo
+
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.util.AttributeSet
+import android.view.View
+
+class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
+    /** Speed in km/h, or null while unknown. */
+    var speed: Int? = null
+        set(value) {
+            field = value
+            invalidate()
+        }
+
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
+
+    override fun onDraw(canvas: Canvas) {
+        // Drawn on a 290 x 290 grid.
+        canvas.scale(width / 290f, height / 290f)
+        paint.style = Paint.Style.STROKE
+        paint.strokeCap = Paint.Cap.ROUND
+        paint.color = Color.parseColor("#2C2D33")
+        paint.strokeWidth = 18f
+        canvas.drawArc(11f, 11f, 279f, 279f, 135f, 270f, false, paint)
+
+        paint.color = Color.parseColor("#8A8B90")
+        paint.strokeWidth = 2.5f
+        paint.strokeCap = Paint.Cap.BUTT
+        for (i in 0..10) {
+            canvas.save()
+            canvas.rotate(135f + i * 27f, 145f, 145f)
+            canvas.drawLine(235f, 145f, 253f, 145f, paint)
+            canvas.restore()
+        }
+
+        paint.style = Paint.Style.FILL
+        paint.color = Color.parseColor("#F2F3F5")
+        paint.textSize = 62f
+        canvas.drawText(speed?.toString() ?: "--", 145f, 158f, paint)
+        paint.color = Color.parseColor("#8A9099")
+        paint.textSize = 24f
+        canvas.drawText("KM/H", 145f, 203f, paint)
+    }
+}

@@ -1,70 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/background"
-    android:orientation="horizontal"
-    android:padding="8dp">
-
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:layout_margin="8dp"
-        android:background="@drawable/panel"
-        android:gravity="center"
-        android:orientation="vertical">
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="--"
-            android:textColor="@color/text"
-            android:textSize="64sp" />
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="km/h"
-            android:textColor="@color/orange"
-            android:textSize="20sp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:layout_margin="8dp"
-        android:background="@drawable/panel"
-        android:gravity="center"
-        android:orientation="vertical">
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/media"
-            android:textColor="@color/muted"
-            android:textSize="18sp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:layout_margin="8dp"
-        android:background="@drawable/panel"
-        android:gravity="center"
-        android:orientation="vertical">
-        <TextClock
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:format12Hour="HH:mm"
-            android:format24Hour="HH:mm"
-            android:textColor="@color/text"
-            android:textSize="56sp" />
-        <TextClock
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:format12Hour="d MMMM, EEEE"
-            android:format24Hour="d MMMM, EEEE"
-            android:textColor="@color/muted"
-            android:textSize="18sp" />
-    </LinearLayout>
+<com.dayiroglu.ollo.ScaleLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/background">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal">
+<LinearLayout android:layout_width="89dp" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_horizontal" android:paddingTop="10dp">
+<ImageButton android:layout_width="43dp" android:layout_height="43dp" android:id="@+id/btn_nav" android:src="@drawable/ic_nav" android:background="@drawable/round_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_nav"  />
+<LinearLayout android:layout_width="65dp" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:background="@drawable/side_bar" android:paddingTop="12dp" android:paddingBottom="3dp" android:layout_marginTop="9dp">
+<ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_calendar" android:src="@drawable/ic_calendar" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_calendar" android:layout_marginBottom="9dp" />
+<ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_music" android:src="@drawable/ic_music" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_music" android:layout_marginBottom="9dp" />
+<ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_radio" android:src="@drawable/ic_radio" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_radio" android:layout_marginBottom="9dp" />
+<ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_phone" android:src="@drawable/ic_phone" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_phone" android:layout_marginBottom="9dp" />
+<ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_fuel" android:src="@drawable/ic_fuel" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_fuel" android:layout_marginBottom="9dp" />
+<ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_map" android:src="@drawable/ic_map" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_map" android:layout_marginBottom="9dp" />
+<ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_web" android:src="@drawable/ic_globe" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_web" android:layout_marginBottom="9dp" />
+<ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_apps" android:src="@drawable/ic_apps" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_apps" android:layout_marginBottom="9dp" />
 </LinearLayout>
+<ImageButton android:layout_width="43dp" android:layout_height="43dp" android:id="@+id/btn_theme" android:src="@drawable/ic_sun" android:background="@drawable/round_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_theme" android:layout_marginTop="9dp" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="41dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingEnd="8dp">
+<TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="h:mm" android:format24Hour="HH:mm" android:textSize="17sp" android:textColor="@color/text" android:includeFontPadding="false" android:textStyle="bold" android:layout_marginStart="44dp" />
+<TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="EEEE, d MMMM" android:format24Hour="EEEE, d MMMM" android:textSize="12sp" android:textColor="@color/muted" android:includeFontPadding="false" android:layout_marginStart="9dp" />
+<Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+<ImageButton android:layout_width="32dp" android:layout_height="32dp" android:id="@+id/btn_wifi" android:src="@drawable/ic_wifi" android:background="@drawable/round_button" android:padding="7dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_wifi" android:layout_marginStart="3dp" />
+<ImageButton android:layout_width="32dp" android:layout_height="32dp" android:id="@+id/btn_bluetooth" android:src="@drawable/ic_bluetooth" android:background="@drawable/round_button" android:padding="7dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_bluetooth" android:layout_marginStart="3dp" />
+<ImageButton android:layout_width="32dp" android:layout_height="32dp" android:id="@+id/btn_voice" android:src="@drawable/ic_mic" android:background="@drawable/round_button" android:padding="7dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_voice" android:layout_marginStart="3dp" />
+<ImageButton android:layout_width="32dp" android:layout_height="32dp" android:id="@+id/btn_settings" android:src="@drawable/ic_gear" android:background="@drawable/round_button" android:padding="7dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_settings" android:layout_marginStart="3dp" />
+</LinearLayout>
+<FrameLayout android:layout_width="match_parent" android:layout_height="363dp" android:background="@drawable/cluster_outer" android:layout_marginEnd="12dp">
+<View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/cluster_inner" android:layout_margin="18dp" />
+<com.dayiroglu.ollo.SpeedGaugeView android:layout_width="290dp" android:layout_height="290dp" android:layout_gravity="start|center_vertical" android:layout_marginStart="37dp" />
+<LinearLayout android:layout_width="288dp" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:layout_gravity="center">
+<TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="EEEE" android:format24Hour="EEEE" android:textSize="13sp" android:textColor="@color/muted" android:includeFontPadding="false"  />
+<TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="d MMMM" android:format24Hour="d MMMM" android:textSize="24sp" android:textColor="@color/text" android:includeFontPadding="false" android:layout_marginTop="4dp" />
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="↑ --:--" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false" android:layout_marginStart="8dp" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="↓ --:--" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false" android:layout_marginStart="8dp" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+<LinearLayout android:layout_width="0dp" android:layout_height="30dp" android:orientation="horizontal" android:gravity="center" android:background="@drawable/chip" android:layout_weight="1">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--°" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false"  />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/weather" android:textSize="10sp" android:textColor="@color/muted" android:includeFontPadding="false" android:layout_marginStart="6dp" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="30dp" android:orientation="horizontal" android:gravity="center" android:background="@drawable/chip" android:layout_weight="1" android:layout_marginStart="6dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false"  />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/range" android:textSize="10sp" android:textColor="@color/muted" android:includeFontPadding="false" android:layout_marginStart="6dp" />
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="30dp" android:orientation="horizontal" android:gravity="center" android:background="@drawable/chip" android:layout_marginTop="6dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 km · 0:00" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false"  />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/today" android:textSize="10sp" android:textColor="@color/muted" android:includeFontPadding="false" android:layout_marginStart="6dp" />
+</LinearLayout>
+</LinearLayout>
+<com.dayiroglu.ollo.AnalogClockView android:layout_width="302dp" android:layout_height="302dp" android:layout_gravity="end|center_vertical" android:layout_marginEnd="31dp" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="● ○ ○ ○ ○ ○ ○" android:textSize="9sp" android:textColor="@color/muted" android:includeFontPadding="false" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="20dp" />
+</FrameLayout>
+<Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1" />
+<FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingEnd="11dp" android:layout_marginBottom="10dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="113dp" android:orientation="horizontal">
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/panel" android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingTop="12dp" android:layout_weight="454" >
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/maintenance" android:textSize="12sp" android:textColor="@color/text" android:includeFontPadding="false" android:textStyle="bold" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="12dp">
+<View android:layout_width="3dp" android:layout_height="24dp" android:background="@drawable/stripe_blue" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/insurance" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false" android:layout_weight="1" android:maxLines="1" android:ellipsize="end" android:layout_marginStart="10dp" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textSize="12sp" android:textColor="@color/muted" android:includeFontPadding="false"  />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="12dp">
+<View android:layout_width="3dp" android:layout_height="24dp" android:background="@drawable/stripe_green" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/inspection" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false" android:layout_weight="1" android:maxLines="1" android:ellipsize="end" android:layout_marginStart="10dp" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textSize="12sp" android:textColor="@color/muted" android:includeFontPadding="false"  />
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/panel" android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingTop="12dp" android:layout_weight="512" android:layout_marginStart="13dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/weather" android:textSize="12sp" android:textColor="@color/muted" android:includeFontPadding="false"  />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--°" android:textSize="40sp" android:textColor="@color/text" android:includeFontPadding="false" android:layout_marginTop="8dp" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--° / --°" android:textSize="11sp" android:textColor="@color/muted" android:includeFontPadding="false" android:layout_marginTop="4dp" />
+</LinearLayout>
+</LinearLayout>
+</FrameLayout>
+</LinearLayout>
+</LinearLayout>
+</com.dayiroglu.ollo.ScaleLayout>

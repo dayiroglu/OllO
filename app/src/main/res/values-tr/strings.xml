@@ -1,4 +1,25 @@
 <resources>
     <string name="app_name">OllO</string>
-    <string name="media">Müzik</string>
+    <string name="weather">Hava durumu</string>
+    <string name="range">Menzil</string>
+    <string name="today">Bugün</string>
+    <string name="maintenance">Bakımlar</string>
+    <string name="insurance">Zorunlu trafik sigortası</string>
+    <string name="inspection">Araç muayenesi</string>
+    <string name="coming_soon">Yakında</string>
+    <string name="not_found">Uygun uygulama bulunamadı</string>
+    <string name="btn_nav">Navigasyon</string>
+    <string name="btn_calendar">Takvim</string>
+    <string name="btn_music">Müzik</string>
+    <string name="btn_radio">Radyo</string>
+    <string name="btn_phone">Telefon</string>
+    <string name="btn_fuel">Yakıt</string>
+    <string name="btn_map">Harita</string>
+    <string name="btn_web">Tarayıcı</string>
+    <string name="btn_apps">Tüm uygulamalar</string>
+    <string name="btn_theme">Tema</string>
+    <string name="btn_wifi">Wi-Fi</string>
+    <string name="btn_bluetooth">Bluetooth</string>
+    <string name="btn_voice">Sesli komut</string>
+    <string name="btn_settings">Ayarlar</string>
 </resources>

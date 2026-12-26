@@ -1,14 +1,56 @@
 package com.dayiroglu.ollo
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.view.View
+import android.widget.Toast
 
 class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        open(R.id.btn_nav, Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0")))
+        open(R.id.btn_calendar, category(Intent.CATEGORY_APP_CALENDAR))
+        open(R.id.btn_music, category(Intent.CATEGORY_APP_MUSIC))
+        open(R.id.btn_phone, Intent(Intent.ACTION_DIAL))
+        open(R.id.btn_map, category(Intent.CATEGORY_APP_MAPS))
+        open(R.id.btn_web, category(Intent.CATEGORY_APP_BROWSER))
+        open(R.id.btn_apps, Intent(this, AppsActivity::class.java))
+        open(R.id.btn_wifi, Intent(Settings.ACTION_WIFI_SETTINGS))
+        open(R.id.btn_bluetooth, Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+        open(R.id.btn_voice, Intent(Intent.ACTION_VOICE_COMMAND))
+        open(R.id.btn_settings, Intent(Settings.ACTION_SETTINGS))
+
+        // Not built yet. The top bar has no theme button in portrait, so ids are looked up safely.
+        for (id in intArrayOf(R.id.btn_radio, R.id.btn_fuel, R.id.btn_theme)) {
+            findViewById<View>(id)?.setOnClickListener { toast(R.string.coming_soon) }
+        }
     }
+
+    private fun category(name: String) = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, name)
+
+    private fun open(id: Int, intent: Intent) {
+        findViewById<View>(id)?.setOnClickListener {
+            try {
+                startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            } catch (e: ActivityNotFoundException) {
+                toast(R.string.not_found)
+            } catch (e: SecurityException) {
+                toast(R.string.not_found)
+            }
+        }
+    }
+
+    private fun toast(message: Int) = Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+
+    // A home screen has nowhere to go back to.
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() = Unit
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)

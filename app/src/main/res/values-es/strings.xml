@@ -1,4 +1,25 @@
 <resources>
     <string name="app_name">OllO</string>
-    <string name="media">Música</string>
+    <string name="weather">Tiempo</string>
+    <string name="range">Autonomía</string>
+    <string name="today">Hoy</string>
+    <string name="maintenance">Mantenimiento</string>
+    <string name="insurance">Seguro obligatorio</string>
+    <string name="inspection">Inspección del vehículo</string>
+    <string name="coming_soon">Próximamente</string>
+    <string name="not_found">No hay ninguna aplicación compatible</string>
+    <string name="btn_nav">Navegación</string>
+    <string name="btn_calendar">Calendario</string>
+    <string name="btn_music">Música</string>
+    <string name="btn_radio">Radio</string>
+    <string name="btn_phone">Teléfono</string>
+    <string name="btn_fuel">Combustible</string>
+    <string name="btn_map">Mapa</string>
+    <string name="btn_web">Navegador</string>
+    <string name="btn_apps">Todas las aplicaciones</string>
+    <string name="btn_theme">Tema</string>
+    <string name="btn_wifi">Wi-Fi</string>
+    <string name="btn_bluetooth">Bluetooth</string>
+    <string name="btn_voice">Voz</string>
+    <string name="btn_settings">Ajustes</string>
 </resources>

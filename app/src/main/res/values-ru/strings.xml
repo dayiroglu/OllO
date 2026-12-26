@@ -1,4 +1,25 @@
 <resources>
     <string name="app_name">OllO</string>
-    <string name="media">Музыка</string>
+    <string name="weather">Погода</string>
+    <string name="range">Запас хода</string>
+    <string name="today">Сегодня</string>
+    <string name="maintenance">Обслуживание</string>
+    <string name="insurance">Обязательная страховка</string>
+    <string name="inspection">Техосмотр</string>
+    <string name="coming_soon">Скоро</string>
+    <string name="not_found">Подходящее приложение не найдено</string>
+    <string name="btn_nav">Навигация</string>
+    <string name="btn_calendar">Календарь</string>
+    <string name="btn_music">Музыка</string>
+    <string name="btn_radio">Радио</string>
+    <string name="btn_phone">Телефон</string>
+    <string name="btn_fuel">Топливо</string>
+    <string name="btn_map">Карта</string>
+    <string name="btn_web">Браузер</string>
+    <string name="btn_apps">Все приложения</string>
+    <string name="btn_theme">Тема</string>
+    <string name="btn_wifi">Wi-Fi</string>
+    <string name="btn_bluetooth">Bluetooth</string>
+    <string name="btn_voice">Голос</string>
+    <string name="btn_settings">Настройки</string>
 </resources>

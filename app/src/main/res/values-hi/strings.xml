@@ -1,4 +1,25 @@
 <resources>
     <string name="app_name">OllO</string>
-    <string name="media">संगीत</string>
+    <string name="weather">मौसम</string>
+    <string name="range">रेंज</string>
+    <string name="today">आज</string>
+    <string name="maintenance">रखरखाव</string>
+    <string name="insurance">अनिवार्य वाहन बीमा</string>
+    <string name="inspection">वाहन जाँच</string>
+    <string name="coming_soon">जल्द आ रहा है</string>
+    <string name="not_found">कोई उपयुक्त ऐप नहीं मिला</string>
+    <string name="btn_nav">नेविगेशन</string>
+    <string name="btn_calendar">कैलेंडर</string>
+    <string name="btn_music">संगीत</string>
+    <string name="btn_radio">रेडियो</string>
+    <string name="btn_phone">फ़ोन</string>
+    <string name="btn_fuel">ईंधन</string>
+    <string name="btn_map">मानचित्र</string>
+    <string name="btn_web">ब्राउज़र</string>
+    <string name="btn_apps">सभी ऐप्स</string>
+    <string name="btn_theme">थीम</string>
+    <string name="btn_wifi">वाई-फ़ाई</string>
+    <string name="btn_bluetooth">ब्लूटूथ</string>
+    <string name="btn_voice">आवाज़</string>
+    <string name="btn_settings">सेटिंग्स</string>
 </resources>
