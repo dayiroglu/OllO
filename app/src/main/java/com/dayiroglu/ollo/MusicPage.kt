@@ -23,6 +23,7 @@ class MusicPage(private val activity: Activity) {
     private val title = activity.findViewById<TextView>(R.id.song_title)
     private val artist = activity.findViewById<TextView>(R.id.song_artist)
     private val disc = activity.findViewById<DiscView>(R.id.disc)
+    private val dial = activity.findViewById<DiscView?>(R.id.dial)
     private var allowed = false
 
     private val tick = object : Runnable {
@@ -33,11 +34,19 @@ class MusicPage(private val activity: Activity) {
     }
 
     init {
+        activity.findViewById<View>(R.id.music_middle).setOnClickListener { choosePlayer() }
         activity.findViewById<View>(R.id.music_prev).setOnClickListener { key(KeyEvent.KEYCODE_MEDIA_PREVIOUS) }
-        play.setOnClickListener { key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) }
+        play.setOnClickListener {
+            // With nothing to control yet, open the player the driver picked.
+            val chosen = chosenPlayer()
+            if (controller() == null && !audio.isMusicActive && chosen != null) launch(chosen)
+            else key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
+        }
         activity.findViewById<View>(R.id.music_next).setOnClickListener { key(KeyEvent.KEYCODE_MEDIA_NEXT) }
         activity.findViewById<View>(R.id.song).setOnClickListener {
-            if (!allowed) {
+            if (allowed) {
+                choosePlayer()
+            } else {
                 try {
                     activity.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
                 } catch (e: Exception) {
@@ -54,6 +63,43 @@ class MusicPage(private val activity: Activity) {
 
     fun stop() {
         play.removeCallbacks(tick)
+        disc.playing = false
+        dial?.playing = false
+    }
+
+    private fun prefs() = activity.getSharedPreferences(SettingsActivity.PREFS, Context.MODE_PRIVATE)
+
+    private fun chosenPlayer() = prefs().getString("player", null)
+
+    private fun launch(app: String) {
+        activity.packageManager.getLaunchIntentForPackage(app)?.let { activity.startActivity(it) }
+    }
+
+    /** Offers the installed music apps, or every app if [all]. */
+    private fun choosePlayer(all: Boolean = false) {
+        val manager = activity.packageManager
+        val players = manager.queryIntentServices(Intent("android.media.browse.MediaBrowserService"), 0)
+            .map { it.serviceInfo.packageName } +
+            manager.queryIntentActivities(
+                Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_MUSIC), 0
+            ).map { it.activityInfo.packageName }
+        val apps = manager
+            .queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
+            .map { it.activityInfo.packageName to it.loadLabel(manager).toString() }
+            .filter { it.first != activity.packageName && (all || it.first in players) }
+            .distinctBy { it.first }
+            .sortedBy { it.second.lowercase() }
+        if (apps.isEmpty() && !all) return choosePlayer(true)
+        val names = apps.map { it.second } +
+            if (all) emptyList() else listOf(activity.getString(R.string.btn_apps))
+        ListDialog.show(activity, R.string.choose_app, names) {
+            if (it == apps.size) {
+                choosePlayer(true)
+            } else {
+                prefs().edit().putString("player", apps[it].first).apply()
+                launch(apps[it].first)
+            }
+        }
     }
 
     private fun key(code: Int) {
@@ -85,5 +131,9 @@ class MusicPage(private val activity: Activity) {
             ?: data?.getBitmap(MediaMetadata.METADATA_KEY_ART)
         val playing = controller?.playbackState?.state == PlaybackState.STATE_PLAYING || audio.isMusicActive
         play.setImageResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play)
+        if (disc.playing != playing) {
+            disc.playing = playing
+            dial?.playing = playing
+        }
     }
 }

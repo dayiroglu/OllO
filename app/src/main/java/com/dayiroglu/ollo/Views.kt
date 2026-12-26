@@ -36,84 +36,120 @@ class DotsView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     }
 }
 
-/** Record with the cover art (view id disc) or the faint dial with ticks (view id dial). */
+/** Record with the cover art (view id disc) or the dial with sound bars (view id dial). */
 class DiscView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     var art: Bitmap? = null
         set(value) {
             if (field !== value) {
                 field = value
+                shader = value?.let { coverShader(it) }
                 invalidate()
             }
         }
+    var playing = false
+        set(value) {
+            field = value
+            lastFrame = 0L
+            invalidate()
+        }
+    private var shader: BitmapShader? = null
+    private var angle = 0f
+    private var lastFrame = 0L
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val note = context.getDrawable(R.drawable.ic_music)!!.mutate()
+
+    private fun coverShader(cover: Bitmap) = BitmapShader(cover, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
+        val scale = 178f / minOf(cover.width, cover.height)
+        setLocalMatrix(Matrix().apply {
+            setScale(scale, scale)
+            postTranslate(151 - cover.width * scale / 2, 151 - cover.height * scale / 2)
+        })
+    }
 
     override fun onDraw(canvas: Canvas) {
         // Drawn on a 302 x 302 grid.
         canvas.scale(width / 302f, height / 302f)
-        val dial = id == R.id.dial
-        val radius = if (dial) 125f else 149f
+        if (id == R.id.dial) drawDial(canvas) else drawRecord(canvas)
+        if (playing && isShown) postInvalidateDelayed(33)
+    }
+
+    private fun drawGrooves(canvas: Canvas, radius: Float, first: Float, step: Float) {
         paint.style = Paint.Style.FILL
         paint.color = Color.parseColor("#111215")
         canvas.drawCircle(151f, 151f, radius, paint)
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = 1f
         paint.color = Color.parseColor("#26272C")
-        var ring = if (dial) 52f else 94f
+        var ring = first
         while (ring < radius - 4) {
             canvas.drawCircle(151f, 151f, ring, paint)
-            ring += if (dial) 8f else 4f
+            ring += step
         }
         paint.strokeWidth = 7f
         paint.color = Color.parseColor("#33FFFFFF")
         val shine = radius - 15
         canvas.drawArc(151 - shine, 151 - shine, 151 + shine, 151 + shine, 205f, 38f, false, paint)
         canvas.drawArc(151 - shine, 151 - shine, 151 + shine, 151 + shine, 25f, 38f, false, paint)
+    }
 
-        if (dial) {
-            paint.strokeWidth = 4f
-            paint.strokeCap = Paint.Cap.ROUND
-            paint.color = Color.parseColor("#3A3B40")
-            for (i in 0..54) {
-                canvas.save()
-                canvas.rotate(135f + i * 5f, 151f, 151f)
-                val length = 12f + 6f * sin(i * 1.7f)
-                canvas.drawLine(285f, 151f, 285f + length, 151f, paint)
-                canvas.restore()
-            }
-            paint.strokeCap = Paint.Cap.BUTT
-        } else {
-            paint.strokeWidth = 2f
-            paint.color = Color.parseColor("#FF7A1A")
-            canvas.drawCircle(151f, 151f, 150f, paint)
-        }
+    private fun drawNote(canvas: Canvas, color: String) {
+        note.setTint(Color.parseColor(color))
+        note.setBounds(91, 89, 215, 213)
+        note.draw(canvas)
+    }
 
+    private fun drawRecord(canvas: Canvas) {
+        // One turn every eight seconds.
+        val now = android.os.SystemClock.uptimeMillis()
+        if (playing && lastFrame != 0L) angle = (angle + (now - lastFrame).coerceAtMost(100) * 0.045f) % 360
+        lastFrame = now
+
+        canvas.save()
+        canvas.rotate(angle, 151f, 151f)
+        drawGrooves(canvas, 149f, 94f, 4f)
         paint.style = Paint.Style.FILL
-        val cover = art
-        if (!dial && cover != null) {
-            val shader = BitmapShader(cover, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
-            val scale = 178f / minOf(cover.width, cover.height)
-            shader.setLocalMatrix(Matrix().apply {
-                setScale(scale, scale)
-                postTranslate(151 - cover.width * scale / 2, 151 - cover.height * scale / 2)
-            })
+        if (shader != null) {
             paint.shader = shader
             paint.color = Color.WHITE
             canvas.drawCircle(151f, 151f, 89f, paint)
             paint.shader = null
         } else {
-            if (!dial) {
-                paint.color = Color.parseColor("#3F2617")
-                canvas.drawCircle(151f, 151f, 89f, paint)
+            paint.color = Color.parseColor("#3F2617")
+            canvas.drawCircle(151f, 151f, 89f, paint)
+            drawNote(canvas, "#FF7A1A")
+        }
+        canvas.restore()
+
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = 2f
+        paint.color = Color.parseColor("#FF7A1A")
+        canvas.drawCircle(151f, 151f, 150f, paint)
+        paint.style = Paint.Style.FILL
+        paint.color = Color.parseColor("#111215")
+        canvas.drawCircle(151f, 151f, 8f, paint)
+    }
+
+    // The bars move with a pattern, not the real audio: that would need microphone permission.
+    private fun drawDial(canvas: Canvas) {
+        drawGrooves(canvas, 122f, 52f, 8f)
+        drawNote(canvas, "#2E2019")
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = 4f
+        paint.strokeCap = Paint.Cap.ROUND
+        paint.color = Color.parseColor(if (playing) "#FF7A1A" else "#3A3B40")
+        val time = android.os.SystemClock.uptimeMillis() / 1000.0
+        for (i in 0..54) {
+            val length = if (playing) {
+                4f + 15f * kotlin.math.abs(sin(time * 5 + i * 0.7) * sin(time * 2.3 + i * 0.31)).toFloat()
+            } else {
+                11f + 5f * sin(i * 1.7f)
             }
-            note.setTint(Color.parseColor(if (dial) "#2E2019" else "#FF7A1A"))
-            note.setBounds(91, 89, 215, 213)
-            note.draw(canvas)
+            canvas.save()
+            canvas.rotate(135f + i * 5f, 151f, 151f)
+            canvas.drawLine(280f, 151f, 280f + length, 151f, paint)
+            canvas.restore()
         }
-        if (!dial) {
-            paint.color = Color.parseColor("#111215")
-            canvas.drawCircle(151f, 151f, 8f, paint)
-        }
+        paint.strokeCap = Paint.Cap.BUTT
     }
 }
 

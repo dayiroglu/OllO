@@ -40,8 +40,12 @@ object RadioPlayer {
                 setWakeMode(context.applicationContext, PowerManager.PARTIAL_WAKE_LOCK)
                 setDataSource(target.url)
                 setOnPreparedListener {
-                    it.start()
-                    change(State.PLAYING)
+                    try {
+                        it.start()
+                        change(State.PLAYING)
+                    } catch (e: Exception) {
+                        change(State.ERROR)
+                    }
                 }
                 setOnErrorListener { _, _, _ ->
                     change(State.ERROR)
