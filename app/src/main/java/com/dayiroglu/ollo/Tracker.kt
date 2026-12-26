@@ -63,6 +63,7 @@ object Tracker : LocationListener {
                 rollOver(from)
                 val metres = last.distanceTo(location)
                 Car.addDistance(from, metres)
+                Car.addTime(from, elapsed)
                 val store = store(from)
                 store.edit()
                     .putFloat("meters", store.getFloat("meters", 0f) + metres)

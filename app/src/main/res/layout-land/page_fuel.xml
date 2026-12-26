@@ -1,14 +1,61 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="987dp" android:layout_height="354dp">
-    <FrameLayout android:layout_width="match_parent" android:layout_height="354dp" android:layout_gravity="center_vertical">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/fuel_use" android:textSize="10sp" android:textColor="@color/muted" android:layout_marginStart="88dp" android:layout_marginTop="48dp" />
-        <TextView android:id="@+id/fuel_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="— L/100 km" android:textSize="36sp" android:textColor="@color/text" android:layout_marginStart="88dp" android:layout_marginTop="66dp" android:textStyle="bold"/>
-        <TextView android:id="@+id/fuel_sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/no_fill" android:textSize="11sp" android:textColor="@color/muted" android:layout_marginStart="88dp" android:layout_marginTop="116dp" />
-        <TextView android:id="@+id/fuel_hint" android:layout_width="270dp" android:layout_height="30dp" android:includeFontPadding="false" android:gravity="center_vertical" android:paddingStart="12dp" android:background="@drawable/pill_dark" android:text="@string/fill_hint" android:textSize="11sp" android:textColor="@color/text" android:layout_marginStart="88dp" android:layout_marginTop="180dp"/>
-        <TextView android:id="@+id/add_fill" android:layout_width="153dp" android:layout_height="32dp" android:includeFontPadding="false" android:gravity="center" android:text="@string/add_fill" android:textSize="12sp" android:textColor="#231300" android:textStyle="bold" android:background="@drawable/pill_yellow" android:clickable="true" android:focusable="true" android:layout_marginStart="88dp" android:layout_marginTop="246dp"/>
-        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end" android:layout_gravity="end" android:layout_marginEnd="245dp" android:layout_marginTop="125dp">
-            <TextView android:id="@+id/since_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="—" android:textSize="34sp" android:textColor="@color/text" android:textStyle="bold"/>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/since_fill" android:textSize="12sp" android:textColor="@color/muted" android:layout_marginTop="6dp"/>
-        </LinearLayout>
-        <com.dayiroglu.ollo.FuelGaugeView android:id="@+id/fuel_gauge" android:layout_width="138dp" android:layout_height="237dp" android:layout_gravity="end" android:layout_marginEnd="78dp" android:layout_marginTop="53dp"/>
-    </FrameLayout>
+<FrameLayout android:layout_width="match_parent" android:layout_height="354dp" android:layout_gravity="center_vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/fuel_use" android:textSize="10sp" android:textColor="@color/muted" android:layout_marginStart="83dp" android:layout_marginTop="55dp"/>
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="83dp" android:layout_marginTop="74dp" android:gravity="center_vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="— L/100 km" android:textSize="37sp" android:textColor="@color/text" android:id="@+id/fuel_value" android:textStyle="bold"/>
+<ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_drop" android:tint="#1E90FF" android:layout_marginStart="8dp"/>
+</LinearLayout>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/no_fill" android:textSize="11sp" android:textColor="@color/muted" android:id="@+id/fuel_sub" android:layout_marginStart="83dp" android:layout_marginTop="124dp"/>
+<LinearLayout android:layout_width="142dp" android:layout_height="45dp" android:background="@drawable/stat" android:gravity="center_vertical" android:layout_marginStart="83dp" android:layout_marginTop="205dp" android:paddingStart="12dp" android:paddingEnd="10dp">
+<ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_timer" android:tint="@color/muted"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/instant_use" android:textSize="11sp" android:textColor="@color/muted" android:maxLines="1" android:ellipsize="end"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="--" android:textSize="12sp" android:textColor="@color/text" android:id="@+id/instant_value" android:layout_marginTop="4dp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end"/>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:layout_width="142dp" android:layout_height="45dp" android:background="@drawable/stat" android:gravity="center_vertical" android:layout_marginStart="233dp" android:layout_marginTop="205dp" android:paddingStart="12dp" android:paddingEnd="10dp">
+<ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_fuel" android:tint="@color/muted" android:id="@+id/range_icon"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/remaining_range" android:textSize="11sp" android:textColor="@color/muted" android:maxLines="1" android:ellipsize="end"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="--" android:textSize="12sp" android:textColor="@color/text" android:id="@+id/fuel_range" android:layout_marginTop="4dp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end"/>
+</LinearLayout>
+<ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_warning" android:id="@+id/range_warn" android:tint="#F04438" android:visibility="gone"/>
+</LinearLayout>
+<TextView android:layout_width="292dp" android:layout_height="30dp" android:includeFontPadding="false" android:text="@string/add_fill" android:textSize="13sp" android:textColor="@color/text" android:id="@+id/add_fill" android:gravity="center" android:layout_marginStart="83dp" android:layout_marginTop="279dp" android:textStyle="bold" android:clickable="true" android:focusable="true"/>
+<View android:layout_width="1dp" android:layout_height="257dp" android:background="@color/line" android:layout_gravity="center_horizontal" android:layout_marginTop="48dp" android:translationX="-101dp"/>
+<View android:layout_width="1dp" android:layout_height="257dp" android:background="@color/line" android:layout_gravity="center_horizontal" android:layout_marginTop="48dp" android:translationX="100dp"/>
+<LinearLayout android:layout_width="155dp" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:translationX="6dp" android:layout_marginTop="74dp" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="— km" android:textSize="37sp" android:textColor="@color/text" android:id="@+id/since_value" android:textStyle="bold"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/since_fill" android:textSize="11sp" android:textColor="@color/muted" android:layout_marginTop="8dp"/>
+</LinearLayout>
+<LinearLayout android:layout_width="155dp" android:layout_height="46dp" android:background="@drawable/stat" android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:translationX="6dp" android:layout_marginTop="147dp" android:paddingStart="12dp" android:paddingEnd="10dp">
+<ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_timer" android:tint="@color/muted"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/duration" android:textSize="11sp" android:textColor="@color/muted" android:maxLines="1" android:ellipsize="end"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="--" android:textSize="12sp" android:textColor="@color/text" android:id="@+id/since_time" android:layout_marginTop="4dp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end"/>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:layout_width="155dp" android:layout_height="46dp" android:background="@drawable/stat" android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:translationX="6dp" android:layout_marginTop="202dp" android:paddingStart="12dp" android:paddingEnd="10dp">
+<ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_speed" android:tint="@color/muted"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/avg_speed" android:textSize="11sp" android:textColor="@color/muted" android:maxLines="1" android:ellipsize="end"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="--" android:textSize="12sp" android:textColor="@color/text" android:id="@+id/avg_speed" android:layout_marginTop="4dp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end"/>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="end" android:layout_gravity="end" android:layout_marginEnd="206dp" android:layout_marginTop="124dp" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="--" android:textSize="37sp" android:textColor="@color/text" android:id="@+id/fuel_percent" android:textStyle="bold"/>
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="8dp">
+<ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_warning" android:id="@+id/fuel_warn" android:tint="#F04438" android:layout_marginEnd="6dp" android:visibility="gone"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/fuel_level" android:textSize="10sp" android:textColor="@color/muted" android:id="@+id/fuel_level_label"/>
+</LinearLayout>
+</LinearLayout>
+<com.dayiroglu.ollo.FuelGaugeView android:layout_width="110dp" android:layout_height="128dp" android:id="@+id/fuel_gauge" android:layout_gravity="end" android:layout_marginEnd="83dp" android:layout_marginTop="91dp"/>
+<LinearLayout android:layout_width="294dp" android:layout_height="wrap_content" android:layout_gravity="end" android:layout_marginEnd="83dp" android:layout_marginTop="255dp" android:orientation="vertical">
+<LinearLayout android:layout_width="wrap_content" android:layout_height="26dp" android:id="@+id/tank_edit" android:gravity="center_vertical" android:layout_marginStart="15dp" android:clickable="true" android:focusable="true">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/tank_capacity" android:textSize="10sp" android:textColor="@color/muted"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="--" android:textSize="11sp" android:textColor="@color/text" android:id="@+id/tank_value" android:layout_marginStart="5dp" android:textStyle="bold"/>
+</LinearLayout>
+<com.dayiroglu.ollo.TankBarView android:layout_width="match_parent" android:layout_height="20dp" android:id="@+id/tank_bar"/>
+</LinearLayout>
+</FrameLayout>
 </FrameLayout>

@@ -88,8 +88,8 @@
     <string name="play">Reproducir o pausar</string>
     <string name="next">Siguiente</string>
     <string name="recent_calls">LLAMADAS RECIENTES</string>
-    <string name="call">Llamar</string>
-    <string name="car_phone">Teléfono del coche</string>
+    <string name="call">LLAMAR</string>
+    <string name="car_phone">TELÉFONO DEL COCHE</string>
     <string name="no_calls">Sin llamadas</string>
     <string name="allow_calls">Toca para ver llamadas</string>
     <string name="fuel_use">CONSUMO</string>
@@ -99,7 +99,7 @@
     <string name="fill_hint">Toca «Añadir» para empezar</string>
     <string name="add_fill">+ Añadir repostaje</string>
     <string name="since_fill">desde el último repostaje</string>
-    <string name="fill_title">Depósito lleno</string>
+    <string name="fill_title">Añadir repostaje</string>
     <string name="fill_litres">Litros</string>
     <string name="fill_odometer">Kilometraje</string>
     <string name="tank_size">Depósito en litros (autonomía)</string>
@@ -201,6 +201,30 @@
     <string name="star_hint">Ayuda a que más gente lo encuentre</string>
     <string name="report">Informar de un problema</string>
     <string name="report_hint">Errores e ideas en GitHub</string>
+        <string name="fuel_level">NIVEL DE COMBUSTIBLE</string>
+        <string name="fuel_low">COMBUSTIBLE MUY BAJO</string>
+        <string name="instant_use">Consumo actual:</string>
+        <string name="remaining_range">Autonomía:</string>
+        <string name="duration">Duración:</string>
+        <string name="duration_value">%s h</string>
+        <string name="avg_speed">Velocidad media:</string>
+        <string name="speed_value">%s km/h</string>
+        <string name="tank_capacity">Depósito:</string>
+        <string name="fill_price">Importe</string>
+        <string name="fill_full">He llenado el depósito</string>
+        <string name="fill_note">El consumo se calcula entre dos llenados completos.</string>
+        <string name="sound_effect">Sonido</string>
+        <string name="live">En directo</string>
+        <string name="set_frequency">Definir frecuencia</string>
+        <string name="favorite_calls">FAVORITOS</string>
+        <string name="favorite_list">Favoritos</string>
+        <string name="contacts">Contactos</string>
+        <string name="keypad">Teclado</string>
+        <string name="mute">Silenciar micrófono</string>
+        <string name="yesterday">Ayer</string>
+        <string name="last_call">Última llamada: %s</string>
+        <string name="unknown_number">Número desconocido</string>
+        <string name="call_history">Historial</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

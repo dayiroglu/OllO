@@ -88,8 +88,8 @@
     <string name="play">Oynat veya duraklat</string>
     <string name="next">Sonraki</string>
     <string name="recent_calls">SON ARAMALAR</string>
-    <string name="call">Ara</string>
-    <string name="car_phone">Aracın telefonu</string>
+    <string name="call">ARA</string>
+    <string name="car_phone">ARACIN TELEFONU</string>
     <string name="no_calls">Arama kaydı yok</string>
     <string name="allow_calls">Aramaları görmek için dokun</string>
     <string name="fuel_use">YAKIT TÜKETİMİ</string>
@@ -99,9 +99,9 @@
     <string name="fill_hint">Başlamak için «Dolum ekle»ye dokun</string>
     <string name="add_fill">+ Dolum ekle</string>
     <string name="since_fill">son dolumdan bu yana</string>
-    <string name="fill_title">Depoyu doldurdum</string>
-    <string name="fill_litres">Alınan litre</string>
-    <string name="fill_odometer">Göstergedeki km</string>
+    <string name="fill_title">Dolum ekle</string>
+    <string name="fill_litres">Litre</string>
+    <string name="fill_odometer">Kilometre</string>
     <string name="tank_size">Depo hacmi, litre (menzil için)</string>
     <string name="fill_missing">Litre ve km girin</string>
     <string name="news">Haber</string>
@@ -201,6 +201,30 @@
     <string name="star_hint">Daha çok kişinin OllO’yu bulmasını sağlar</string>
     <string name="report">Sorun bildir</string>
     <string name="report_hint">Hata ve önerilerinizi GitHub’a yazın</string>
+        <string name="fuel_level">YAKIT SEVİYESİ</string>
+        <string name="fuel_low">YAKIT SEVİYESİ ÇOK DÜŞÜK</string>
+        <string name="instant_use">Anlık Tüketim:</string>
+        <string name="remaining_range">Kalan Menzil:</string>
+        <string name="duration">Süre:</string>
+        <string name="duration_value">%s sa</string>
+        <string name="avg_speed">Ortalama Hız:</string>
+        <string name="speed_value">%s km/sa</string>
+        <string name="tank_capacity">Depo Hacmi:</string>
+        <string name="fill_price">Tutar</string>
+        <string name="fill_full">Depoyu tamamen doldurdum</string>
+        <string name="fill_note">Tüketim, iki tam dolum arasından hesaplanır.</string>
+        <string name="sound_effect">Ses Efekti</string>
+        <string name="live">Canlı Yayın</string>
+        <string name="set_frequency">Frekans gir</string>
+        <string name="favorite_calls">FAVORİLER</string>
+        <string name="favorite_list">Favoriler</string>
+        <string name="contacts">Rehber</string>
+        <string name="keypad">Klavye</string>
+        <string name="mute">Mikrofonu kapat</string>
+        <string name="yesterday">Dün</string>
+        <string name="last_call">Son Arama: %s</string>
+        <string name="unknown_number">Bilinmeyen Numara</string>
+        <string name="call_history">Çağrı Geçmişi</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>

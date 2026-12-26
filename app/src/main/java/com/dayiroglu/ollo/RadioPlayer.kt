@@ -9,7 +9,13 @@ import android.os.PowerManager
 import org.json.JSONArray
 import org.json.JSONObject
 
-data class Station(val name: String, val url: String)
+data class Station(
+    val name: String,
+    val url: String,
+    val frequency: String = "",
+    val place: String = "",
+    val tags: String = ""
+)
 
 /** Lives as long as the app process, so the radio keeps playing while other screens are open. */
 object RadioPlayer {
@@ -92,17 +98,29 @@ object RadioPlayer {
         audio?.abandonAudioFocus(focus)
     }
 
+    /** Updates the details of the station that is on, without restarting it. */
+    fun replace(target: Station) {
+        if (station?.url == target.url) station = target
+        onChange()
+    }
+
     fun favorites(context: Context): List<Station> {
         val array = JSONArray(context.getSharedPreferences("radio", Context.MODE_PRIVATE).getString("favorites", "[]"))
         return (0 until array.length()).map {
             val item = array.getJSONObject(it)
-            Station(item.getString("name"), item.getString("url"))
+            Station(
+                item.getString("name"), item.getString("url"), item.optString("frequency"),
+                item.optString("place"), item.optString("tags")
+            )
         }
     }
 
     fun save(context: Context, stations: List<Station>) {
         val array = JSONArray()
-        stations.forEach { array.put(JSONObject().put("name", it.name).put("url", it.url)) }
+        stations.forEach { array.put(
+                JSONObject().put("name", it.name).put("url", it.url).put("frequency", it.frequency)
+                    .put("place", it.place).put("tags", it.tags)
+            ) }
         context.getSharedPreferences("radio", Context.MODE_PRIVATE).edit().putString("favorites", array.toString()).apply()
     }
 }

@@ -88,8 +88,8 @@
     <string name="play">Play or pause</string>
     <string name="next">Next</string>
     <string name="recent_calls">RECENT CALLS</string>
-    <string name="call">Call</string>
-    <string name="car_phone">Car phone</string>
+    <string name="call">CALL</string>
+    <string name="car_phone">CAR PHONE</string>
     <string name="no_calls">No recent calls</string>
     <string name="allow_calls">Tap here to show recent calls</string>
     <string name="fuel_use">FUEL CONSUMPTION</string>
@@ -99,8 +99,8 @@
     <string name="fill_hint">Tap “Add fill” to start</string>
     <string name="add_fill">+ Add fill</string>
     <string name="since_fill">since the last fill</string>
-    <string name="fill_title">Full tank fill</string>
-    <string name="fill_litres">Litres added</string>
+    <string name="fill_title">Add fill</string>
+    <string name="fill_litres">Litres</string>
     <string name="fill_odometer">Odometer (km)</string>
     <string name="tank_size">Tank size in litres (for range)</string>
     <string name="fill_missing">Enter litres and km</string>
@@ -201,6 +201,30 @@
     <string name="star_hint">Helps more people find OllO</string>
     <string name="report">Report a problem</string>
     <string name="report_hint">Bugs and ideas on GitHub</string>
+        <string name="fuel_level">FUEL LEVEL</string>
+        <string name="fuel_low">FUEL LEVEL VERY LOW</string>
+        <string name="instant_use">Instant use:</string>
+        <string name="remaining_range">Range left:</string>
+        <string name="duration">Time:</string>
+        <string name="duration_value">%s h</string>
+        <string name="avg_speed">Average speed:</string>
+        <string name="speed_value">%s km/h</string>
+        <string name="tank_capacity">Tank:</string>
+        <string name="fill_price">Price paid</string>
+        <string name="fill_full">I filled the tank completely</string>
+        <string name="fill_note">Consumption is calculated between two full fills.</string>
+        <string name="sound_effect">Sound</string>
+        <string name="live">Live</string>
+        <string name="set_frequency">Set frequency</string>
+        <string name="favorite_calls">FAVORITES</string>
+        <string name="favorite_list">Favorites</string>
+        <string name="contacts">Contacts</string>
+        <string name="keypad">Keypad</string>
+        <string name="mute">Mute microphone</string>
+        <string name="yesterday">Yesterday</string>
+        <string name="last_call">Last call: %s</string>
+        <string name="unknown_number">Unknown number</string>
+        <string name="call_history">Call history</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

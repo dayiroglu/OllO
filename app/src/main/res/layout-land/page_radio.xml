@@ -1,17 +1,40 @@
-<?xml version="1.0" encoding="utf-8"?>
-<com.dayiroglu.ollo.CircleFrame xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="987dp" android:layout_height="354dp">
-    <com.dayiroglu.ollo.KnobView android:layout_width="290dp" android:layout_height="290dp" android:id="@+id/knob" android:layout_gravity="end|center_vertical" android:layout_marginEnd="32dp" android:tag="right"/>
-    <FrameLayout android:layout_width="match_parent" android:layout_height="354dp" android:layout_gravity="center_vertical">
-        <TextView android:id="@+id/add_radio" android:layout_width="100dp" android:layout_height="23dp" android:gravity="center" android:background="@drawable/chip_orange" android:clickable="true" android:focusable="true" android:text="@string/add_radio" android:textColor="@color/orange" android:textSize="10sp" android:layout_marginStart="112dp" android:layout_marginTop="32dp"/>
-        <ScrollView android:layout_width="300dp" android:layout_height="226dp" android:scrollbars="none" android:layout_marginStart="0dp" android:layout_marginTop="68dp">
-            <LinearLayout android:id="@+id/stations" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
-        </ScrollView>
-        <TextView android:layout_width="260dp" android:layout_height="wrap_content" android:textSize="19sp" android:textColor="@color/text" android:includeFontPadding="false" android:id="@+id/station" android:textStyle="bold" android:layout_gravity="center_horizontal" android:gravity="center" android:maxLines="1" android:ellipsize="end" android:layout_marginTop="32dp"/>
-        <com.dayiroglu.ollo.WaveView android:layout_width="250dp" android:layout_height="60dp" android:id="@+id/wave" android:layout_gravity="center_horizontal" android:layout_marginTop="142dp"/>
-        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:layout_marginTop="236dp">
-            <ImageButton android:id="@+id/radio_prev" android:layout_width="54dp" android:layout_height="54dp" android:src="@drawable/ic_prev" android:background="@drawable/round_media" android:padding="16dp" android:scaleType="fitCenter" android:contentDescription="@string/previous"/>
-            <ImageButton android:id="@+id/radio_play" android:layout_width="68dp" android:layout_height="68dp" android:src="@drawable/ic_play" android:background="@drawable/round_orange" android:padding="20dp" android:scaleType="fitCenter" android:contentDescription="@string/play" android:layout_marginStart="11dp" android:layout_marginEnd="11dp"/>
-            <ImageButton android:id="@+id/radio_next" android:layout_width="54dp" android:layout_height="54dp" android:src="@drawable/ic_next" android:background="@drawable/round_media" android:padding="16dp" android:scaleType="fitCenter" android:contentDescription="@string/next"/>
-        </LinearLayout>
-    </FrameLayout>
-</com.dayiroglu.ollo.CircleFrame>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="987dp" android:layout_height="354dp">
+<FrameLayout android:layout_width="match_parent" android:layout_height="354dp" android:layout_gravity="center_vertical">
+<com.dayiroglu.ollo.TunerView android:layout_width="306dp" android:layout_height="306dp" android:id="@+id/tuner" android:layout_gravity="end" android:layout_marginEnd="18dp" android:layout_marginTop="24dp" android:clickable="true" android:focusable="true"/>
+<TextView android:layout_width="95dp" android:layout_height="23dp" android:includeFontPadding="false" android:text="@string/add_radio" android:textSize="10sp" android:textColor="@color/orange" android:id="@+id/add_radio" android:gravity="center" android:layout_marginStart="105dp" android:layout_marginTop="34dp" android:clickable="true" android:focusable="true"/>
+<ScrollView android:layout_width="290dp" android:layout_height="224dp" android:scrollbars="none" android:layout_marginTop="81dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/stations" android:orientation="vertical"/>
+</ScrollView>
+<TextView android:layout_width="300dp" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/pick_radio" android:textSize="20sp" android:textColor="@color/text" android:id="@+id/station" android:gravity="center" android:layout_marginTop="36dp" android:layout_gravity="center_horizontal" android:textStyle="bold" android:maxLines="1" android:ellipsize="end"/>
+<LinearLayout android:layout_width="300dp" android:layout_height="16dp" android:layout_marginTop="65dp" android:gravity="center" android:layout_gravity="center_horizontal">
+<ImageView android:layout_width="13dp" android:layout_height="13dp" android:src="@drawable/ic_broadcast" android:tint="@color/text" android:id="@+id/info_icon" android:layout_marginEnd="5dp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="" android:textSize="11sp" android:textColor="@color/muted" android:id="@+id/station_info" android:maxLines="1" android:ellipsize="end"/>
+</LinearLayout>
+<TextView android:layout_width="300dp" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="" android:textSize="12sp" android:textColor="@color/text" android:id="@+id/station_live" android:gravity="center" android:layout_marginTop="96dp" android:layout_gravity="center_horizontal" android:maxLines="1" android:ellipsize="end"/>
+<TextView android:layout_width="300dp" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="" android:textSize="12sp" android:textColor="@color/muted" android:id="@+id/station_tags" android:gravity="center" android:layout_marginTop="113dp" android:layout_gravity="center_horizontal" android:maxLines="1" android:ellipsize="end"/>
+<com.dayiroglu.ollo.WaveView android:layout_width="310dp" android:layout_height="52dp" android:id="@+id/wave" android:layout_gravity="center_horizontal" android:layout_marginTop="150dp"/>
+<LinearLayout android:layout_width="wrap_content" android:layout_height="64dp" android:layout_gravity="center_horizontal" android:layout_marginTop="218dp" android:gravity="center_vertical">
+<ImageButton android:layout_width="48dp" android:layout_height="48dp" android:id="@+id/radio_prev" android:src="@drawable/ic_prev" android:background="@drawable/round_media" android:padding="14dp" android:scaleType="fitCenter" android:contentDescription="@string/previous"/>
+<ImageButton android:layout_width="64dp" android:layout_height="64dp" android:id="@+id/radio_play" android:src="@drawable/ic_play" android:background="@drawable/round_orange" android:padding="19dp" android:layout_marginStart="14dp" android:layout_marginEnd="14dp" android:scaleType="fitCenter" android:contentDescription="@string/play"/>
+<ImageButton android:layout_width="48dp" android:layout_height="48dp" android:id="@+id/radio_next" android:src="@drawable/ic_next" android:background="@drawable/round_media" android:padding="14dp" android:scaleType="fitCenter" android:contentDescription="@string/next"/>
+</LinearLayout>
+<LinearLayout android:layout_width="wrap_content" android:layout_height="26dp" android:layout_gravity="center_horizontal" android:layout_marginTop="295dp">
+<LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:id="@+id/tool_fm" android:gravity="center_vertical" android:clickable="true" android:focusable="true" android:paddingStart="8dp" android:paddingEnd="8dp">
+<ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/ic_broadcast" android:tint="@color/muted" android:layout_marginEnd="5dp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="FM / AM" android:textSize="10sp" android:textColor="@color/muted"/>
+</LinearLayout>
+<LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:id="@+id/tool_rds" android:gravity="center_vertical" android:clickable="true" android:focusable="true" android:paddingStart="8dp" android:paddingEnd="8dp">
+<ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/ic_link" android:tint="@color/muted" android:layout_marginEnd="5dp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="RDS" android:textSize="10sp" android:textColor="@color/muted"/>
+</LinearLayout>
+<LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:id="@+id/tool_news" android:gravity="center_vertical" android:clickable="true" android:focusable="true" android:paddingStart="8dp" android:paddingEnd="8dp">
+<ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/ic_news" android:tint="@color/muted" android:layout_marginEnd="5dp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/news" android:textSize="10sp" android:textColor="@color/muted"/>
+</LinearLayout>
+<LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:id="@+id/tool_sound" android:gravity="center_vertical" android:clickable="true" android:focusable="true" android:paddingStart="8dp" android:paddingEnd="8dp">
+<ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/ic_music" android:tint="@color/muted" android:layout_marginEnd="5dp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/sound_effect" android:textSize="10sp" android:textColor="@color/muted"/>
+</LinearLayout>
+</LinearLayout>
+</FrameLayout>
+</FrameLayout>

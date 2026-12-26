@@ -74,6 +74,8 @@ class MainActivity : Activity() {
         music = MusicPage(this) {
             Accent.paint(this)
             radio.redraw()
+            phone.load()
+            fuel.show()
             map.restyle()
         }
         radio = RadioPage(this)
@@ -86,15 +88,17 @@ class MainActivity : Activity() {
             // The map and the browser have the pull button where the dots are.
             dots.visibility = if (it >= BROWSER) View.INVISIBLE else View.VISIBLE
             expand(false, animate = false)
+            fuel.active = it == FUEL
+            fuel.show()
             when (it) {
                 PHONE -> phone.load()
-                FUEL -> fuel.show()
                 BROWSER -> browser.open()
                 MAP -> map.open()
             }
         }
         setUpPull(R.id.pull_browser)
         setUpPull(R.id.pull_map)
+        Accent.alarm = false
         applyLook()
         pager.show(savedInstanceState?.getInt("page") ?: 0, animate = false)
         findViewById<View>(R.id.btn_music).setOnClickListener { pager.show(1) }
@@ -189,6 +193,11 @@ class MainActivity : Activity() {
         pager.removeCallbacks(weatherTick)
         trip.stop()
         super.onStop()
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode == PhonePage.PICK_CONTACT && resultCode == RESULT_OK) data?.data?.let { phone.picked(it) }
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {

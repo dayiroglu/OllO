@@ -5,14 +5,14 @@ import android.graphics.Bitmap
 import android.graphics.BitmapShader
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Shader
-import android.media.AudioManager
+import android.graphics.Typeface
 import android.util.AttributeSet
-import android.view.MotionEvent
 import android.view.View
-import kotlin.math.atan2
+import kotlin.math.abs
 import kotlin.math.sin
 
 /** Page indicator. */
@@ -99,9 +99,9 @@ class DiscView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     }
 
     private fun drawRecord(canvas: Canvas) {
-        // One turn every eight seconds.
+        // One turn every twenty seconds.
         val now = android.os.SystemClock.uptimeMillis()
-        if (playing && lastFrame != 0L) angle = (angle + (now - lastFrame).coerceAtMost(100) * 0.045f) % 360
+        if (playing && lastFrame != 0L) angle = (angle + (now - lastFrame).coerceAtMost(100) * 0.018f) % 360
         lastFrame = now
 
         canvas.save()
@@ -140,7 +140,7 @@ class DiscView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         val time = android.os.SystemClock.uptimeMillis() / 1000.0
         for (i in 0..54) {
             val length = if (playing) {
-                4f + 15f * kotlin.math.abs(sin(time * 5 + i * 0.7) * sin(time * 2.3 + i * 0.31)).toFloat()
+                4f + 15f * abs(sin(time * 1.8 + i * 0.7) * sin(time * 0.8 + i * 0.31)).toFloat()
             } else {
                 11f + 5f * sin(i * 1.7f)
             }
@@ -153,7 +153,7 @@ class DiscView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     }
 }
 
-/** Dotted line that moves while the radio plays. */
+/** Sound wave from the accent colour to blue; it moves slowly while the radio plays. */
 class WaveView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     var playing = false
         set(value) {
@@ -163,65 +163,131 @@ class WaveView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
     override fun onDraw(canvas: Canvas) {
-        paint.color = Accent.color(context)
-        val step = width / 38f
-        val time = System.currentTimeMillis() / 160.0
-        for (i in 0 until 38) {
-            val half = if (playing) (height / 2.5f) * kotlin.math.abs(sin(time + i * 0.7)).toFloat() else 0f
-            val x = step * i + step / 4
-            canvas.drawRoundRect(x, height / 2f - half - step / 4, x + step / 2, height / 2f + half + step / 4, step / 4, step / 4, paint)
+        paint.shader = LinearGradient(
+            width * 0.15f, 0f, width * 0.85f, 0f, Accent.color(context), Color.parseColor("#2F7BF5"), Shader.TileMode.CLAMP
+        )
+        val bars = 61
+        val step = width / bars.toFloat()
+        val time = android.os.SystemClock.uptimeMillis() / 450.0
+        for (i in 0 until bars) {
+            // Tall towards the middle, flat at both ends.
+            val envelope = sin(Math.PI * (i + 0.5) / bars)
+            val wave = if (playing) abs(sin(time + i * 0.7) * sin(time * 0.6 + i * 0.23))
+            else abs(sin(i * 0.9) * sin(i * 0.31 + 1))
+            val half = (height / 2f * envelope * envelope * wave).toFloat() + 1f
+            val x = step * i + step * 0.2f
+            canvas.drawRoundRect(x, height / 2f - half, x + step * 0.55f, height / 2f + half, step, step, paint)
         }
-        if (playing && isShown) postInvalidateDelayed(80)
+        if (playing && isShown) postInvalidateDelayed(40)
     }
 }
 
-/** Media volume knob; drag around it to change. */
-class KnobView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
-    private val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+/** The tuning dial of the radio page. */
+class TunerView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
+    var frequency: String? = null
+        set(value) {
+            field = value
+            invalidate()
+        }
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
     override fun onDraw(canvas: Canvas) {
-        // Drawn on a 290 x 290 grid.
-        canvas.scale(width / 290f, height / 290f)
+        // Drawn on a 400 x 400 grid.
+        canvas.scale(width / 400f, height / 400f)
+        val accent = Accent.color(context)
+        val blue = Color.parseColor("#4C8DF5")
+        val muted = context.getColor(R.color.muted)
+
         paint.style = Paint.Style.STROKE
-        paint.strokeCap = Paint.Cap.ROUND
-        paint.color = context.getColor(R.color.dot_off)
-        paint.strokeWidth = 3.5f
-        for (i in 0..30) {
+        paint.strokeWidth = 2f
+        for (i in 0..45) {
+            val angle = 135f + i * 6f
+            paint.color = when {
+                i % 9 != 0 -> context.getColor(R.color.dot_off)
+                angle < 270f -> accent
+                else -> blue
+            }
             canvas.save()
-            canvas.rotate(135f + i * 9f, 145f, 145f)
-            canvas.drawLine(if (i % 5 == 0) 261f else 270f, 145f, 284f, 145f, paint)
+            canvas.rotate(angle, 200f, 200f)
+            canvas.drawLine(if (i % 9 == 0) 346f else 350f, 200f, 362f, 200f, paint)
             canvas.restore()
         }
+
+        paint.shader = LinearGradient(63f, 0f, 337f, 0f, accent, blue, Shader.TileMode.CLAMP)
+        for ((stroke, alpha) in listOf(18f to 30, 10f to 60, 4f to 255)) {
+            paint.strokeWidth = stroke
+            paint.alpha = alpha
+            canvas.drawCircle(200f, 200f, 137f, paint)
+        }
+        paint.shader = null
+        paint.alpha = 255
+
         paint.style = Paint.Style.FILL
         paint.color = context.getColor(R.color.knob_face)
-        canvas.drawCircle(145f, 145f, 108f, paint)
-        paint.style = Paint.Style.STROKE
-        paint.color = context.getColor(R.color.track)
-        paint.strokeWidth = 7f
-        canvas.drawCircle(145f, 145f, 105f, paint)
-        paint.strokeWidth = 1.5f
-        canvas.drawCircle(145f, 145f, 88f, paint)
-        val share = audio.getStreamVolume(AudioManager.STREAM_MUSIC).toFloat() /
-            audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
-        paint.color = context.getColor(R.color.knob_mark)
-        paint.strokeWidth = 10f
-        canvas.save()
-        canvas.rotate(135f + share * 270f, 145f, 145f)
-        canvas.drawLine(200f, 145f, 232f, 145f, paint)
-        canvas.restore()
-    }
+        canvas.drawCircle(200f, 200f, 118f, paint)
+        paint.color = accent
+        canvas.drawRoundRect(196f, 70f, 204f, 108f, 4f, 4f, paint)
 
-    override fun onTouchEvent(event: MotionEvent): Boolean {
-        parent.requestDisallowInterceptTouchEvent(true)
-        val angle = Math.toDegrees(atan2(event.y - height / 2.0, event.x - width / 2.0))
-        val turned = (angle - 135 + 360) % 360
-        // The bottom quarter is the dead zone between minimum and maximum.
-        if (turned <= 270 && event.actionMasked != MotionEvent.ACTION_CANCEL) {
-            val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
-            audio.setStreamVolume(AudioManager.STREAM_MUSIC, Math.round(turned / 270 * max).toInt(), 0)
+        paint.textAlign = Paint.Align.CENTER
+        paint.typeface = Typeface.DEFAULT
+        paint.textSize = 15f
+        paint.color = muted
+        val labels = listOf(
+            Triple("87.5", 70f, 330f), Triple("90.0", 18f, 205f), Triple("98.5", 70f, 80f),
+            Triple("103.5", 332f, 80f), Triple("108.0", 381f, 205f), Triple("108.0", 332f, 330f)
+        )
+        for ((label, x, y) in labels) canvas.drawText(label, x, y, paint)
+        paint.textSize = 13f
+        canvas.drawText("STEREO  •  RDS", 200f, 285f, paint)
+        paint.textSize = 24f
+        canvas.drawText("MHz", 200f, 245f, paint)
+        paint.color = context.getColor(R.color.text)
+        paint.typeface = Typeface.DEFAULT_BOLD
+        canvas.drawText(frequency ?: "--.-", 200f, 208f, paint.apply { textSize = 68f })
+        paint.textSize = 24f
+        canvas.drawText(frequency ?: "--.-", 200f, 30f, paint)
+    }
+}
+
+/** The person being called: initials or the last digit inside sounding rings. */
+class CallerView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
+    var letter = ""
+        set(value) {
+            field = value
             invalidate()
         }
-        return true
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    override fun onDraw(canvas: Canvas) {
+        // Drawn on a 260 x 182 grid.
+        canvas.scale(width / 260f, height / 182f)
+        val accent = Accent.color(context)
+        paint.style = Paint.Style.STROKE
+        paint.strokeCap = Paint.Cap.ROUND
+        paint.color = accent
+        paint.strokeWidth = 1.5f
+        for ((radius, alpha) in listOf(73f to 110, 86f to 55)) {
+            paint.alpha = alpha
+            canvas.drawCircle(130f, 91f, radius, paint)
+        }
+        paint.strokeWidth = 4f
+        for ((radius, alpha) in listOf(96f to 160, 108f to 100, 120f to 50)) {
+            paint.alpha = alpha
+            canvas.drawArc(130 - radius, 91 - radius, 130 + radius, 91 + radius, -16f, 32f, false, paint)
+            canvas.drawArc(130 - radius, 91 - radius, 130 + radius, 91 + radius, 164f, 32f, false, paint)
+        }
+        paint.alpha = 255
+        paint.style = Paint.Style.FILL
+        paint.color = context.getColor(R.color.raised)
+        canvas.drawCircle(130f, 91f, 61f, paint)
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = 3f
+        paint.color = accent
+        canvas.drawCircle(130f, 91f, 61f, paint)
+        paint.style = Paint.Style.FILL
+        paint.color = context.getColor(R.color.text)
+        paint.textAlign = Paint.Align.CENTER
+        paint.textSize = 48f
+        canvas.drawText(letter, 130f, 108f, paint)
     }
 }

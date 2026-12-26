@@ -30,6 +30,16 @@ object Accent {
         return if (chosen == DYNAMIC) prefs.getInt(FROM_ART, PRESETS[0]) else PRESETS[chosen.coerceIn(0, DYNAMIC - 1)]
     }
 
+    /** Set while a warning turns the cockpit border red. */
+    var alarm = false
+
+    fun cluster(activity: Activity) {
+        val portrait = activity.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
+        val stroke = if (alarm) LOW_RED else color(activity)
+        activity.findViewById<View>(R.id.cluster)?.background =
+            shape(activity, activity.getColor(R.color.surface), if (portrait) 180f else 999f, stroke, 2f)
+    }
+
     /** Takes the liveliest colour of a cover; true if the highlight changed. */
     fun fromArt(context: Context, art: Bitmap): Boolean {
         if (Look.prefs(context).getInt(KEY, 0) != DYNAMIC) return false
@@ -93,8 +103,7 @@ object Accent {
         fun <T : View> on(id: Int, action: (T) -> Unit) {
             activity.findViewById<T>(id)?.let(action)
         }
-        val portrait = activity.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
-        on<View>(R.id.cluster) { it.background = shape(activity, surface, if (portrait) 180f else 999f, accent, 2f) }
+        cluster(activity)
         on<View>(R.id.cluster_ring) { it.background = shape(activity, well, 999f, mix(activity, well, 0.3f), 1f) }
         for (id in intArrayOf(R.id.pull_browser, R.id.pull_map)) {
             on<View>(id) { it.background = shape(activity, surface, 20f, accent, 2f) }
@@ -107,8 +116,6 @@ object Accent {
             it.background = shape(activity, mix(activity, well, 0.16f), 999f)
             it.setTextColor(accent)
         }
-        on<View>(R.id.add_fill) { it.background = shape(activity, accent, 30f) }
-        on<View>(R.id.caller_letter) { it.background = shape(activity, activity.getColor(R.color.raised), 99f, accent, 1f) }
         redraw(activity.window.decorView)
     }
 

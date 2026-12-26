@@ -53,9 +53,14 @@ object Curve {
             val middle = at[1] - top[1] + row.height * own / 2
             val dy = min(abs(middle - middle.coerceIn(radius, height - radius)), inner)
             val edge = top[0] + radius - sqrt(inner * inner - dy * dy)
-            val base = at[0] - row.translationX * own
+            val params = row.layoutParams as ViewGroup.MarginLayoutParams
+            val base = at[0] - params.marginStart * own
             val shift = max(0f, (edge - base) / own)
-            if (abs(shift - row.translationX) > 0.5f) row.translationX = shift
+            // The margin keeps the right edges in line, unlike a translation.
+            if (abs(shift - params.marginStart) > 1.5f) {
+                params.marginStart = shift.toInt()
+                row.layoutParams = params
+            }
         }
     }
 }

@@ -4,16 +4,20 @@ import android.app.Activity
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
+import android.os.SystemClock
 import android.provider.Settings
 import android.view.KeyEvent
 import android.view.View
 import android.widget.ImageButton
+import android.widget.SeekBar
 import android.widget.TextView
+import java.util.Locale
 
 /** Controls whatever music app is playing. */
 class MusicPage(private val activity: Activity, private val recolor: () -> Unit) {
@@ -26,6 +30,12 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
     private val dial = activity.findViewById<DiscView?>(R.id.dial)
     private var allowed = false
     private var colored: android.graphics.Bitmap? = null
+    private val progress = activity.findViewById<View>(R.id.progress_box)
+    private val player = activity.findViewById<TextView>(R.id.player_name)
+    private val time = activity.findViewById<TextView>(R.id.song_time)
+    private val seek = activity.findViewById<SeekBar>(R.id.song_seek)
+    private var dragging = false
+    private var duration = 0L
 
     private val tick = object : Runnable {
         override fun run() {
@@ -35,6 +45,26 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
     }
 
     init {
+        seek.setOnTouchListener { view, _ ->
+            // Dragging the bar must not turn the cockpit page.
+            view.parent.requestDisallowInterceptTouchEvent(true)
+            false
+        }
+        seek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(bar: SeekBar, value: Int, fromUser: Boolean) {
+                if (fromUser) showTime(duration * value / bar.max)
+            }
+
+            override fun onStartTrackingTouch(bar: SeekBar) {
+                dragging = true
+            }
+
+            override fun onStopTrackingTouch(bar: SeekBar) {
+                dragging = false
+                controller()?.transportControls?.seekTo(duration * bar.progress / bar.max)
+                play.postDelayed({ update() }, 300)
+            }
+        })
         activity.findViewById<View>(R.id.music_middle).setOnClickListener { choosePlayer() }
         activity.findViewById<View>(R.id.music_prev).setOnClickListener { key(KeyEvent.KEYCODE_MEDIA_PREVIOUS) }
         play.setOnClickListener {
@@ -118,6 +148,42 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         null
     }
 
+    private fun clock(millis: Long): String {
+        val seconds = millis / 1000
+        return String.format(Locale.US, "%d:%02d", seconds / 60, seconds % 60)
+    }
+
+    private fun showTime(position: Long) {
+        time.text = "${clock(position)}  /  ${clock(duration)}"
+    }
+
+    private fun showProgress(controller: MediaController?) {
+        duration = controller?.metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION) ?: 0L
+        val state = controller?.playbackState
+        if (controller == null || state == null || duration <= 0) {
+            progress.visibility = View.INVISIBLE
+            return
+        }
+        progress.visibility = View.VISIBLE
+        player.text = try {
+            val manager = activity.packageManager
+            manager.getApplicationLabel(manager.getApplicationInfo(controller.packageName, 0)).toString().uppercase()
+        } catch (e: PackageManager.NameNotFoundException) {
+            ""
+        }
+        player.setTextColor(Accent.color(activity))
+        seek.isEnabled = state.actions and PlaybackState.ACTION_SEEK_TO != 0L
+        if (dragging) return
+        var position = state.position
+        // Players report the position only now and then; the rest is counted from there.
+        if (state.state == PlaybackState.STATE_PLAYING && state.lastPositionUpdateTime > 0) {
+            position += ((SystemClock.elapsedRealtime() - state.lastPositionUpdateTime) * state.playbackSpeed).toLong()
+        }
+        position = position.coerceIn(0L, duration)
+        seek.progress = (position * seek.max / duration).toInt()
+        showTime(position)
+    }
+
     private fun update() {
         val controller = controller()
         val data = controller?.metadata
@@ -137,6 +203,7 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
                 if (Accent.fromArt(activity, art)) recolor()
             }
         }
+        showProgress(controller)
         val playing = controller?.playbackState?.state == PlaybackState.STATE_PLAYING || audio.isMusicActive
         play.setImageResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play)
         if (disc.playing != playing) {

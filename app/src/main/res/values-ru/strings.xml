@@ -87,9 +87,9 @@
     <string name="previous">Назад</string>
     <string name="play">Играть или пауза</string>
     <string name="next">Вперёд</string>
-    <string name="recent_calls">НЕДАВНИЕ ВЫЗОВЫ</string>
-    <string name="call">Позвонить</string>
-    <string name="car_phone">Телефон машины</string>
+    <string name="recent_calls">НЕДАВНИЕ</string>
+    <string name="call">ЗВОНОК</string>
+    <string name="car_phone">ТЕЛЕФОН АВТО</string>
     <string name="no_calls">Вызовов нет</string>
     <string name="allow_calls">Нажмите, чтобы видеть вызовы</string>
     <string name="fuel_use">РАСХОД ТОПЛИВА</string>
@@ -99,7 +99,7 @@
     <string name="fill_hint">Нажмите «Заправка»</string>
     <string name="add_fill">+ Заправка</string>
     <string name="since_fill">с последней заправки</string>
-    <string name="fill_title">Полный бак</string>
+    <string name="fill_title">Добавить заправку</string>
     <string name="fill_litres">Литры</string>
     <string name="fill_odometer">Пробег (км)</string>
     <string name="tank_size">Объём бака, л (запас хода)</string>
@@ -201,6 +201,30 @@
     <string name="star_hint">Помогает другим найти OllO</string>
     <string name="report">Сообщить о проблеме</string>
     <string name="report_hint">Ошибки и идеи на GitHub</string>
+        <string name="fuel_level">УРОВЕНЬ ТОПЛИВА</string>
+        <string name="fuel_low">ОЧЕНЬ МАЛО ТОПЛИВА</string>
+        <string name="instant_use">Мгновенный расход:</string>
+        <string name="remaining_range">Запас хода:</string>
+        <string name="duration">Время:</string>
+        <string name="duration_value">%s ч</string>
+        <string name="avg_speed">Средняя скорость:</string>
+        <string name="speed_value">%s км/ч</string>
+        <string name="tank_capacity">Бак:</string>
+        <string name="fill_price">Сумма</string>
+        <string name="fill_full">Залил полный бак</string>
+        <string name="fill_note">Расход считается между двумя полными заправками.</string>
+        <string name="sound_effect">Звук</string>
+        <string name="live">Прямой эфир</string>
+        <string name="set_frequency">Задать частоту</string>
+        <string name="favorite_calls">ИЗБРАННОЕ</string>
+        <string name="favorite_list">Избранное</string>
+        <string name="contacts">Контакты</string>
+        <string name="keypad">Клавиши</string>
+        <string name="mute">Выключить микрофон</string>
+        <string name="yesterday">Вчера</string>
+        <string name="last_call">Последний звонок: %s</string>
+        <string name="unknown_number">Неизвестный номер</string>
+        <string name="call_history">Журнал вызовов</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>
