@@ -88,10 +88,53 @@ class SettingsActivity : Activity() {
         val items = Maintenance.load(this)
         findViewById<Switch>(R.id.oil_switch).isChecked = items.any { it.type == Maintenance.OIL }
         showTiles(items)
+        showLook()
+        paint()
         showMusic()
         showMap()
         showSystem()
         showAbout()
+    }
+
+    private fun showLook() {
+        val rows = rows(R.id.page_look_more)
+        fun put(key: String, value: Int) {
+            prefs.edit().putInt(key, value).apply()
+            recreate()
+        }
+        rows.toggle(R.string.status_icons, R.string.status_icons_hint, prefs.getBoolean(Look.ICONS, true)) {
+            prefs.edit().putBoolean(Look.ICONS, it).apply()
+        }
+        rows.choice(R.string.clock_format, R.string.clock_format_hint,
+            listOf(R.string.auto, R.string.hours_12, R.string.hours_24), prefs.getInt(Look.CLOCK, 0)) { put(Look.CLOCK, it) }
+        rows.choice(R.string.theme_mode, R.string.theme_mode_hint,
+            listOf(R.string.dark, R.string.light, R.string.auto, R.string.system), Look.mode(this)) { put(Look.MODE, it) }
+        rows.colors(R.string.accent, R.string.accent_hint, prefs.getInt(Accent.KEY, 0)) { put(Accent.KEY, it) }
+        rows.choice(R.string.text_size, R.string.text_size_hint,
+            listOf(R.string.size_s, R.string.size_m, R.string.size_l, R.string.size_xl), prefs.getInt(Look.TEXT, 1)) { put(Look.TEXT, it) }
+    }
+
+    /** The highlight colour on the fixed parts of this screen. */
+    private fun paint() {
+        val accent = Accent.color(this)
+        for (tab in tabs.keys) findViewById<View>(tab).apply {
+            background = SettingsRows.tab(this@SettingsActivity)
+            isSelected = tab == page
+        }
+        val fill = getColor(R.color.card_fill)
+        for (id in intArrayOf(R.id.dock_left, R.id.dock_bottom)) findViewById<View>(id).apply {
+            background = Accent.selectable(
+                context,
+                Accent.shape(context, fill, 18f, getColor(R.color.line_card), 2f),
+                Accent.shape(context, Accent.mix(context, fill, 0.14f), 18f, accent, 2f)
+            )
+            isSelected = (id == R.id.dock_bottom) == prefs.getBoolean(DOCK_BOTTOM, false)
+        }
+        findViewById<View>(R.id.preview_left).setBackgroundColor(accent)
+        findViewById<View>(R.id.preview_bottom).setBackgroundColor(accent)
+        findViewById<TextView>(R.id.odometer_value).setTextColor(accent)
+        findViewById<TextView>(R.id.projection_value).setTextColor(accent)
+        findViewById<TextView>(R.id.add).setTextColor(accent)
     }
 
     private fun showSystem() {

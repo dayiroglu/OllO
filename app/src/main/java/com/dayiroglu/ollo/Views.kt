@@ -92,8 +92,8 @@ class DiscView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         canvas.drawArc(151 - shine, 151 - shine, 151 + shine, 151 + shine, 25f, 38f, false, paint)
     }
 
-    private fun drawNote(canvas: Canvas, color: String) {
-        note.setTint(Color.parseColor(color))
+    private fun drawNote(canvas: Canvas, color: Int) {
+        note.setTint(color)
         note.setBounds(91, 89, 215, 213)
         note.draw(canvas)
     }
@@ -114,15 +114,15 @@ class DiscView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             canvas.drawCircle(151f, 151f, 89f, paint)
             paint.shader = null
         } else {
-            paint.color = Color.parseColor("#3F2617")
+            paint.color = Accent.mix(context, Color.parseColor("#111215"), 0.25f)
             canvas.drawCircle(151f, 151f, 89f, paint)
-            drawNote(canvas, "#FF7A1A")
+            drawNote(canvas, Accent.color(context))
         }
         canvas.restore()
 
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = 2f
-        paint.color = Color.parseColor("#FF7A1A")
+        paint.color = Accent.color(context)
         canvas.drawCircle(151f, 151f, 150f, paint)
         paint.style = Paint.Style.FILL
         paint.color = Color.parseColor("#111215")
@@ -132,11 +132,11 @@ class DiscView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     // The bars move with a pattern, not the real audio: that would need microphone permission.
     private fun drawDial(canvas: Canvas) {
         drawGrooves(canvas, 122f, 52f, 8f)
-        drawNote(canvas, "#2E2019")
+        drawNote(canvas, Accent.mix(context, Color.parseColor("#111215"), 0.18f))
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = 4f
         paint.strokeCap = Paint.Cap.ROUND
-        paint.color = Color.parseColor(if (playing) "#FF7A1A" else "#3A3B40")
+        paint.color = if (playing) Accent.color(context) else Color.parseColor("#3A3B40")
         val time = android.os.SystemClock.uptimeMillis() / 1000.0
         for (i in 0..54) {
             val length = if (playing) {
@@ -160,9 +160,10 @@ class WaveView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             field = value
             invalidate()
         }
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#FF7A1A") }
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
     override fun onDraw(canvas: Canvas) {
+        paint.color = Accent.color(context)
         val step = width / 38f
         val time = System.currentTimeMillis() / 160.0
         for (i in 0 until 38) {

@@ -41,6 +41,8 @@ class RadioPage(private val activity: Activity) {
         show()
     }
 
+    fun redraw() = show()
+
     fun stop() {
         RadioPlayer.onChange = {}
     }
@@ -69,6 +71,7 @@ class RadioPage(private val activity: Activity) {
             val row = LayoutInflater.from(activity).inflate(R.layout.row_station, list, false)
             row.findViewById<TextView>(R.id.letter).text = station.name.take(1).uppercase()
             row.findViewById<TextView>(R.id.name).text = station.name
+            row.background = Accent.row(activity)
             row.isSelected = station == RadioPlayer.station
             row.setOnClickListener { RadioPlayer.play(activity, station) }
             row.setOnLongClickListener {

@@ -167,6 +167,26 @@
     <string name="downloading">डाउनलोड हो रहा है…</string>
     <string name="allow_install">OllO को अनुमति दें, फिर कोशिश करें</string>
     <string name="update_failed">अपडेट इंस्टॉल नहीं हुआ</string>
+    <string name="btn_home">होम</string>
+    <string name="status_icons">Wi-Fi और Bluetooth आइकन</string>
+    <string name="status_icons_hint">ऊपरी पट्टी में; सेटिंग हेतु छुएँ</string>
+    <string name="clock_format">घड़ी प्रारूप</string>
+    <string name="clock_format_hint">ऊपरी पट्टी की घड़ी</string>
+    <string name="hours_12">12 घं</string>
+    <string name="hours_24">24 घं</string>
+    <string name="theme_mode">मोड</string>
+    <string name="theme_mode_hint">स्वतः: सूर्य के अनुसार। सिस्टम: स्क्रीन के अनुसार</string>
+    <string name="dark">गहरा</string>
+    <string name="light">हल्का</string>
+    <string name="system">सिस्टम</string>
+    <string name="accent">रंग</string>
+    <string name="accent_hint">आख़िरी एल्बम कवर के अनुसार</string>
+    <string name="text_size">अक्षर आकार</string>
+    <string name="text_size_hint">पढ़ने में आसानी के लिए</string>
+    <string name="size_s">S</string>
+    <string name="size_m">M</string>
+    <string name="size_l">L</string>
+    <string name="size_xl">XL</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>

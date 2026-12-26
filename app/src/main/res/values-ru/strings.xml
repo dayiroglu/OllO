@@ -167,6 +167,26 @@
     <string name="downloading">Загрузка…</string>
     <string name="allow_install">Разрешите установку из OllO и повторите</string>
     <string name="update_failed">Не удалось обновить</string>
+    <string name="btn_home">Главная</string>
+    <string name="status_icons">Значки Wi-Fi и Bluetooth</string>
+    <string name="status_icons_hint">В верхней строке; нажмите для настроек</string>
+    <string name="clock_format">Формат времени</string>
+    <string name="clock_format_hint">Часы в верхней строке</string>
+    <string name="hours_12">12 ч</string>
+    <string name="hours_24">24 ч</string>
+    <string name="theme_mode">Режим</string>
+    <string name="theme_mode_hint">Авто: по солнцу. Система: как на экране</string>
+    <string name="dark">Тёмный</string>
+    <string name="light">Светлый</string>
+    <string name="system">Система</string>
+    <string name="accent">Цвет</string>
+    <string name="accent_hint">Последний — по обложке альбома</string>
+    <string name="text_size">Размер текста</string>
+    <string name="text_size_hint">Для удобства чтения</string>
+    <string name="size_s">S</string>
+    <string name="size_m">M</string>
+    <string name="size_l">L</string>
+    <string name="size_xl">XL</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>

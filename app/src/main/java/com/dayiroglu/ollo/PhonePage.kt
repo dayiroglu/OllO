@@ -50,6 +50,8 @@ class PhonePage(private val activity: Activity) {
             val row = LayoutInflater.from(activity).inflate(R.layout.row_call, list, false)
             row.findViewById<TextView>(R.id.name).text = entry.name
             row.findViewById<View>(R.id.dot).setBackgroundResource(if (entry.missed) R.drawable.dot_red else R.drawable.dot_orange)
+            row.background = Accent.row(activity)
+            if (!entry.missed) row.findViewById<View>(R.id.dot).background.mutate().setTint(Accent.color(activity))
             row.isSelected = entry.number == selected
             row.setOnClickListener {
                 selected = entry.number

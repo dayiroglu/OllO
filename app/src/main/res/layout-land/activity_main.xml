@@ -4,7 +4,7 @@
         <LinearLayout android:layout_width="85dp" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_horizontal" android:paddingTop="10dp" android:paddingBottom="10dp">
             <ImageButton android:layout_width="43dp" android:layout_height="43dp" android:id="@+id/btn_nav" android:src="@drawable/ic_nav" android:background="@drawable/round_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_nav"/>
             <LinearLayout android:layout_width="65dp" android:layout_height="0dp" android:orientation="vertical" android:gravity="center_horizontal" android:background="@drawable/side_bar" android:paddingTop="12dp" android:paddingBottom="12dp" android:layout_marginTop="9dp" android:layout_weight="1">
-                <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_calendar" android:src="@drawable/ic_calendar" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_calendar"/>
+                <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_home" android:src="@drawable/ic_home" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_home"/>
                 <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
                 <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_music" android:src="@drawable/ic_music" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_music"/>
                 <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
@@ -24,7 +24,7 @@
         </LinearLayout>
         <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical">
             <LinearLayout android:layout_width="match_parent" android:layout_height="41dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingEnd="8dp">
-                <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="h:mm" android:format24Hour="HH:mm" android:textSize="17sp" android:textColor="@color/text" android:includeFontPadding="false" android:textStyle="bold" android:layout_marginStart="44dp"/>
+                <TextClock android:id="@+id/top_clock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="h:mm" android:format24Hour="HH:mm" android:textSize="17sp" android:textColor="@color/text" android:includeFontPadding="false" android:textStyle="bold" android:layout_marginStart="44dp"/>
                 <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="EEEE, d MMMM" android:format24Hour="EEEE, d MMMM" android:textSize="12sp" android:textColor="@color/muted" android:includeFontPadding="false" android:layout_marginStart="9dp"/>
                 <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
                 <ImageButton android:layout_width="32dp" android:layout_height="32dp" android:id="@+id/btn_wifi" android:src="@drawable/ic_wifi" android:background="@drawable/round_button" android:padding="7dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_wifi" android:layout_marginStart="3dp"/>
@@ -32,8 +32,8 @@
                 <ImageButton android:layout_width="32dp" android:layout_height="32dp" android:id="@+id/btn_voice" android:src="@drawable/ic_mic" android:background="@drawable/round_button" android:padding="7dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_voice" android:layout_marginStart="3dp"/>
                 <ImageButton android:layout_width="32dp" android:layout_height="32dp" android:id="@+id/btn_settings" android:src="@drawable/ic_gear" android:background="@drawable/round_button" android:padding="7dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_settings" android:layout_marginStart="3dp"/>
             </LinearLayout>
-            <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:background="@drawable/cluster_outer" android:layout_marginEnd="7dp" android:layout_weight="1" android:layout_marginBottom="10dp">
-                <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/cluster_inner" android:layout_margin="18dp"/>
+            <FrameLayout android:id="@+id/cluster" android:layout_width="match_parent" android:layout_height="0dp" android:background="@drawable/cluster_outer" android:layout_marginEnd="7dp" android:layout_weight="1" android:layout_marginBottom="10dp">
+                <View android:id="@+id/cluster_ring" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/cluster_inner" android:layout_margin="18dp"/>
                 <com.dayiroglu.ollo.CockpitPager android:id="@+id/pager" android:layout_width="match_parent" android:layout_height="match_parent">
                     <com.dayiroglu.ollo.CircleFrame android:layout_width="match_parent" android:layout_height="match_parent">
                         <com.dayiroglu.ollo.SpeedGaugeView android:layout_width="290dp" android:layout_height="290dp" android:id="@+id/gauge" android:layout_gravity="start|center_vertical" android:layout_marginStart="37dp" android:tag="left"/>

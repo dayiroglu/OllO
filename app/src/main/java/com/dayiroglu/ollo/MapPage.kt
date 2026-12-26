@@ -29,6 +29,7 @@ class MapPage(private val activity: Activity) {
     private fun live() = prefs.getInt(LIVE, 1) == 1
 
     private fun options() = JSONObject()
+        .put("accent", String.format("#%06X", 0xFFFFFF and Accent.color(activity)))
         .put("light", Look.isLight(activity))
         .put("heading", prefs.getInt(HEADING, 1) == 1)
         .put("tilt", prefs.getInt(TILT, 1) == 1)
@@ -83,6 +84,10 @@ class MapPage(private val activity: Activity) {
         val bearing = if (location.hasBearing() && location.speed > 1.5f) location.bearing.toString() else "null"
         val speed = location.speed * 3.6f
         web?.evaluateJavascript("window.move&&move(${location.longitude},${location.latitude},$bearing,$speed)", null)
+    }
+
+    fun restyle() {
+        web?.evaluateJavascript("window.apply&&apply(${options()})", null)
     }
 
     /** Picks up settings changed meanwhile. */

@@ -167,6 +167,26 @@
     <string name="downloading">İndiriliyor…</string>
     <string name="allow_install">OllO için yüklemeye izin verip tekrar deneyin</string>
     <string name="update_failed">Güncelleme yüklenemedi</string>
+    <string name="btn_home">Ana sayfa</string>
+    <string name="status_icons">Wi-Fi ve Bluetooth simgeleri</string>
+    <string name="status_icons_hint">Üst çubukta; dokununca ayarları açılır</string>
+    <string name="clock_format">Saat biçimi</string>
+    <string name="clock_format_hint">Üst çubuktaki saat</string>
+    <string name="hours_12">12 sa</string>
+    <string name="hours_24">24 sa</string>
+    <string name="theme_mode">Mod</string>
+    <string name="theme_mode_hint">Otomatik: gün doğumu ve batımına göre. Sistem: ekranı izler</string>
+    <string name="dark">Koyu</string>
+    <string name="light">Açık</string>
+    <string name="system">Sistem</string>
+    <string name="accent">Renk</string>
+    <string name="accent_hint">Vurgu rengi; sonuncusu albüm kapağına göre değişir</string>
+    <string name="text_size">Yazı boyutu</string>
+    <string name="text_size_hint">Daha kolay okumak veya daha çok sığdırmak için</string>
+    <string name="size_s">S</string>
+    <string name="size_m">M</string>
+    <string name="size_l">L</string>
+    <string name="size_xl">XL</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>

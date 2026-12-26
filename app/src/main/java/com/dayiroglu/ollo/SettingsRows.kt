@@ -1,9 +1,12 @@
 package com.dayiroglu.ollo
 
 import android.app.Activity
+import android.content.res.ColorStateList
+import android.graphics.drawable.GradientDrawable
 import android.graphics.Typeface
 import android.view.Gravity
 import android.view.View
+import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.Switch
 import android.widget.TextView
@@ -35,14 +38,30 @@ class SettingsRows(private val activity: Activity, private val page: LinearLayou
     }
 
     fun value(title: Int, hint: Int, value: String, click: () -> Unit) =
-        card(title, hint, label("$value  ›", 14f, R.color.orange), click)
+        card(title, hint, label("$value  ›", 14f, R.color.text).apply { setTextColor(Accent.color(activity)) }, click)
 
     fun toggle(title: Int, hint: Int, on: Boolean, change: (Boolean) -> Unit) {
         val switch = Switch(activity).apply {
             isChecked = on
             setOnCheckedChangeListener { _, checked -> change(checked) }
+            val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
+            thumbTintList = ColorStateList(states, intArrayOf(Accent.color(activity), activity.getColor(R.color.muted)))
+            trackTintList = thumbTintList
         }
         card(title, hint, switch) { switch.toggle() }
+    }
+
+    /** A card with the control on its own line, for wide controls. */
+    private fun tall(title: Int, hint: Int, control: View) {
+        val card = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundResource(R.drawable.card)
+            setPadding(dp(18), dp(14), dp(18), dp(14))
+        }
+        card.addView(label(activity.getString(title), 16f, R.color.text, true))
+        card.addView(label(activity.getString(hint), 12f, R.color.muted))
+        card.addView(control, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(10) })
+        page.addView(card, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
     }
 
     /** One of a few options side by side. */
@@ -55,12 +74,42 @@ class SettingsRows(private val activity: Activity, private val page: LinearLayou
             val item = label(activity.getString(option), 13f, R.color.text).apply {
                 gravity = Gravity.CENTER
                 setPadding(dp(14), 0, dp(14), 0)
-                setBackgroundResource(R.drawable.tab)
+                background = tab(activity)
                 isSelected = index == selected
                 setOnClickListener { pick(index) }
             }
             bar.addView(item, LinearLayout.LayoutParams(-2, dp(40)))
         }
-        card(title, hint, bar, null)
+        tall(title, hint, bar)
+    }
+
+    /** Round colour samples; the last one stands for the album art. */
+    fun colors(title: Int, hint: Int, selected: Int, pick: (Int) -> Unit) {
+        val bar = LinearLayout(activity)
+        for (index in 0..Accent.DYNAMIC) {
+            val circle = if (index == Accent.DYNAMIC) {
+                GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(
+                    Accent.PRESETS[3], Accent.PRESETS[7], Accent.PRESETS[1], Accent.PRESETS[5], Accent.PRESETS[4]
+                ))
+            } else {
+                GradientDrawable().apply { setColor(Accent.PRESETS[index]) }
+            }
+            circle.shape = GradientDrawable.OVAL
+            if (index == selected) circle.setStroke(dp(3), activity.getColor(R.color.text))
+            val sample = View(activity).apply {
+                background = circle
+                setOnClickListener { pick(index) }
+            }
+            bar.addView(sample, LinearLayout.LayoutParams(dp(34), dp(34)).apply { marginEnd = dp(10) })
+        }
+        tall(title, hint, HorizontalScrollView(activity).apply { addView(bar) })
+    }
+
+    companion object {
+        fun tab(activity: Activity) = Accent.selectable(
+            activity,
+            Accent.shape(activity, 0, 22f),
+            Accent.shape(activity, Accent.color(activity), 22f)
+        )
     }
 }

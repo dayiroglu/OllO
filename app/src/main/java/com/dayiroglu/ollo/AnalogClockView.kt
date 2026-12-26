@@ -11,7 +11,6 @@ import java.util.Calendar
 class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
     private val white = context.getColor(R.color.text)
-    private val orange = Color.parseColor("#FF7A1A")
 
     private val tick = object : Runnable {
         override fun run() {
@@ -33,6 +32,7 @@ class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, at
     }
 
     override fun onDraw(canvas: Canvas) {
+        val orange = Accent.color(context)
         // Drawn on a 302 x 302 grid, centre 151.
         canvas.scale(width / 302f, height / 302f)
         paint.style = Paint.Style.FILL

@@ -1,6 +1,9 @@
 package com.dayiroglu.ollo
 
 import android.Manifest
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
+import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -12,6 +15,9 @@ import android.provider.Settings
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.ViewGroup
+import android.view.animation.DecelerateInterpolator
+import android.widget.TextClock
 import android.widget.ImageButton
 import android.widget.Toast
 
@@ -24,7 +30,6 @@ class MainActivity : Activity() {
     }
 
     private lateinit var trip: TripComputer
-    private var dockBottom = false
     private lateinit var pager: CockpitPager
     private lateinit var music: MusicPage
     private lateinit var radio: RadioPage
@@ -33,11 +38,18 @@ class MainActivity : Activity() {
     private lateinit var browser: BrowserPage
     private lateinit var map: MapPage
     private var expanded = false
+    private var sliding: ValueAnimator? = null
+    private var fullHeight = 0
+    private var fullMargin = 0
+    private var look = ""
+    private var light = false
 
     // Checks once a minute; Weather itself decides whether a new forecast is due.
     private val weatherTick = object : Runnable {
         override fun run() {
             Weather.refresh(this@MainActivity) { Weather.show(this@MainActivity) }
+            // Automatic mode changes over at sunrise and sunset.
+            if (Look.mode(this@MainActivity) == Look.AUTO && Look.isLight(this@MainActivity) != light) recreate()
             pager.postDelayed(this, 60_000)
         }
     }
@@ -45,7 +57,9 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        dockBottom = readDockBottom()
+        look = Look.signature(this)
+        light = Look.isLight(this)
+        val dockBottom = Look.prefs(this).getBoolean(SettingsActivity.DOCK_BOTTOM, false)
         val landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         setContentView(if (dockBottom && landscape) R.layout.activity_main_bottom else R.layout.activity_main)
         findViewById<View>(R.id.card_maintenance).setOnClickListener {
@@ -57,7 +71,11 @@ class MainActivity : Activity() {
         pager = findViewById(R.id.pager)
         val dots = findViewById<DotsView>(R.id.dots)
         dots.count = pager.childCount
-        music = MusicPage(this)
+        music = MusicPage(this) {
+            Accent.paint(this)
+            radio.redraw()
+            map.restyle()
+        }
         radio = RadioPage(this)
         phone = PhonePage(this)
         fuel = FuelPage(this)
@@ -67,7 +85,7 @@ class MainActivity : Activity() {
             dots.selected = it
             // The map and the browser have the pull button where the dots are.
             dots.visibility = if (it >= BROWSER) View.INVISIBLE else View.VISIBLE
-            expand(false)
+            expand(false, animate = false)
             when (it) {
                 PHONE -> phone.load()
                 FUEL -> fuel.show()
@@ -77,6 +95,7 @@ class MainActivity : Activity() {
         }
         setUpPull(R.id.pull_browser)
         setUpPull(R.id.pull_map)
+        applyLook()
         pager.show(savedInstanceState?.getInt("page") ?: 0, animate = false)
         findViewById<View>(R.id.btn_music).setOnClickListener { pager.show(1) }
         findViewById<View>(R.id.btn_radio).setOnClickListener { pager.show(2) }
@@ -94,7 +113,7 @@ class MainActivity : Activity() {
         }
 
         findViewById<View>(R.id.btn_nav).setOnClickListener { Projection.open(this) }
-        open(R.id.btn_calendar, category(Intent.CATEGORY_APP_CALENDAR))
+        findViewById<View>(R.id.btn_home).setOnClickListener { pager.show(0) }
         open(R.id.btn_apps, Intent(this, AppsActivity::class.java))
         open(R.id.btn_wifi, Intent(Settings.ACTION_WIFI_SETTINGS))
         open(R.id.btn_bluetooth, Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
@@ -109,15 +128,31 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun readDockBottom() = getSharedPreferences(SettingsActivity.PREFS, Context.MODE_PRIVATE)
-        .getBoolean(SettingsActivity.DOCK_BOTTOM, false)
+    private fun applyLook() {
+        val prefs = Look.prefs(this)
+        val clock = findViewById<TextClock>(R.id.top_clock)
+        when (prefs.getInt(Look.CLOCK, 0)) {
+            1 -> {
+                clock.format12Hour = "h:mm a"
+                clock.format24Hour = "h:mm a"
+            }
+            2 -> {
+                clock.format12Hour = "HH:mm"
+                clock.format24Hour = "HH:mm"
+            }
+        }
+        val icons = if (prefs.getBoolean(Look.ICONS, true)) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.btn_wifi).visibility = icons
+        findViewById<View>(R.id.btn_bluetooth).visibility = icons
+        Accent.paint(this)
+    }
 
     private fun showMaintenance() =
         Maintenance.show(findViewById(R.id.maintenance_rows), Maintenance.load(this).take(2), false)
 
     override fun onResume() {
         super.onResume()
-        if (dockBottom != readDockBottom()) recreate() else showMaintenance()
+        if (look != Look.signature(this)) recreate() else showMaintenance()
     }
 
     override fun onStart() {
@@ -191,12 +226,52 @@ class MainActivity : Activity() {
         button.setOnClickListener { expand(!expanded) }
     }
 
-    private fun expand(value: Boolean) {
+    /** Slides the cards away (or back) and flips the arrows. */
+    private fun expand(value: Boolean, animate: Boolean = true) {
+        if (value == expanded) return
         expanded = value
-        val cards = findViewById<View>(R.id.card_maintenance).parent as View
-        (cards.parent as View).visibility = if (value) View.GONE else View.VISIBLE
-        findViewById<View>(R.id.pull_browser).rotation = if (value) 180f else 0f
-        findViewById<View>(R.id.pull_map).rotation = if (value) 180f else 0f
+        val cards = (findViewById<View>(R.id.card_maintenance).parent as View).parent as View
+        val params = cards.layoutParams as ViewGroup.MarginLayoutParams
+        sliding?.cancel()
+        if (fullHeight == 0) {
+            fullHeight = cards.height
+            fullMargin = params.bottomMargin
+        }
+        val duration = if (animate) 320L else 0L
+        for (id in intArrayOf(R.id.pull_browser, R.id.pull_map)) {
+            findViewById<View>(id).animate().rotation(if (value) 180f else 0f).setDuration(duration).start()
+        }
+        fun set(share: Float) {
+            params.height = (fullHeight * share).toInt()
+            params.bottomMargin = (fullMargin * share).toInt()
+            cards.alpha = share
+            cards.layoutParams = params
+        }
+        fun finish() {
+            set(1f)
+            params.height = ViewGroup.LayoutParams.WRAP_CONTENT
+            cards.alpha = 1f
+            cards.visibility = if (expanded) View.GONE else View.VISIBLE
+            cards.layoutParams = params
+        }
+        if (!animate) return finish()
+        val from = if (cards.visibility == View.VISIBLE) params.height.takeIf { it >= 0 } ?: fullHeight else 0
+        cards.visibility = View.VISIBLE
+        sliding = ValueAnimator.ofFloat(from.toFloat() / fullHeight, if (value) 0f else 1f).apply {
+            this.duration = duration
+            interpolator = DecelerateInterpolator()
+            addUpdateListener { set(it.animatedValue as Float) }
+            addListener(object : AnimatorListenerAdapter() {
+                private var cancelled = false
+                override fun onAnimationCancel(animation: Animator) {
+                    cancelled = true
+                }
+                override fun onAnimationEnd(animation: Animator) {
+                    if (!cancelled) finish()
+                }
+            })
+            start()
+        }
     }
 
     private fun category(name: String) = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, name)

@@ -2,20 +2,65 @@ package com.dayiroglu.ollo
 
 import android.content.Context
 import android.content.res.Configuration
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import org.json.JSONObject
 
-/** Dark or light, and a limit on text enlargement: the dashboard already scales to the screen. */
+/** Mode, text size and the other appearance choices. */
 object Look {
-    private const val LIGHT = "light"
+    const val MODE = "theme_mode"
+    const val TEXT = "text_size"
+    const val CLOCK = "clock_format"
+    const val ICONS = "status_icons"
 
-    private fun prefs(context: Context) = context.getSharedPreferences(SettingsActivity.PREFS, Context.MODE_PRIVATE)
+    const val DARK = 0
+    const val LIGHT = 1
+    const val AUTO = 2
 
-    fun isLight(context: Context) = prefs(context).getBoolean(LIGHT, false)
+    fun prefs(context: Context) = context.getSharedPreferences(SettingsActivity.PREFS, Context.MODE_PRIVATE)
 
-    fun toggle(context: Context) = prefs(context).edit().putBoolean(LIGHT, !isLight(context)).apply()
+    fun mode(context: Context) = prefs(context).getInt(MODE, if (prefs(context).getBoolean("light", false)) LIGHT else DARK)
+
+    fun isLight(context: Context) = when (mode(context)) {
+        DARK -> false
+        LIGHT -> true
+        AUTO -> daytime(context)
+        // Follow the screen; some head units switch it with the headlights.
+        else -> context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK != Configuration.UI_MODE_NIGHT_YES
+    }
+
+    /** Between sunrise and sunset, from the last forecast. */
+    private fun daytime(context: Context): Boolean {
+        var rise = "07:00"
+        var set = "19:00"
+        try {
+            val data = context.getSharedPreferences("weather", Context.MODE_PRIVATE).getString("data", null)
+            val daily = JSONObject(data!!).getJSONObject("daily")
+            rise = daily.getJSONArray("sunrise").getString(0).takeLast(5)
+            set = daily.getJSONArray("sunset").getString(0).takeLast(5)
+        } catch (e: Exception) {
+            // No forecast yet.
+        }
+        val now = SimpleDateFormat("HH:mm", Locale.US).format(Date())
+        return now >= rise && now < set
+    }
+
+    /** The dock button: always to the other of dark and light. */
+    fun toggle(context: Context) =
+        prefs(context).edit().putInt(MODE, if (isLight(context)) DARK else LIGHT).apply()
+
+    /** Changes when the home screen has to be rebuilt. */
+    fun signature(context: Context) = prefs(context).let {
+        listOf(mode(context), it.getInt(TEXT, 1), it.getInt(Accent.KEY, 0), it.getInt(CLOCK, 0),
+            it.getBoolean(ICONS, true), it.getBoolean(SettingsActivity.DOCK_BOTTOM, false)).joinToString()
+    }
 
     fun wrap(base: Context): Context {
         val configuration = Configuration(base.resources.configuration)
-        configuration.fontScale = configuration.fontScale.coerceAtMost(1.1f)
+        // The dashboard already scales to the screen, so system enlargement is limited.
+        val size = floatArrayOf(0.9f, 1f, 1.08f, 1.16f)[prefs(base).getInt(TEXT, 1).coerceIn(0, 3)]
+        configuration.fontScale = configuration.fontScale.coerceAtMost(1.1f) * size
         val night = if (isLight(base)) Configuration.UI_MODE_NIGHT_NO else Configuration.UI_MODE_NIGHT_YES
         configuration.uiMode = configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv() or night
         return base.createConfigurationContext(configuration)

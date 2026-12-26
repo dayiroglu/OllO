@@ -29,7 +29,7 @@ class FuelGaugeView(context: Context, attrs: AttributeSet?) : View(context, attr
         paint.style = Paint.Style.FILL
         val share = level
         val bars = if (share == null) 0 else ceil(share * 6).toInt()
-        val full = Color.parseColor(if (bars <= 1) "#EF5B5B" else "#F5A623")
+        val full = if (bars <= 1) Color.parseColor("#EF5B5B") else Accent.color(context)
         for (i in 0 until 6) {
             paint.color = if (i >= 6 - bars) full else context.getColor(R.color.raised)
             val top = 31f + i * 33.5f

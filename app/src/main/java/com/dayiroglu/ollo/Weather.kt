@@ -172,6 +172,7 @@ object Weather {
                 " / " + degrees(daily.getJSONArray("temperature_2m_min").getDouble(i))
             days.addView(row)
         }
+        dialog.findViewById<View>(R.id.close).background = Accent.shape(activity, Accent.color(activity), 22f)
         dialog.findViewById<View>(R.id.close).setOnClickListener { dialog.dismiss() }
         dialog.show()
     }

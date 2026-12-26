@@ -167,6 +167,26 @@
     <string name="downloading">Downloading…</string>
     <string name="allow_install">Allow installs from OllO, then try again</string>
     <string name="update_failed">Update could not be installed</string>
+    <string name="btn_home">Home</string>
+    <string name="status_icons">Wi-Fi and Bluetooth icons</string>
+    <string name="status_icons_hint">In the top bar; tap one to open its settings</string>
+    <string name="clock_format">Clock format</string>
+    <string name="clock_format_hint">Clock in the top bar</string>
+    <string name="hours_12">12 h</string>
+    <string name="hours_24">24 h</string>
+    <string name="theme_mode">Mode</string>
+    <string name="theme_mode_hint">Auto: by sunrise and sunset. System: follows the screen</string>
+    <string name="dark">Dark</string>
+    <string name="light">Light</string>
+    <string name="system">System</string>
+    <string name="accent">Color</string>
+    <string name="accent_hint">Highlights; the last one follows the album art</string>
+    <string name="text_size">Text size</string>
+    <string name="text_size_hint">For easier reading or fitting more</string>
+    <string name="size_s">S</string>
+    <string name="size_m">M</string>
+    <string name="size_l">L</string>
+    <string name="size_xl">XL</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

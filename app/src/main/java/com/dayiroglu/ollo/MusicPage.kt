@@ -16,7 +16,7 @@ import android.widget.ImageButton
 import android.widget.TextView
 
 /** Controls whatever music app is playing. */
-class MusicPage(private val activity: Activity) {
+class MusicPage(private val activity: Activity, private val recolor: () -> Unit) {
     private val audio = activity.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private val sessions = activity.getSystemService(Context.MEDIA_SESSION_SERVICE) as MediaSessionManager
     private val play = activity.findViewById<ImageButton>(R.id.music_play)
@@ -25,6 +25,7 @@ class MusicPage(private val activity: Activity) {
     private val disc = activity.findViewById<DiscView>(R.id.disc)
     private val dial = activity.findViewById<DiscView?>(R.id.dial)
     private var allowed = false
+    private var colored: android.graphics.Bitmap? = null
 
     private val tick = object : Runnable {
         override fun run() {
@@ -130,6 +131,12 @@ class MusicPage(private val activity: Activity) {
         disc.art = data?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
             ?: data?.getBitmap(MediaMetadata.METADATA_KEY_ART)
             ?: song?.let { Covers.find(activity, it, data.getString(MediaMetadata.METADATA_KEY_ARTIST).orEmpty()) }
+        disc.art?.let { art ->
+            if (art !== colored) {
+                colored = art
+                if (Accent.fromArt(activity, art)) recolor()
+            }
+        }
         val playing = controller?.playbackState?.state == PlaybackState.STATE_PLAYING || audio.isMusicActive
         play.setImageResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play)
         if (disc.playing != playing) {

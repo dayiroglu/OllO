@@ -167,6 +167,26 @@
     <string name="downloading">Descargando…</string>
     <string name="allow_install">Permite instalar desde OllO y repite</string>
     <string name="update_failed">No se pudo actualizar</string>
+    <string name="btn_home">Inicio</string>
+    <string name="status_icons">Iconos de Wi-Fi y Bluetooth</string>
+    <string name="status_icons_hint">En la barra superior; toca para ajustes</string>
+    <string name="clock_format">Formato de hora</string>
+    <string name="clock_format_hint">Reloj de la barra superior</string>
+    <string name="hours_12">12 h</string>
+    <string name="hours_24">24 h</string>
+    <string name="theme_mode">Modo</string>
+    <string name="theme_mode_hint">Auto: según el sol. Sistema: sigue la pantalla</string>
+    <string name="dark">Oscuro</string>
+    <string name="light">Claro</string>
+    <string name="system">Sistema</string>
+    <string name="accent">Color</string>
+    <string name="accent_hint">El último sigue la carátula</string>
+    <string name="text_size">Tamaño de texto</string>
+    <string name="text_size_hint">Leer mejor o ver más</string>
+    <string name="size_s">S</string>
+    <string name="size_m">M</string>
+    <string name="size_l">L</string>
+    <string name="size_xl">XL</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>
