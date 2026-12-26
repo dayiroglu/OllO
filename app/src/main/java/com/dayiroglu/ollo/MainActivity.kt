@@ -25,6 +25,12 @@ class MainActivity : Activity() {
             pager.postDelayed(this, 60_000)
         }
     }
+    override fun attachBaseContext(base: Context) {
+        val configuration = Configuration(base.resources.configuration)
+        configuration.fontScale = configuration.fontScale.coerceAtMost(1.1f)
+        super.attachBaseContext(base.createConfigurationContext(configuration))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         dockBottom = readDockBottom()

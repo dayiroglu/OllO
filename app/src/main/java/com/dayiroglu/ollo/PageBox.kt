@@ -14,7 +14,7 @@ class PageBox(context: Context, attrs: AttributeSet?) : FrameLayout(context, att
         val height = MeasureSpec.getSize(heightMeasureSpec)
         val child = getChildAt(0)
         val design = child.layoutParams
-        factor = min(width.toFloat() / design.width, height.toFloat() / design.height)
+        factor = minOf(1f, width.toFloat() / design.width, height.toFloat() / design.height)
         child.measure(
             MeasureSpec.makeMeasureSpec((width / factor).toInt(), MeasureSpec.EXACTLY),
             MeasureSpec.makeMeasureSpec((height / factor).toInt(), MeasureSpec.EXACTLY)

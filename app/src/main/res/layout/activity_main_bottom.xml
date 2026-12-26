@@ -10,11 +10,11 @@
             <ImageButton android:layout_width="32dp" android:layout_height="32dp" android:id="@+id/btn_voice" android:src="@drawable/ic_mic" android:background="@drawable/round_button" android:padding="7dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_voice" android:layout_marginStart="3dp"/>
             <ImageButton android:layout_width="32dp" android:layout_height="32dp" android:id="@+id/btn_settings" android:src="@drawable/ic_gear" android:background="@drawable/round_button" android:padding="7dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_settings" android:layout_marginStart="3dp"/>
         </LinearLayout>
-        <FrameLayout android:layout_width="match_parent" android:layout_height="288dp" android:background="@drawable/cluster_outer">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:background="@drawable/cluster_outer" android:layout_weight="1" android:layout_marginBottom="10dp">
             <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/cluster_inner" android:layout_margin="17dp"/>
             <com.dayiroglu.ollo.CockpitPager android:id="@+id/pager" android:layout_width="match_parent" android:layout_height="match_parent">
-                <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
-                    <com.dayiroglu.ollo.SpeedGaugeView android:layout_width="232dp" android:layout_height="232dp" android:id="@+id/gauge" android:layout_gravity="start|center_vertical" android:layout_marginStart="32dp"/>
+                <com.dayiroglu.ollo.CircleFrame android:layout_width="match_parent" android:layout_height="match_parent">
+                    <com.dayiroglu.ollo.SpeedGaugeView android:layout_width="232dp" android:layout_height="232dp" android:id="@+id/gauge" android:layout_gravity="start|center_vertical" android:layout_marginStart="32dp" android:tag="left"/>
                     <LinearLayout android:layout_width="480dp" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:layout_gravity="center">
                         <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="EEEE" android:format24Hour="EEEE" android:textSize="13sp" android:textColor="@color/muted" android:includeFontPadding="false"/>
                         <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="d MMMM" android:format24Hour="d MMMM" android:textSize="24sp" android:textColor="@color/text" android:includeFontPadding="false" android:layout_marginTop="4dp"/>
@@ -37,8 +37,8 @@
                             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/today" android:textSize="10sp" android:textColor="@color/muted" android:includeFontPadding="false" android:layout_marginStart="6dp"/>
                         </LinearLayout>
                     </LinearLayout>
-                    <com.dayiroglu.ollo.AnalogClockView android:layout_width="242dp" android:layout_height="242dp" android:layout_gravity="end|center_vertical" android:layout_marginEnd="25dp"/>
-                </FrameLayout>
+                    <com.dayiroglu.ollo.AnalogClockView android:layout_width="242dp" android:layout_height="242dp" android:layout_gravity="end|center_vertical" android:layout_marginEnd="25dp" android:tag="right"/>
+                </com.dayiroglu.ollo.CircleFrame>
                 <com.dayiroglu.ollo.PageBox android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/page_music">
                     <include layout="@layout/page_music"/>
                 </com.dayiroglu.ollo.PageBox>
@@ -48,8 +48,7 @@
             </com.dayiroglu.ollo.CockpitPager>
             <com.dayiroglu.ollo.DotsView android:id="@+id/dots" android:layout_width="match_parent" android:layout_height="16dp" android:layout_gravity="bottom" android:layout_marginBottom="18dp"/>
         </FrameLayout>
-        <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="113dp" android:orientation="horizontal">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="118dp" android:orientation="horizontal">
             <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:clickable="true" android:focusable="true" android:orientation="vertical" android:background="@drawable/panel" android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingTop="12dp" android:layout_weight="454" android:id="@+id/card_maintenance">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/maintenance" android:textSize="12sp" android:textColor="@color/text" android:includeFontPadding="false" android:textStyle="bold"/>
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/maintenance_rows" android:orientation="vertical"/>
