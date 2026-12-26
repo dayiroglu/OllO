@@ -1,5 +1,6 @@
 package com.dayiroglu.ollo
 
+import android.Manifest
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -10,9 +11,16 @@ import android.view.View
 import android.widget.Toast
 
 class MainActivity : Activity() {
+    private lateinit var trip: TripComputer
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        trip = TripComputer(this, findViewById(R.id.gauge), findViewById(R.id.trip))
+        if (!trip.hasPermission()) {
+            requestPermissions(
+                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1
+            )
+        }
 
         open(R.id.btn_nav, Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0")))
         open(R.id.btn_calendar, category(Intent.CATEGORY_APP_CALENDAR))
@@ -30,6 +38,20 @@ class MainActivity : Activity() {
         for (id in intArrayOf(R.id.btn_radio, R.id.btn_fuel, R.id.btn_theme)) {
             findViewById<View>(id)?.setOnClickListener { toast(R.string.coming_soon) }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        trip.start()
+    }
+
+    override fun onStop() {
+        trip.stop()
+        super.onStop()
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        trip.start()
     }
 
     private fun category(name: String) = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, name)

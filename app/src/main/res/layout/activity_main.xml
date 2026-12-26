@@ -11,8 +11,8 @@
 <ImageButton android:layout_width="32dp" android:layout_height="32dp" android:id="@+id/btn_voice" android:src="@drawable/ic_mic" android:background="@drawable/round_button" android:padding="7dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_voice" android:layout_marginStart="3dp" />
 <ImageButton android:layout_width="32dp" android:layout_height="32dp" android:id="@+id/btn_settings" android:src="@drawable/ic_gear" android:background="@drawable/round_button" android:padding="7dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_settings" android:layout_marginStart="3dp" />
 </LinearLayout>
-<LinearLayout android:layout_width="match_parent" android:layout_height="700dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/cluster_outer">
-<com.dayiroglu.ollo.SpeedGaugeView android:layout_width="260dp" android:layout_height="260dp"  />
+<LinearLayout android:layout_width="match_parent" android:layout_height="700dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/cluster_portrait">
+<com.dayiroglu.ollo.SpeedGaugeView android:layout_width="260dp" android:layout_height="260dp" android:id="@+id/gauge"  />
 <LinearLayout android:layout_width="288dp" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:layout_gravity="center">
 <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="EEEE" android:format24Hour="EEEE" android:textSize="13sp" android:textColor="@color/muted" android:includeFontPadding="false"  />
 <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="d MMMM" android:format24Hour="d MMMM" android:textSize="24sp" android:textColor="@color/text" android:includeFontPadding="false" android:layout_marginTop="4dp" />
@@ -31,14 +31,14 @@
 </LinearLayout>
 </LinearLayout>
 <LinearLayout android:layout_width="match_parent" android:layout_height="30dp" android:orientation="horizontal" android:gravity="center" android:background="@drawable/chip" android:layout_marginTop="6dp">
-<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 km · 0:00" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false"  />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 km · 0:00" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false" android:id="@+id/trip" />
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/today" android:textSize="10sp" android:textColor="@color/muted" android:includeFontPadding="false" android:layout_marginStart="6dp" />
 </LinearLayout>
 </LinearLayout>
 <com.dayiroglu.ollo.AnalogClockView android:layout_width="260dp" android:layout_height="260dp" android:layout_marginTop="8dp" />
 </LinearLayout>
 <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1" />
-<LinearLayout android:layout_width="match_parent" android:layout_height="105dp" android:orientation="horizontal">
+<LinearLayout android:layout_width="match_parent" android:layout_height="122dp" android:orientation="horizontal">
 <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/panel" android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingTop="12dp" android:layout_weight="454" >
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/maintenance" android:textSize="12sp" android:textColor="@color/text" android:includeFontPadding="false" android:textStyle="bold" />
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="12dp">
