@@ -148,6 +148,25 @@
     <string name="live_map_off">लाइव नक्शा बंद है</string>
     <string name="nav_app">नेविगेशन ऐप</string>
     <string name="nav_app_hint">शुरू करें दबाने पर</string>
+    <string name="tab_about">परिचय</string>
+    <string name="counting_km">दूरी गिनी जा रही है</string>
+    <string name="radio_playing">रेडियो चल रहा है</string>
+    <string name="background_km">पृष्ठभूमि में km गिनें</string>
+    <string name="background_km_hint">दूसरे ऐप में भी GPS चालू</string>
+    <string name="check_update">अपडेट जाँचें</string>
+    <string name="check_update_hint">नया संस्करण इंस्टॉल करें</string>
+    <string name="source_code">सोर्स कोड</string>
+    <string name="source_hint">ओपन सोर्स, GPL-3.0</string>
+    <string name="data_sources">डेटा स्रोत</string>
+    <string name="data_sources_hint">Open-Meteo, OpenStreetMap, OpenFreeMap, OSRM, radio-browser.info, iTunes</string>
+    <string name="checking">जाँच हो रही है…</string>
+    <string name="up_to_date">नवीनतम संस्करण है</string>
+    <string name="no_release">अभी कोई रिलीज़ नहीं</string>
+    <string name="update_found">नया संस्करण %s</string>
+    <string name="install">इंस्टॉल</string>
+    <string name="downloading">डाउनलोड हो रहा है…</string>
+    <string name="allow_install">OllO को अनुमति दें, फिर कोशिश करें</string>
+    <string name="update_failed">अपडेट इंस्टॉल नहीं हुआ</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>

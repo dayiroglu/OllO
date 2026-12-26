@@ -1,0 +1,32 @@
+<resources>
+    <color name="background">#F3F4F6</color>
+    <color name="text">#17181C</color>
+    <color name="muted">#6B7280</color>
+    <color name="surface">#FBFBFC</color>
+    <color name="well">#F3F4F6</color>
+    <color name="card_fill">#FFFFFF</color>
+    <color name="dialog_fill">#FFFFFF</color>
+    <color name="row_fill">#EAEBEE</color>
+    <color name="tile">#FFFFFF</color>
+    <color name="chip_fill">#E4E5E9</color>
+    <color name="raised">#E1E3E7</color>
+    <color name="media">#E1E3E7</color>
+    <color name="button_fill">#E4E5E9</color>
+    <color name="line">#DDDFE4</color>
+    <color name="line_card">#DDDFE4</color>
+    <color name="track">#D2D4DA</color>
+    <color name="preview">#C4C7CE</color>
+    <color name="media_line">#C9CCD3</color>
+    <color name="glass">#F2FFFFFF</color>
+    <color name="tint_choice">#FFEBDC</color>
+    <color name="tint_row">#FFE5D1</color>
+    <color name="tint_chip">#FFEBDC</color>
+    <color name="ring">#F6D3BB</color>
+    <color name="cloud">#7C8AA0</color>
+    <color name="dot_off">#C4C7CE</color>
+    <color name="dial_face">#FFFFFF</color>
+    <color name="dial_tick">#A0A3AA</color>
+    <color name="gauge_tick">#85878D</color>
+    <color name="knob_face">#FFFFFF</color>
+    <color name="knob_mark">#6B6D74</color>
+</resources>

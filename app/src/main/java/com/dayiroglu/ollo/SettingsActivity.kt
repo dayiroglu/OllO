@@ -5,6 +5,7 @@ import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.view.LayoutInflater
@@ -25,8 +26,11 @@ class SettingsActivity : Activity() {
         R.id.tab_music to R.id.page_music_settings,
         R.id.tab_care to R.id.page_care,
         R.id.tab_map to R.id.page_map_settings,
-        R.id.tab_system to R.id.page_system
+        R.id.tab_system to R.id.page_system,
+        R.id.tab_about to R.id.page_about
     )
+
+    override fun attachBaseContext(base: Context) = super.attachBaseContext(Look.wrap(base))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -86,6 +90,29 @@ class SettingsActivity : Activity() {
         showTiles(items)
         showMusic()
         showMap()
+        showSystem()
+        showAbout()
+    }
+
+    private fun showSystem() {
+        val rows = rows(R.id.page_background)
+        rows.toggle(R.string.background_km, R.string.background_km_hint, prefs.getBoolean(TripService.KEY, true)) {
+            prefs.edit().putBoolean(TripService.KEY, it).apply()
+            TripService.sync(this)
+        }
+    }
+
+    private fun showAbout() {
+        val rows = rows(R.id.page_about)
+        rows.value(R.string.check_update, R.string.check_update_hint, Updater.version(this)) { Updater.check(this) }
+        rows.value(R.string.source_code, R.string.source_hint, "GitHub") {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/dayiroglu/OllO")))
+            } catch (e: Exception) {
+                Toast.makeText(this, R.string.not_found, Toast.LENGTH_SHORT).show()
+            }
+        }
+        rows.value(R.string.data_sources, R.string.data_sources_hint, "") {}
     }
 
     // Coming back from a system screen may have changed what is shown.

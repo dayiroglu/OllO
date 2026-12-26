@@ -21,7 +21,7 @@ class FuelGaugeView(context: Context, attrs: AttributeSet?) : View(context, attr
         // Drawn on a 138 x 237 grid.
         canvas.scale(width / 138f, height / 237f)
         paint.style = Paint.Style.FILL
-        paint.color = Color.parseColor("#E8E9EC")
+        paint.color = context.getColor(R.color.text)
         canvas.drawRoundRect(43f, 0f, 95f, 24f, 6f, 6f, paint)
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = 6f
@@ -31,7 +31,7 @@ class FuelGaugeView(context: Context, attrs: AttributeSet?) : View(context, attr
         val bars = if (share == null) 0 else ceil(share * 6).toInt()
         val full = Color.parseColor(if (bars <= 1) "#EF5B5B" else "#F5A623")
         for (i in 0 until 6) {
-            paint.color = if (i >= 6 - bars) full else Color.parseColor("#2A2B30")
+            paint.color = if (i >= 6 - bars) full else context.getColor(R.color.raised)
             val top = 31f + i * 33.5f
             canvas.drawRoundRect(14f, top, 124f, top + 28f, 4f, 4f, paint)
         }

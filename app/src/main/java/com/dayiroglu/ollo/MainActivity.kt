@@ -12,6 +12,7 @@ import android.provider.Settings
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import android.widget.ImageButton
 import android.widget.Toast
 
 class MainActivity : Activity() {
@@ -40,11 +41,7 @@ class MainActivity : Activity() {
             pager.postDelayed(this, 60_000)
         }
     }
-    override fun attachBaseContext(base: Context) {
-        val configuration = Configuration(base.resources.configuration)
-        configuration.fontScale = configuration.fontScale.coerceAtMost(1.1f)
-        super.attachBaseContext(base.createConfigurationContext(configuration))
-    }
+    override fun attachBaseContext(base: Context) = super.attachBaseContext(Look.wrap(base))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -104,9 +101,11 @@ class MainActivity : Activity() {
         open(R.id.btn_voice, Intent(Intent.ACTION_VOICE_COMMAND))
         open(R.id.btn_settings, Intent(this, SettingsActivity::class.java))
 
-        // Not built yet.
-        for (id in intArrayOf(R.id.btn_theme)) {
-            findViewById<View>(id)?.setOnClickListener { toast(R.string.coming_soon) }
+        val theme = findViewById<ImageButton>(R.id.btn_theme)
+        theme.setImageResource(if (Look.isLight(this)) R.drawable.ic_moon else R.drawable.ic_sun)
+        theme.setOnClickListener {
+            Look.toggle(this)
+            recreate()
         }
     }
 
@@ -124,6 +123,7 @@ class MainActivity : Activity() {
     override fun onStart() {
         super.onStart()
         trip.start()
+        TripService.sync(this)
         music.start()
         radio.start()
         fuel.show()
@@ -158,6 +158,7 @@ class MainActivity : Activity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         trip.start()
+        TripService.sync(this)
         if (requestCode == 2) phone.load()
     }
 

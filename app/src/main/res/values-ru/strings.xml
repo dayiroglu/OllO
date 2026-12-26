@@ -148,6 +148,25 @@
     <string name="live_map_off">Живая карта выключена</string>
     <string name="nav_app">Навигатор</string>
     <string name="nav_app_hint">Открывается по кнопке «Поехали»</string>
+    <string name="tab_about">О нас</string>
+    <string name="counting_km">Считается пробег</string>
+    <string name="radio_playing">Играет радио</string>
+    <string name="background_km">Считать пробег в фоне</string>
+    <string name="background_km_hint">GPS работает и в других приложениях</string>
+    <string name="check_update">Проверить обновления</string>
+    <string name="check_update_hint">Скачивает и ставит новую версию</string>
+    <string name="source_code">Исходный код</string>
+    <string name="source_hint">Открытый код, GPL-3.0</string>
+    <string name="data_sources">Источники данных</string>
+    <string name="data_sources_hint">Open-Meteo, OpenStreetMap, OpenFreeMap, OSRM, radio-browser.info, iTunes</string>
+    <string name="checking">Проверка…</string>
+    <string name="up_to_date">Установлена новая версия</string>
+    <string name="no_release">Релизов пока нет</string>
+    <string name="update_found">Новая версия %s</string>
+    <string name="install">Установить</string>
+    <string name="downloading">Загрузка…</string>
+    <string name="allow_install">Разрешите установку из OllO и повторите</string>
+    <string name="update_failed">Не удалось обновить</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>

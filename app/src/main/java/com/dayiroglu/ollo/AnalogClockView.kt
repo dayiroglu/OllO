@@ -10,7 +10,7 @@ import java.util.Calendar
 
 class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
-    private val white = Color.parseColor("#F2F3F5")
+    private val white = context.getColor(R.color.text)
     private val orange = Color.parseColor("#FF7A1A")
 
     private val tick = object : Runnable {
@@ -36,7 +36,7 @@ class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, at
         // Drawn on a 302 x 302 grid, centre 151.
         canvas.scale(width / 302f, height / 302f)
         paint.style = Paint.Style.FILL
-        paint.color = Color.parseColor("#141519")
+        paint.color = context.getColor(R.color.dial_face)
         canvas.drawCircle(151f, 151f, 150f, paint)
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = 2f
@@ -45,7 +45,7 @@ class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, at
 
         for (i in 0 until 60) {
             val major = i % 5 == 0
-            paint.color = if (major) white else Color.parseColor("#6A6B70")
+            paint.color = if (major) white else context.getColor(R.color.dial_tick)
             paint.strokeWidth = if (major) 2.5f else 1.2f
             hand(canvas, i * 6f, if (major) -118f else -126f, 134f)
         }
@@ -75,7 +75,7 @@ class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, at
         paint.strokeCap = Paint.Cap.BUTT
 
         canvas.drawCircle(151f, 151f, 8f, paint)
-        paint.color = Color.parseColor("#141519")
+        paint.color = context.getColor(R.color.dial_face)
         canvas.drawCircle(151f, 151f, 3f, paint)
     }
 

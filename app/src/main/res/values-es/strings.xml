@@ -148,6 +148,25 @@
     <string name="live_map_off">El mapa está desactivado</string>
     <string name="nav_app">App de navegación</string>
     <string name="nav_app_hint">Se abre al pulsar Iniciar</string>
+    <string name="tab_about">Acerca de</string>
+    <string name="counting_km">Contando distancia</string>
+    <string name="radio_playing">Radio sonando</string>
+    <string name="background_km">Contar km en segundo plano</string>
+    <string name="background_km_hint">Mantiene el GPS con otras apps</string>
+    <string name="check_update">Buscar actualizaciones</string>
+    <string name="check_update_hint">Descarga e instala la última versión</string>
+    <string name="source_code">Código fuente</string>
+    <string name="source_hint">Código abierto, GPL-3.0</string>
+    <string name="data_sources">Fuentes de datos</string>
+    <string name="data_sources_hint">Open-Meteo, OpenStreetMap, OpenFreeMap, OSRM, radio-browser.info, iTunes</string>
+    <string name="checking">Comprobando…</string>
+    <string name="up_to_date">Tienes la última versión</string>
+    <string name="no_release">Aún no hay versiones</string>
+    <string name="update_found">Nueva versión %s</string>
+    <string name="install">Instalar</string>
+    <string name="downloading">Descargando…</string>
+    <string name="allow_install">Permite instalar desde OllO y repite</string>
+    <string name="update_failed">No se pudo actualizar</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

@@ -22,11 +22,11 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         canvas.scale(width / 290f, height / 290f)
         paint.style = Paint.Style.STROKE
         paint.strokeCap = Paint.Cap.ROUND
-        paint.color = Color.parseColor("#2C2D33")
+        paint.color = context.getColor(R.color.track)
         paint.strokeWidth = 18f
         canvas.drawArc(11f, 11f, 279f, 279f, 135f, 270f, false, paint)
 
-        paint.color = Color.parseColor("#8A8B90")
+        paint.color = context.getColor(R.color.gauge_tick)
         paint.strokeWidth = 2.5f
         paint.strokeCap = Paint.Cap.BUTT
         for (i in 0..10) {
@@ -37,10 +37,10 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         }
 
         paint.style = Paint.Style.FILL
-        paint.color = Color.parseColor("#F2F3F5")
+        paint.color = context.getColor(R.color.text)
         paint.textSize = 62f
         canvas.drawText(speed?.toString() ?: "--", 145f, 158f, paint)
-        paint.color = Color.parseColor("#8A9099")
+        paint.color = context.getColor(R.color.muted)
         paint.textSize = 24f
         canvas.drawText("KM/H", 145f, 203f, paint)
     }

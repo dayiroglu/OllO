@@ -1,6 +1,7 @@
 package com.dayiroglu.ollo
 
 import android.content.Context
+import android.content.Intent
 import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.MediaPlayer
@@ -21,6 +22,17 @@ object RadioPlayer {
     var onChange: () -> Unit = {}
     private var player: MediaPlayer? = null
     private var audio: AudioManager? = null
+    private var app: Context? = null
+
+    private fun service(on: Boolean) {
+        val context = app ?: return
+        val intent = Intent(context, RadioService::class.java)
+        try {
+            if (on) context.startService(intent) else context.stopService(intent)
+        } catch (e: Exception) {
+            // The radio still plays while OllO is on screen.
+        }
+    }
 
     private val focus = AudioManager.OnAudioFocusChangeListener {
         if (it == AudioManager.AUDIOFOCUS_LOSS || it == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) stop()
@@ -29,6 +41,8 @@ object RadioPlayer {
     @Suppress("DEPRECATION")
     fun play(context: Context, target: Station) {
         release()
+        app = context.applicationContext
+        service(true)
         station = target
         audio = (context.applicationContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager).also {
             it.requestAudioFocus(focus, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN)
@@ -56,6 +70,7 @@ object RadioPlayer {
         } catch (e: Exception) {
             state = State.ERROR
         }
+        if (state == State.ERROR) service(false)
         onChange()
     }
 
@@ -66,6 +81,7 @@ object RadioPlayer {
 
     private fun change(new: State) {
         state = new
+        if (new == State.STOPPED || new == State.ERROR) service(false)
         onChange()
     }
 

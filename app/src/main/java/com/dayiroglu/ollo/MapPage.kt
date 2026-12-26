@@ -29,6 +29,7 @@ class MapPage(private val activity: Activity) {
     private fun live() = prefs.getInt(LIVE, 1) == 1
 
     private fun options() = JSONObject()
+        .put("light", Look.isLight(activity))
         .put("heading", prefs.getInt(HEADING, 1) == 1)
         .put("tilt", prefs.getInt(TILT, 1) == 1)
         .put("zoom", prefs.getInt(ZOOM, 0))

@@ -2,6 +2,7 @@ package com.dayiroglu.ollo
 
 import android.app.Activity
 import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ResolveInfo
 import android.os.Bundle
@@ -14,6 +15,8 @@ import android.widget.TextView
 
 /** All launchable apps in a grid. */
 class AppsActivity : Activity() {
+    override fun attachBaseContext(base: Context) = super.attachBaseContext(Look.wrap(base))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val query = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)

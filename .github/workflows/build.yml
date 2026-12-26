@@ -3,9 +3,15 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+      SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+      SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -15,13 +21,37 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
+
+      # With the signing secrets: a signed APK, published as a release on main.
+      - name: Build release
+        if: env.SIGNING_KEY != ''
+        run: |
+          echo "$SIGNING_KEY" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/ollo.p12"
+          SIGNING_KEY_FILE="$RUNNER_TEMP/ollo.p12" gradle assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "OllO-0.1.$BUILD_NUMBER.apk"
+      - name: Publish release
+        if: env.SIGNING_KEY != '' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v0.1.$BUILD_NUMBER" "OllO-0.1.$BUILD_NUMBER.apk" --title "OllO 0.1.$BUILD_NUMBER" --target "$GITHUB_SHA" --generate-notes
+      - uses: actions/upload-artifact@v4
+        if: env.SIGNING_KEY != ''
+        with:
+          name: OllO-release
+          path: OllO-*.apk
+
+      # Without them (forks, or before they are added): a debug APK.
       # Reuse one debug key so a new test APK installs over the old one.
       - uses: actions/cache@v4
+        if: env.SIGNING_KEY == ''
         with:
           path: ~/.android/debug.keystore
           key: debug-keystore-v1
-      - run: gradle assembleDebug
+      - name: Build debug
+        if: env.SIGNING_KEY == ''
+        run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
+        if: env.SIGNING_KEY == ''
         with:
           name: OllO-debug
           path: app/build/outputs/apk/debug/*.apk

@@ -29,7 +29,7 @@ class DotsView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         val step = height * 0.8f
         var x = (width - step * (count - 1)) / 2
         for (i in 0 until count) {
-            paint.color = Color.parseColor(if (i == selected) "#F2F3F5" else "#4A4B50")
+            paint.color = context.getColor(if (i == selected) R.color.text else R.color.dot_off)
             canvas.drawCircle(x, height / 2f, height * 0.22f, paint)
             x += step
         }
@@ -184,7 +184,7 @@ class KnobView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         canvas.scale(width / 290f, height / 290f)
         paint.style = Paint.Style.STROKE
         paint.strokeCap = Paint.Cap.ROUND
-        paint.color = Color.parseColor("#4A4B50")
+        paint.color = context.getColor(R.color.dot_off)
         paint.strokeWidth = 3.5f
         for (i in 0..30) {
             canvas.save()
@@ -193,17 +193,17 @@ class KnobView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             canvas.restore()
         }
         paint.style = Paint.Style.FILL
-        paint.color = Color.parseColor("#1A1B1F")
+        paint.color = context.getColor(R.color.knob_face)
         canvas.drawCircle(145f, 145f, 108f, paint)
         paint.style = Paint.Style.STROKE
-        paint.color = Color.parseColor("#2C2D33")
+        paint.color = context.getColor(R.color.track)
         paint.strokeWidth = 7f
         canvas.drawCircle(145f, 145f, 105f, paint)
         paint.strokeWidth = 1.5f
         canvas.drawCircle(145f, 145f, 88f, paint)
         val share = audio.getStreamVolume(AudioManager.STREAM_MUSIC).toFloat() /
             audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
-        paint.color = Color.parseColor("#9A9BA0")
+        paint.color = context.getColor(R.color.knob_mark)
         paint.strokeWidth = 10f
         canvas.save()
         canvas.rotate(135f + share * 270f, 145f, 145f)

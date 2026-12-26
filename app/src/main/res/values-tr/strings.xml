@@ -148,6 +148,25 @@
     <string name="live_map_off">Canlı harita ayarlardan kapalı</string>
     <string name="nav_app">Navigasyon uygulaması</string>
     <string name="nav_app_hint">Rotada «Başlat» deyince açılır</string>
+    <string name="tab_about">Hakkında</string>
+    <string name="counting_km">Mesafe sayılıyor</string>
+    <string name="radio_playing">Radyo çalıyor</string>
+    <string name="background_km">Arka planda km say</string>
+    <string name="background_km_hint">Başka uygulama açıkken de GPS açık kalır</string>
+    <string name="check_update">Güncellemeyi denetle</string>
+    <string name="check_update_hint">Yeni sürümü indirip yükler</string>
+    <string name="source_code">Kaynak kod</string>
+    <string name="source_hint">Açık kaynak, GPL-3.0</string>
+    <string name="data_sources">Veri kaynakları</string>
+    <string name="data_sources_hint">Open-Meteo, OpenStreetMap, OpenFreeMap, OSRM, radio-browser.info, iTunes</string>
+    <string name="checking">Denetleniyor…</string>
+    <string name="up_to_date">En yeni sürüm yüklü</string>
+    <string name="no_release">Henüz yayınlanmış sürüm yok</string>
+    <string name="update_found">Yeni sürüm %s</string>
+    <string name="install">Yükle</string>
+    <string name="downloading">İndiriliyor…</string>
+    <string name="allow_install">OllO için yüklemeye izin verip tekrar deneyin</string>
+    <string name="update_failed">Güncelleme yüklenemedi</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>
