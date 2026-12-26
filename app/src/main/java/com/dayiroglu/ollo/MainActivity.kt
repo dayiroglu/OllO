@@ -26,7 +26,7 @@ class MainActivity : Activity() {
         open(R.id.btn_voice, Intent(Intent.ACTION_VOICE_COMMAND))
         open(R.id.btn_settings, Intent(Settings.ACTION_SETTINGS))
 
-        // Not built yet. The top bar has no theme button in portrait, so ids are looked up safely.
+        // Not built yet.
         for (id in intArrayOf(R.id.btn_radio, R.id.btn_fuel, R.id.btn_theme)) {
             findViewById<View>(id)?.setOnClickListener { toast(R.string.coming_soon) }
         }
