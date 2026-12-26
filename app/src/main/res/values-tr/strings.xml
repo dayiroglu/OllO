@@ -187,6 +187,20 @@
     <string name="size_m">M</string>
     <string name="size_l">L</string>
     <string name="size_xl">XL</string>
+    <string name="app_tagline">Head-unit Car Launcher - Digital Cockpit</string>
+    <string name="official_download">Resmi indirme</string>
+    <string name="official_download_hint">OllO ücretsizdir. Yalnızca GitHub’dan indirin</string>
+    <string name="app_version">Sürüm</string>
+    <string name="crash_log">Çökme kaydı</string>
+    <string name="crash_log_hint">OllO’nun bu cihazda beklenmedik kapanmaları</string>
+    <string name="view">Gör</string>
+    <string name="no_crash">Kayıtlı çökme yok</string>
+    <string name="copy">Kopyala</string>
+    <string name="community">TOPLULUK</string>
+    <string name="star">GitHub’da yıldız ver</string>
+    <string name="star_hint">Daha çok kişinin OllO’yu bulmasını sağlar</string>
+    <string name="report">Sorun bildir</string>
+    <string name="report_hint">Hata ve önerilerinizi GitHub’a yazın</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>

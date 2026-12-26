@@ -187,6 +187,20 @@
     <string name="size_m">M</string>
     <string name="size_l">L</string>
     <string name="size_xl">XL</string>
+    <string name="app_tagline">Head-unit Car Launcher - Digital Cockpit</string>
+    <string name="official_download">आधिकारिक डाउनलोड</string>
+    <string name="official_download_hint">OllO मुफ़्त है। केवल GitHub से लें</string>
+    <string name="app_version">संस्करण</string>
+    <string name="crash_log">क्रैश लॉग</string>
+    <string name="crash_log_hint">इस डिवाइस पर अचानक बंद होना</string>
+    <string name="view">देखें</string>
+    <string name="no_crash">कोई क्रैश दर्ज नहीं</string>
+    <string name="copy">कॉपी</string>
+    <string name="community">समुदाय</string>
+    <string name="star">GitHub पर स्टार दें</string>
+    <string name="star_hint">अधिक लोगों तक पहुँचाने में मदद</string>
+    <string name="report">समस्या बताएँ</string>
+    <string name="report_hint">GitHub पर त्रुटि और सुझाव</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>

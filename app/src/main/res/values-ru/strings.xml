@@ -187,6 +187,20 @@
     <string name="size_m">M</string>
     <string name="size_l">L</string>
     <string name="size_xl">XL</string>
+    <string name="app_tagline">Head-unit Car Launcher - Digital Cockpit</string>
+    <string name="official_download">Официальная загрузка</string>
+    <string name="official_download_hint">OllO бесплатен. Скачивайте только с GitHub</string>
+    <string name="app_version">Версия</string>
+    <string name="crash_log">Журнал сбоев</string>
+    <string name="crash_log_hint">Неожиданные остановки на устройстве</string>
+    <string name="view">Смотреть</string>
+    <string name="no_crash">Сбоев нет</string>
+    <string name="copy">Копировать</string>
+    <string name="community">СООБЩЕСТВО</string>
+    <string name="star">Звезда на GitHub</string>
+    <string name="star_hint">Помогает другим найти OllO</string>
+    <string name="report">Сообщить о проблеме</string>
+    <string name="report_hint">Ошибки и идеи на GitHub</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>

@@ -7,6 +7,7 @@ import android.graphics.Typeface
 import android.view.Gravity
 import android.view.View
 import android.widget.HorizontalScrollView
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.Switch
 import android.widget.TextView
@@ -22,23 +23,70 @@ class SettingsRows(private val activity: Activity, private val page: LinearLayou
         if (bold) typeface = Typeface.DEFAULT_BOLD
     }
 
+    private var group: LinearLayout? = null
+
+    /** Rows added from here to [endGroup] share one card, divided by lines. */
+    fun startGroup() {
+        group = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundResource(R.drawable.card)
+        }.also { page.addView(it, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) }) }
+    }
+
+    fun endGroup() {
+        group = null
+    }
+
+    fun heading(title: Int) {
+        page.addView(label(activity.getString(title), 12f, R.color.muted, true),
+            LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(20); marginStart = dp(6) })
+    }
+
+    private fun addRow(row: View) {
+        val box = group
+        if (box == null) {
+            row.setBackgroundResource(R.drawable.card)
+            page.addView(row, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+            return
+        }
+        if (box.childCount > 0) {
+            val line = View(activity).apply { setBackgroundColor(activity.getColor(R.color.line_card)) }
+            box.addView(line, LinearLayout.LayoutParams(-1, dp(1)).apply { marginStart = dp(18); marginEnd = dp(18) })
+        }
+        box.addView(row, LinearLayout.LayoutParams(-1, -2))
+    }
+
+    /** Icon, name and one line about the app. */
+    fun header(icon: Int, title: Int, text: Int) {
+        val row = LinearLayout(activity).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(18), dp(16), dp(18), dp(16))
+        }
+        row.addView(ImageView(activity).apply { setImageResource(icon) }, LinearLayout.LayoutParams(dp(56), dp(56)))
+        val words = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
+        words.addView(label(activity.getString(title), 18f, R.color.text, true))
+        words.addView(label(activity.getString(text), 12f, R.color.muted))
+        row.addView(words, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(14) })
+        addRow(row)
+    }
+
     private fun card(title: Int, hint: Int, end: View, click: (() -> Unit)?) {
         val card = LinearLayout(activity).apply {
             gravity = Gravity.CENTER_VERTICAL
-            setBackgroundResource(R.drawable.card)
             setPadding(dp(18), dp(14), dp(18), dp(14))
             if (click != null) setOnClickListener { click() }
         }
         val words = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
         words.addView(label(activity.getString(title), 16f, R.color.text, true))
-        words.addView(label(activity.getString(hint), 12f, R.color.muted))
+        if (hint != 0) words.addView(label(activity.getString(hint), 12f, R.color.muted))
         card.addView(words, LinearLayout.LayoutParams(0, -2, 1f))
         card.addView(end, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(12) })
-        page.addView(card, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+        addRow(card)
     }
 
-    fun value(title: Int, hint: Int, value: String, click: () -> Unit) =
-        card(title, hint, label("$value  ›", 14f, R.color.text).apply { setTextColor(Accent.color(activity)) }, click)
+    /** A row that shows a value, and an arrow if it can be tapped. */
+    fun value(title: Int, hint: Int, value: String, click: (() -> Unit)?) =
+        card(title, hint, label(if (click == null) value else "$value  ›", 14f, R.color.text).apply { setTextColor(Accent.color(activity)) }, click)
 
     fun toggle(title: Int, hint: Int, on: Boolean, change: (Boolean) -> Unit) {
         val switch = Switch(activity).apply {

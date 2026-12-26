@@ -187,6 +187,20 @@
     <string name="size_m">M</string>
     <string name="size_l">L</string>
     <string name="size_xl">XL</string>
+    <string name="app_tagline">Head-unit Car Launcher - Digital Cockpit</string>
+    <string name="official_download">Official download</string>
+    <string name="official_download_hint">OllO is free. Download it only from GitHub</string>
+    <string name="app_version">Version</string>
+    <string name="crash_log">Crash log</string>
+    <string name="crash_log_hint">Unexpected stops of OllO on this device</string>
+    <string name="view">View</string>
+    <string name="no_crash">No crashes recorded</string>
+    <string name="copy">Copy</string>
+    <string name="community">COMMUNITY</string>
+    <string name="star">Star on GitHub</string>
+    <string name="star_hint">Helps more people find OllO</string>
+    <string name="report">Report a problem</string>
+    <string name="report_hint">Bugs and ideas on GitHub</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

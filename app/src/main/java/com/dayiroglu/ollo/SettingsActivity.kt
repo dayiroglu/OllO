@@ -2,6 +2,8 @@ package com.dayiroglu.ollo
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -147,15 +149,48 @@ class SettingsActivity : Activity() {
 
     private fun showAbout() {
         val rows = rows(R.id.page_about)
-        rows.value(R.string.check_update, R.string.check_update_hint, Updater.version(this)) { Updater.check(this) }
-        rows.value(R.string.source_code, R.string.source_hint, "GitHub") {
-            try {
-                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/dayiroglu/OllO")))
-            } catch (e: Exception) {
-                Toast.makeText(this, R.string.not_found, Toast.LENGTH_SHORT).show()
-            }
+        val project = "https://github.com/dayiroglu/OllO"
+        rows.startGroup()
+        rows.header(R.drawable.ic_launcher, R.string.app_name, R.string.app_tagline)
+        rows.value(R.string.official_download, R.string.official_download_hint, "") { browse("$project/releases/latest") }
+        @Suppress("DEPRECATION")
+        val code = packageManager.getPackageInfo(packageName, 0).versionCode
+        rows.value(R.string.app_version, 0, "${Updater.version(this)} ($code)", null)
+        rows.value(R.string.check_update, R.string.check_update_hint, getString(R.string.search)) { Updater.check(this) }
+        rows.value(R.string.crash_log, R.string.crash_log_hint, getString(R.string.view)) { showCrashLog() }
+        rows.endGroup()
+
+        rows.heading(R.string.community)
+        rows.startGroup()
+        rows.value(R.string.star, R.string.star_hint, "★") { browse(project) }
+        rows.value(R.string.report, R.string.report_hint, "") { browse("$project/issues") }
+        rows.value(R.string.source_code, R.string.source_hint, "") { browse(project) }
+        rows.value(R.string.data_sources, R.string.data_sources_hint, "", null)
+        rows.endGroup()
+    }
+
+    private fun browse(address: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(address)))
+        } catch (e: Exception) {
+            Toast.makeText(this, R.string.not_found, Toast.LENGTH_SHORT).show()
         }
-        rows.value(R.string.data_sources, R.string.data_sources_hint, "") {}
+    }
+
+    private fun showCrashLog() {
+        val log = CrashLog.read(this)
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.crash_log)
+            .setMessage(log.ifEmpty { getString(R.string.no_crash) })
+            .setNegativeButton(R.string.close, null)
+        if (log.isNotEmpty()) {
+            dialog.setPositiveButton(R.string.copy) { _, _ ->
+                val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                clipboard.setPrimaryClip(ClipData.newPlainText("OllO", log))
+            }
+            dialog.setNeutralButton(R.string.delete) { _, _ -> CrashLog.clear(this) }
+        }
+        dialog.show()
     }
 
     // Coming back from a system screen may have changed what is shown.

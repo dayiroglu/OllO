@@ -24,6 +24,7 @@
     </queries>
 
     <application
+        android:name=".OllOApp"
         android:allowBackup="true"
         android:usesCleartextTraffic="true"
         android:icon="@drawable/ic_launcher"
