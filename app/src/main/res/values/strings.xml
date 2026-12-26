@@ -56,6 +56,37 @@
     <string name="projection_hint">App opened by the top dock button</string>
     <string name="choose_app">Choose app</string>
     <string name="save">Save</string>
+    <string name="nothing_playing">Nothing playing</string>
+    <string name="music_sources">Radio, Bluetooth or USB</string>
+    <string name="allow_media">Tap to show song details</string>
+    <string name="favorites">FAVORITES</string>
+    <string name="add_radio">+ Add radio</string>
+    <string name="pick_radio">Pick a station</string>
+    <string name="radio_name">Station name</string>
+    <string name="search">Search</string>
+    <string name="no_result">No station found</string>
+    <string name="net_error">No connection</string>
+    <string name="connecting">Connecting…</string>
+    <string name="play_error">This station could not be played</string>
+    <string name="feels">Feels like</string>
+    <string name="humidity">Humidity</string>
+    <string name="wind">Wind</string>
+    <string name="next_hours">NEXT HOURS</string>
+    <string name="next_days">NEXT DAYS</string>
+    <string name="now">Now</string>
+    <string name="today_label">Today</string>
+    <string name="rain">Rain</string>
+    <string name="w_clear">Clear</string>
+    <string name="w_partly">Partly cloudy</string>
+    <string name="w_cloudy">Cloudy</string>
+    <string name="w_fog">Fog</string>
+    <string name="w_drizzle">Drizzle</string>
+    <string name="w_rain">Rainy</string>
+    <string name="w_snow">Snow</string>
+    <string name="w_storm">Thunderstorm</string>
+    <string name="previous">Previous</string>
+    <string name="play">Play or pause</string>
+    <string name="next">Next</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

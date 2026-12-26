@@ -1,0 +1,67 @@
+package com.dayiroglu.ollo
+
+import android.content.Context
+import android.util.AttributeSet
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewConfiguration
+import android.widget.FrameLayout
+import kotlin.math.abs
+
+/** Shows one cockpit page at a time; swipe sideways to change. */
+class CockpitPager(context: Context, attrs: AttributeSet?) : FrameLayout(context, attrs) {
+    var page = 0
+        private set
+    var onPage: (Int) -> Unit = {}
+    private var downX = 0f
+    private var downY = 0f
+
+    override fun onFinishInflate() {
+        super.onFinishInflate()
+        for (i in 1 until childCount) getChildAt(i).visibility = View.INVISIBLE
+    }
+
+    fun show(target: Int, animate: Boolean = true) {
+        val next = target.coerceIn(0, childCount - 1)
+        if (next == page) return
+        val direction = if (next > page) 1 else -1
+        getChildAt(page).visibility = View.INVISIBLE
+        getChildAt(next).apply {
+            visibility = View.VISIBLE
+            animate().cancel()
+            translationX = if (animate) direction * this@CockpitPager.width / 3f else 0f
+            alpha = if (animate) 0f else 1f
+            animate().translationX(0f).alpha(1f).setDuration(220).start()
+        }
+        page = next
+        onPage(next)
+    }
+
+    override fun onInterceptTouchEvent(event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                downX = event.x
+                downY = event.y
+            }
+            MotionEvent.ACTION_MOVE -> {
+                val dx = abs(event.x - downX)
+                if (dx > ViewConfiguration.get(context).scaledTouchSlop * 2 && dx > abs(event.y - downY)) return true
+            }
+        }
+        return false
+    }
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                downX = event.x
+                downY = event.y
+            }
+            MotionEvent.ACTION_UP -> {
+                val dx = event.x - downX
+                if (abs(dx) > 50 * resources.displayMetrics.density) show(if (dx < 0) page + 1 else page - 1)
+            }
+        }
+        return true
+    }
+}

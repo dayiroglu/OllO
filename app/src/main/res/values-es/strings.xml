@@ -56,6 +56,37 @@
     <string name="projection_hint">Aplicación que abre el botón superior</string>
     <string name="choose_app">Elegir aplicación</string>
     <string name="save">Guardar</string>
+    <string name="nothing_playing">No suena nada</string>
+    <string name="music_sources">Radio, Bluetooth o USB</string>
+    <string name="allow_media">Toca para ver la canción</string>
+    <string name="favorites">FAVORITAS</string>
+    <string name="add_radio">+ Añadir radio</string>
+    <string name="pick_radio">Elige una emisora</string>
+    <string name="radio_name">Nombre de la emisora</string>
+    <string name="search">Buscar</string>
+    <string name="no_result">No se encontró ninguna emisora</string>
+    <string name="net_error">Sin conexión</string>
+    <string name="connecting">Conectando…</string>
+    <string name="play_error">No se pudo reproducir</string>
+    <string name="feels">Sensación</string>
+    <string name="humidity">Humedad</string>
+    <string name="wind">Viento</string>
+    <string name="next_hours">PRÓXIMAS HORAS</string>
+    <string name="next_days">PRÓXIMOS DÍAS</string>
+    <string name="now">Ahora</string>
+    <string name="today_label">Hoy</string>
+    <string name="rain">Lluvia</string>
+    <string name="w_clear">Despejado</string>
+    <string name="w_partly">Parcialmente nublado</string>
+    <string name="w_cloudy">Nublado</string>
+    <string name="w_fog">Niebla</string>
+    <string name="w_drizzle">Llovizna</string>
+    <string name="w_rain">Lluvioso</string>
+    <string name="w_snow">Nieve</string>
+    <string name="w_storm">Tormenta</string>
+    <string name="previous">Anterior</string>
+    <string name="play">Reproducir o pausar</string>
+    <string name="next">Siguiente</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

@@ -56,6 +56,37 @@
     <string name="projection_hint">Приложение для верхней кнопки панели</string>
     <string name="choose_app">Выбрать приложение</string>
     <string name="save">Сохранить</string>
+    <string name="nothing_playing">Ничего не играет</string>
+    <string name="music_sources">Радио, Bluetooth или USB</string>
+    <string name="allow_media">Нажмите, чтобы видеть название</string>
+    <string name="favorites">ИЗБРАННОЕ</string>
+    <string name="add_radio">+ Добавить радио</string>
+    <string name="pick_radio">Выберите станцию</string>
+    <string name="radio_name">Название станции</string>
+    <string name="search">Найти</string>
+    <string name="no_result">Станция не найдена</string>
+    <string name="net_error">Нет соединения</string>
+    <string name="connecting">Подключение…</string>
+    <string name="play_error">Не удалось воспроизвести</string>
+    <string name="feels">Ощущается</string>
+    <string name="humidity">Влажность</string>
+    <string name="wind">Ветер</string>
+    <string name="next_hours">БЛИЖАЙШИЕ ЧАСЫ</string>
+    <string name="next_days">БЛИЖАЙШИЕ ДНИ</string>
+    <string name="now">Сейчас</string>
+    <string name="today_label">Сегодня</string>
+    <string name="rain">Осадки</string>
+    <string name="w_clear">Ясно</string>
+    <string name="w_partly">Переменная облачность</string>
+    <string name="w_cloudy">Облачно</string>
+    <string name="w_fog">Туман</string>
+    <string name="w_drizzle">Морось</string>
+    <string name="w_rain">Дождь</string>
+    <string name="w_snow">Снег</string>
+    <string name="w_storm">Гроза</string>
+    <string name="previous">Назад</string>
+    <string name="play">Играть или пауза</string>
+    <string name="next">Вперёд</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>

@@ -56,6 +56,37 @@
     <string name="projection_hint">Dock’taki üst düğmenin açtığı uygulama</string>
     <string name="choose_app">Uygulama seç</string>
     <string name="save">Kaydet</string>
+    <string name="nothing_playing">Çalan bir şey yok</string>
+    <string name="music_sources">Radyo, Bluetooth veya USB</string>
+    <string name="allow_media">Şarkı bilgisi için dokunup izin ver</string>
+    <string name="favorites">FAVORİLER</string>
+    <string name="add_radio">+ Radyo ekle</string>
+    <string name="pick_radio">Bir radyo seç</string>
+    <string name="radio_name">Radyo adı</string>
+    <string name="search">Ara</string>
+    <string name="no_result">Radyo bulunamadı</string>
+    <string name="net_error">Bağlantı yok</string>
+    <string name="connecting">Bağlanıyor…</string>
+    <string name="play_error">Bu radyo çalınamadı</string>
+    <string name="feels">Hissedilen</string>
+    <string name="humidity">Nem</string>
+    <string name="wind">Rüzgâr</string>
+    <string name="next_hours">SONRAKİ SAATLER</string>
+    <string name="next_days">SONRAKİ GÜNLER</string>
+    <string name="now">Şimdi</string>
+    <string name="today_label">Bugün</string>
+    <string name="rain">Yağış</string>
+    <string name="w_clear">Açık</string>
+    <string name="w_partly">Parçalı bulutlu</string>
+    <string name="w_cloudy">Bulutlu</string>
+    <string name="w_fog">Sisli</string>
+    <string name="w_drizzle">Çiseli</string>
+    <string name="w_rain">Yağmurlu</string>
+    <string name="w_snow">Karlı</string>
+    <string name="w_storm">Fırtınalı</string>
+    <string name="previous">Önceki</string>
+    <string name="play">Oynat veya duraklat</string>
+    <string name="next">Sonraki</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>
