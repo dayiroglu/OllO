@@ -8,7 +8,7 @@
     <string name="inspection">वाहन जाँच</string>
     <string name="coming_soon">जल्द आ रहा है</string>
     <string name="not_found">कोई उपयुक्त ऐप नहीं मिला</string>
-    <string name="btn_nav">नेविगेशन</string>
+    <string name="btn_nav">Android Auto / CarPlay</string>
     <string name="btn_calendar">कैलेंडर</string>
     <string name="btn_music">संगीत</string>
     <string name="btn_radio">रेडियो</string>
@@ -41,6 +41,21 @@
     <string name="overdue">समय बीत गया</string>
     <string name="empty">अभी कुछ नहीं जोड़ा गया</string>
     <string name="ok">ठीक है</string>
+    <string name="tab_look">दिखावट</string>
+    <string name="tab_care">वाहन देखभाल</string>
+    <string name="tab_system">सिस्टम</string>
+    <string name="odometer">ओडोमीटर</string>
+    <string name="odometer_hint">GPS से अनुमानित। डैशबोर्ड से मिलाने के लिए छुएँ</string>
+    <string name="not_set">सेट नहीं</string>
+    <string name="oil_title">ऑयल बदलने की याद</string>
+    <string name="oil_hint">समय या दूरी, जो पहले हो</string>
+    <string name="every_months">कितने महीने में</string>
+    <string name="every_km">कितने किमी में (वैकल्पिक)</string>
+    <string name="km_left">बाकी किमी</string>
+    <string name="projection">Android Auto / CarPlay</string>
+    <string name="projection_hint">डॉक का ऊपरी बटन यह ऐप खोलता है</string>
+    <string name="choose_app">ऐप चुनें</string>
+    <string name="save">सहेजें</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>

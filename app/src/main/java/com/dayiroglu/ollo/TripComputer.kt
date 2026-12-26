@@ -57,6 +57,7 @@ class TripComputer(
         val elapsed = location.time - last.time
         if (elapsed <= 0 || elapsed > 10_000) return
         rollOver()
+        Car.addDistance(context, last.distanceTo(location))
         store.edit()
             .putFloat("meters", store.getFloat("meters", 0f) + last.distanceTo(location))
             .putLong("millis", store.getLong("millis", 0L) + elapsed)

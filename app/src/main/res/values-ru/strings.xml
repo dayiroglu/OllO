@@ -8,7 +8,7 @@
     <string name="inspection">Техосмотр</string>
     <string name="coming_soon">Скоро</string>
     <string name="not_found">Подходящее приложение не найдено</string>
-    <string name="btn_nav">Навигация</string>
+    <string name="btn_nav">Android Auto / CarPlay</string>
     <string name="btn_calendar">Календарь</string>
     <string name="btn_music">Музыка</string>
     <string name="btn_radio">Радио</string>
@@ -41,6 +41,21 @@
     <string name="overdue">Просрочено</string>
     <string name="empty">Пока ничего не добавлено</string>
     <string name="ok">ОК</string>
+    <string name="tab_look">Внешний вид</string>
+    <string name="tab_care">Обслуживание</string>
+    <string name="tab_system">Система</string>
+    <string name="odometer">Пробег</string>
+    <string name="odometer_hint">Оценка по GPS. Нажмите, чтобы сверить с приборной панелью</string>
+    <string name="not_set">Не задан</string>
+    <string name="oil_title">Напоминание о замене масла</string>
+    <string name="oil_hint">По времени или пробегу, что наступит раньше</string>
+    <string name="every_months">Интервал в месяцах</string>
+    <string name="every_km">Интервал в км (необязательно)</string>
+    <string name="km_left">Осталось км</string>
+    <string name="projection">Android Auto / CarPlay</string>
+    <string name="projection_hint">Приложение для верхней кнопки панели</string>
+    <string name="choose_app">Выбрать приложение</string>
+    <string name="save">Сохранить</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>

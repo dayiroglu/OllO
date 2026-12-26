@@ -8,7 +8,7 @@
     <string name="inspection">Inspección del vehículo</string>
     <string name="coming_soon">Próximamente</string>
     <string name="not_found">No hay ninguna aplicación compatible</string>
-    <string name="btn_nav">Navegación</string>
+    <string name="btn_nav">Android Auto / CarPlay</string>
     <string name="btn_calendar">Calendario</string>
     <string name="btn_music">Música</string>
     <string name="btn_radio">Radio</string>
@@ -41,6 +41,21 @@
     <string name="overdue">Vencido</string>
     <string name="empty">Aún no hay nada</string>
     <string name="ok">Aceptar</string>
+    <string name="tab_look">Apariencia</string>
+    <string name="tab_care">Mantenimiento</string>
+    <string name="tab_system">Sistema</string>
+    <string name="odometer">Cuentakilómetros</string>
+    <string name="odometer_hint">Estimado por GPS. Toca para igualarlo al tablero</string>
+    <string name="not_set">Sin definir</string>
+    <string name="oil_title">Aviso de cambio de aceite</string>
+    <string name="oil_hint">Avisa por tiempo o distancia, lo que llegue antes</string>
+    <string name="every_months">Intervalo en meses</string>
+    <string name="every_km">Intervalo en km (opcional)</string>
+    <string name="km_left">Km restantes</string>
+    <string name="projection">Android Auto / CarPlay</string>
+    <string name="projection_hint">Aplicación que abre el botón superior</string>
+    <string name="choose_app">Elegir aplicación</string>
+    <string name="save">Guardar</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

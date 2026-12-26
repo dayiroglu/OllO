@@ -8,7 +8,7 @@
     <string name="inspection">Araç muayenesi</string>
     <string name="coming_soon">Yakında</string>
     <string name="not_found">Uygun uygulama bulunamadı</string>
-    <string name="btn_nav">Navigasyon</string>
+    <string name="btn_nav">Android Auto / CarPlay</string>
     <string name="btn_calendar">Takvim</string>
     <string name="btn_music">Müzik</string>
     <string name="btn_radio">Radyo</string>
@@ -41,6 +41,21 @@
     <string name="overdue">Gecikti</string>
     <string name="empty">Henüz bakım eklenmedi</string>
     <string name="ok">Tamam</string>
+    <string name="tab_look">Görünüm</string>
+    <string name="tab_care">Araç bakımı</string>
+    <string name="tab_system">Sistem</string>
+    <string name="odometer">Kilometre</string>
+    <string name="odometer_hint">GPS ile tahmin edilir. Göstergeyle eşitlemek için dokun</string>
+    <string name="not_set">Girilmedi</string>
+    <string name="oil_title">Yağ değişimi hatırlatıcısı</string>
+    <string name="oil_hint">Süre veya km, hangisi önce gelirse uyarır</string>
+    <string name="every_months">Kaç ayda bir</string>
+    <string name="every_km">Kaç km’de bir (isteğe bağlı)</string>
+    <string name="km_left">Kalan km</string>
+    <string name="projection">Android Auto / CarPlay</string>
+    <string name="projection_hint">Dock’taki üst düğmenin açtığı uygulama</string>
+    <string name="choose_app">Uygulama seç</string>
+    <string name="save">Kaydet</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>

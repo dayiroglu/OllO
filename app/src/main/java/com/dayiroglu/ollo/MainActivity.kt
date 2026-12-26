@@ -6,7 +6,6 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
-import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.view.View
@@ -31,7 +30,7 @@ class MainActivity : Activity() {
             )
         }
 
-        open(R.id.btn_nav, Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0")))
+        findViewById<View>(R.id.btn_nav).setOnClickListener { Projection.open(this) }
         open(R.id.btn_calendar, category(Intent.CATEGORY_APP_CALENDAR))
         open(R.id.btn_music, category(Intent.CATEGORY_APP_MUSIC))
         open(R.id.btn_phone, Intent(Intent.ACTION_DIAL))

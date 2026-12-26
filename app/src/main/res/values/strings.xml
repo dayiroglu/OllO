@@ -8,7 +8,7 @@
     <string name="inspection">Vehicle inspection</string>
     <string name="coming_soon">Coming soon</string>
     <string name="not_found">No suitable app found</string>
-    <string name="btn_nav">Navigation</string>
+    <string name="btn_nav">Android Auto / CarPlay</string>
     <string name="btn_calendar">Calendar</string>
     <string name="btn_music">Music</string>
     <string name="btn_radio">Radio</string>
@@ -41,6 +41,21 @@
     <string name="overdue">Overdue</string>
     <string name="empty">Nothing added yet</string>
     <string name="ok">OK</string>
+    <string name="tab_look">Appearance</string>
+    <string name="tab_care">Vehicle care</string>
+    <string name="tab_system">System</string>
+    <string name="odometer">Odometer</string>
+    <string name="odometer_hint">Estimated with GPS. Tap to match your dashboard</string>
+    <string name="not_set">Not set</string>
+    <string name="oil_title">Oil change reminder</string>
+    <string name="oil_hint">Warns by time or distance, whichever comes first</string>
+    <string name="every_months">Interval in months</string>
+    <string name="every_km">Interval in km (optional)</string>
+    <string name="km_left">Km left until due</string>
+    <string name="projection">Android Auto / CarPlay</string>
+    <string name="projection_hint">App opened by the top dock button</string>
+    <string name="choose_app">Choose app</string>
+    <string name="save">Save</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

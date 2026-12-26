@@ -16,7 +16,32 @@ import java.util.Calendar
 import kotlin.math.roundToInt
 
 /** One reminder. [type] indexes R.array.maintenance_types, so the list order must not change. */
-data class Maintenance(val type: Int, val name: String, val due: Long, val period: Int) {
+data class Maintenance(
+    val type: Int,
+    val name: String,
+    val due: Long,
+    val period: Int,
+    /** Odometer reading at which it is due, or 0 when only the date counts. */
+    val dueKm: Int = 0,
+    val periodKm: Int = 0
+) {
+    fun kmLeft(context: Context): Int? = Car.odometer(context)?.takeIf { dueKm > 0 }?.let { dueKm - it }
+
+    /** Share of the interval still ahead, by date or distance, whichever is closer. */
+    fun remaining(context: Context): Float {
+        val time = daysLeft.toFloat() / period
+        val km = kmLeft(context)
+        val distance = if (km != null && periodKm > 0) km.toFloat() / periodKm else time
+        return minOf(time, distance).coerceIn(0f, 1f)
+    }
+
+    private fun kmFirst(context: Context): Boolean {
+        val km = kmLeft(context) ?: return false
+        return periodKm > 0 && km.toFloat() / periodKm < daysLeft.toFloat() / period
+    }
+
+    val months: Int get() = (period * 12 / 365.0).roundToInt()
+
     val daysLeft: Int
         get() {
             val today = Calendar.getInstance().apply {
@@ -33,6 +58,9 @@ data class Maintenance(val type: Int, val name: String, val due: Long, val perio
 
     fun left(context: Context): String {
         val days = daysLeft
+        val km = kmLeft(context)
+        if (km != null && km < 0) return context.getString(R.string.overdue)
+        if (kmFirst(context)) return "$km km"
         return when {
             days < 0 -> context.getString(R.string.overdue)
             days < 45 -> context.getString(R.string.days, days)
@@ -40,15 +68,17 @@ data class Maintenance(val type: Int, val name: String, val due: Long, val perio
         }
     }
 
-    val color: Int
-        get() = Color.parseColor(
+    fun color(context: Context): Int {
+        val km = kmLeft(context)
+        return Color.parseColor(
             when {
-                daysLeft <= 30 -> "#FF453A"
+                daysLeft <= 30 || (km != null && km <= 500) -> "#FF453A"
                 type == INSURANCE -> "#0A84FF"
                 type == INSPECTION -> "#30D158"
                 else -> "#FF7A1A"
             }
         )
+    }
 
     val icon: Int
         get() = when (type) {
@@ -58,6 +88,7 @@ data class Maintenance(val type: Int, val name: String, val due: Long, val perio
         }
 
     companion object {
+        const val OIL = 0
         const val INSURANCE = 15
         const val INSPECTION = 16
         const val OTHER = 18
@@ -69,7 +100,8 @@ data class Maintenance(val type: Int, val name: String, val due: Long, val perio
             val array = JSONArray(text)
             return (0 until array.length()).map {
                 val item = array.getJSONObject(it)
-                Maintenance(item.getInt("type"), item.getString("name"), item.getLong("due"), item.getInt("period"))
+                Maintenance(item.getInt("type"), item.getString("name"), item.getLong("due"), item.getInt("period"),
+                    item.optInt("dueKm"), item.optInt("periodKm"))
             }.sortedBy { it.due }
         }
 
@@ -78,6 +110,7 @@ data class Maintenance(val type: Int, val name: String, val due: Long, val perio
             items.forEach {
                 array.put(
                     JSONObject().put("type", it.type).put("name", it.name).put("due", it.due).put("period", it.period)
+                        .put("dueKm", it.dueKm).put("periodKm", it.periodKm)
                 )
             }
             context.getSharedPreferences("maintenance", Context.MODE_PRIVATE)
@@ -106,11 +139,11 @@ data class Maintenance(val type: Int, val name: String, val due: Long, val perio
                 val stripe = row.findViewById<View>(R.id.stripe)
                 if (detailed) {
                     stripe.visibility = View.GONE
-                    bar.progress = (100 * item.daysLeft / item.period).coerceIn(0, 100)
-                    bar.progressTintList = ColorStateList.valueOf(item.color)
+                    bar.progress = (100 * item.remaining(context)).toInt()
+                    bar.progressTintList = ColorStateList.valueOf(item.color(context))
                 } else {
                     bar.visibility = View.GONE
-                    stripe.setBackgroundColor(item.color)
+                    stripe.setBackgroundColor(item.color(context))
                 }
                 if (onClick != null) row.setOnClickListener { onClick(item) }
                 parent.addView(row)

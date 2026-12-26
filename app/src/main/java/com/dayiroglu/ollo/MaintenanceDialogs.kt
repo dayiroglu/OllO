@@ -5,10 +5,15 @@ import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.app.Dialog
 import android.content.Intent
+import android.text.InputFilter
+import android.text.InputType
+import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.TextView
+import java.text.DateFormat
 import java.util.Calendar
 
 object MaintenanceDialogs {
@@ -27,7 +32,7 @@ object MaintenanceDialogs {
         dialog.findViewById<View>(R.id.settings).setOnClickListener {
             dialog.dismiss()
             activity.startActivity(
-                Intent(activity, SettingsActivity::class.java).putExtra(SettingsActivity.PAGE, R.id.menu_maintenance)
+                Intent(activity, SettingsActivity::class.java).putExtra(SettingsActivity.PAGE, R.id.tab_care)
             )
         }
         dialog.findViewById<View>(R.id.close).setOnClickListener { dialog.dismiss() }
@@ -35,31 +40,40 @@ object MaintenanceDialogs {
     }
 
     fun add(activity: Activity, onChange: () -> Unit) {
-        val types = activity.resources.getStringArray(R.array.maintenance_types)
-        AlertDialog.Builder(activity)
-            .setTitle(R.string.add)
-            .setItems(types) { _, type ->
-                if (type == Maintenance.OTHER) askName(activity) { pickDate(activity, type, it, null, onChange) }
-                else pickDate(activity, type, "", null, onChange)
-            }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
+        val types = activity.resources.getStringArray(R.array.maintenance_types).toList()
+        ListDialog.show(activity, R.string.add, types) { type ->
+            if (type == Maintenance.OTHER) askName(activity) { edit(activity, type, it, null, onChange) }
+            else edit(activity, type, "", null, onChange)
+        }
     }
 
-    fun edit(activity: Activity, item: Maintenance, onChange: () -> Unit) {
-        val actions = arrayOf(activity.getString(R.string.change_date), activity.getString(R.string.delete))
+    fun edit(activity: Activity, item: Maintenance, onChange: () -> Unit) =
+        edit(activity, item.type, item.name, item, onChange)
+
+    fun edit(activity: Activity, type: Int, onChange: () -> Unit) = edit(activity, type, "", null, onChange)
+
+    fun askOdometer(activity: Activity, onChange: () -> Unit) {
+        val input = number(activity, Car.odometer(activity))
         AlertDialog.Builder(activity)
-            .setTitle(item.title(activity))
-            .setItems(actions) { _, action ->
-                if (action == 0) {
-                    pickDate(activity, item.type, item.name, item, onChange)
-                } else {
-                    Maintenance.save(activity, Maintenance.load(activity) - item)
+            .setTitle(R.string.odometer)
+            .setView(input)
+            .setPositiveButton(R.string.save) { _, _ ->
+                input.text.toString().toIntOrNull()?.let {
+                    Car.setOdometer(activity, it)
                     onChange()
                 }
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
+    }
+
+    fun defaultMonths(type: Int) = if (type == Maintenance.INSPECTION) 24 else 12
+
+    private fun number(activity: Activity, value: Int?) = EditText(activity).apply {
+        inputType = InputType.TYPE_CLASS_NUMBER
+        filters = arrayOf(InputFilter.LengthFilter(7))
+        isSingleLine = true
+        value?.let { setText(it.toString()) }
     }
 
     private fun askName(activity: Activity, done: (String) -> Unit) {
@@ -78,22 +92,56 @@ object MaintenanceDialogs {
             .show()
     }
 
-    private fun pickDate(activity: Activity, type: Int, name: String, old: Maintenance?, onChange: () -> Unit) {
-        // Inspections are usually valid for two years, everything else for one.
-        val months = if (type == Maintenance.INSPECTION) 24 else 12
+    /** One form for a new and an existing reminder. */
+    private fun edit(activity: Activity, type: Int, name: String, old: Maintenance?, onChange: () -> Unit) {
+        val form = LayoutInflater.from(activity).inflate(R.layout.dialog_edit, null)
+        val months = form.findViewById<EditText>(R.id.months)
+        val everyKm = form.findViewById<EditText>(R.id.every_km)
+        val kmLeft = form.findViewById<EditText>(R.id.km_left)
+        val dateButton = form.findViewById<TextView>(R.id.date)
+
+        months.setText((old?.months ?: defaultMonths(type)).toString())
+        old?.periodKm?.takeIf { it > 0 }?.let { everyKm.setText(it.toString()) }
+        old?.kmLeft(activity)?.let { kmLeft.setText(it.coerceAtLeast(0).toString()) }
+        // Distance reminders need an odometer reading to count from.
+        val odometer = Car.odometer(activity)
+        if (odometer == null) form.findViewById<View>(R.id.km_fields).visibility = View.GONE
+
         val date = Calendar.getInstance()
-        if (old != null) date.timeInMillis = old.due else date.add(Calendar.MONTH, months)
-        DatePickerDialog(activity, { _, year, month, day ->
-            val due = Calendar.getInstance().apply {
-                clear()
-                set(year, month, day, 12, 0)
-            }.timeInMillis
-            val items = Maintenance.load(activity)
-            val others = if (old != null) items - old else items
-            Maintenance.save(activity, others + Maintenance(type, name, due, months * 365 / 12))
-            onChange()
-        }, date.get(Calendar.YEAR), date.get(Calendar.MONTH), date.get(Calendar.DAY_OF_MONTH)).apply {
-            setTitle(R.string.due_date)
-        }.show()
+        if (old != null) date.timeInMillis = old.due else date.add(Calendar.MONTH, defaultMonths(type))
+        fun showDate() {
+            dateButton.text = DateFormat.getDateInstance(DateFormat.LONG).format(date.time)
+        }
+        showDate()
+        dateButton.setOnClickListener {
+            DatePickerDialog(activity, { _, year, month, day ->
+                date.set(year, month, day, 12, 0, 0)
+                showDate()
+            }, date.get(Calendar.YEAR), date.get(Calendar.MONTH), date.get(Calendar.DAY_OF_MONTH)).show()
+        }
+
+        val title = name.ifEmpty { activity.resources.getStringArray(R.array.maintenance_types)[type] }
+        val builder = AlertDialog.Builder(activity)
+            .setTitle(title)
+            .setView(form)
+            .setPositiveButton(R.string.save) { _, _ ->
+                val period = (months.text.toString().toIntOrNull() ?: defaultMonths(type)).coerceIn(1, 240)
+                val interval = everyKm.text.toString().toIntOrNull() ?: 0
+                val left = kmLeft.text.toString().toIntOrNull() ?: interval
+                // Without an odometer the distance fields are hidden, so keep what was there.
+                val dueKm = if (odometer == null) old?.dueKm ?: 0 else if (left > 0) odometer + left else 0
+                val periodKm = if (odometer == null) old?.periodKm ?: 0 else maxOf(interval, left)
+                val item = Maintenance(type, name, date.timeInMillis, period * 365 / 12, dueKm, periodKm)
+                val items = Maintenance.load(activity)
+                Maintenance.save(activity, (if (old != null) items - old else items) + item)
+            }
+            .setNegativeButton(R.string.cancel, null)
+        if (old != null) {
+            builder.setNeutralButton(R.string.delete) { _, _ ->
+                Maintenance.save(activity, Maintenance.load(activity) - old)
+            }
+        }
+        // Closing the oil form without saving must also refresh its switch.
+        builder.setOnDismissListener { onChange() }.show()
     }
 }
