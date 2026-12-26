@@ -1,6 +1,7 @@
 package com.dayiroglu.ollo
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -14,13 +15,16 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.Switch
 import android.widget.TextView
+import android.widget.Toast
 
 class SettingsActivity : Activity() {
     private var page = R.id.tab_look
     private val prefs by lazy { getSharedPreferences(PREFS, Context.MODE_PRIVATE) }
     private val tabs = mapOf(
         R.id.tab_look to R.id.page_look,
+        R.id.tab_music to R.id.page_music_settings,
         R.id.tab_care to R.id.page_care,
+        R.id.tab_map to R.id.page_map_settings,
         R.id.tab_system to R.id.page_system
     )
 
@@ -80,6 +84,76 @@ class SettingsActivity : Activity() {
         val items = Maintenance.load(this)
         findViewById<Switch>(R.id.oil_switch).isChecked = items.any { it.type == Maintenance.OIL }
         showTiles(items)
+        showMusic()
+        showMap()
+    }
+
+    // Coming back from a system screen may have changed what is shown.
+    override fun onResume() {
+        super.onResume()
+        refresh()
+    }
+
+    private fun rows(id: Int): SettingsRows {
+        val page = findViewById<LinearLayout>(id)
+        page.removeAllViews()
+        return SettingsRows(this, page)
+    }
+
+    private fun showMusic() {
+        val rows = rows(R.id.page_music_settings)
+        val none = getString(R.string.not_set)
+        rows.value(R.string.music_app, R.string.music_app_hint, Projection.label(this, "player") ?: none) {
+            Projection.choose(this, "player") { refresh() }
+        }
+        val listening = Settings.Secure.getString(contentResolver, "enabled_notification_listeners")
+            ?.contains(packageName) == true
+        rows.value(R.string.media_access, R.string.media_access_hint, getString(if (listening) R.string.on else R.string.off)) {
+            try {
+                startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+            } catch (e: Exception) {
+                // Some head units do not ship this settings screen.
+            }
+        }
+        rows.toggle(R.string.online_covers, R.string.online_covers_hint, prefs.getBoolean(Covers.KEY, false)) {
+            prefs.edit().putBoolean(Covers.KEY, it).apply()
+        }
+        rows.value(R.string.clear_covers, R.string.clear_covers_hint, "") {
+            Covers.clear(this)
+            Toast.makeText(this, R.string.done, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun showMap() {
+        val rows = rows(R.id.page_map_settings)
+        fun put(key: String, value: Int) {
+            prefs.edit().putInt(key, value).apply()
+            refresh()
+        }
+        rows.choice(R.string.map_direction, R.string.map_direction_hint,
+            listOf(R.string.north_up, R.string.heading_up), prefs.getInt(MapPage.HEADING, 1)) { put(MapPage.HEADING, it) }
+        rows.choice(R.string.map_view, R.string.map_view_hint,
+            listOf(R.string.view_2d, R.string.view_3d), prefs.getInt(MapPage.TILT, 1)) { put(MapPage.TILT, it) }
+        rows.choice(R.string.speed_zoom, R.string.speed_zoom_hint,
+            listOf(R.string.auto, R.string.always, R.string.never), prefs.getInt(MapPage.ZOOM, 0)) { put(MapPage.ZOOM, it) }
+        rows.choice(R.string.car_position, R.string.car_position_hint,
+            listOf(R.string.middle, R.string.lower), prefs.getInt(MapPage.LOW, 0)) { put(MapPage.LOW, it) }
+        rows.toggle(R.string.street_name, R.string.street_name_hint, prefs.getInt(MapPage.STREET, 1) == 1) {
+            prefs.edit().putInt(MapPage.STREET, if (it) 1 else 0).apply()
+        }
+        rows.toggle(R.string.live_map, R.string.live_map_hint, prefs.getInt(MapPage.LIVE, 1) == 1) {
+            prefs.edit().putInt(MapPage.LIVE, if (it) 1 else 0).apply()
+        }
+        rows.value(R.string.nav_app, R.string.nav_app_hint, Projection.label(this, "nav") ?: getString(R.string.auto)) {
+            AlertDialog.Builder(this)
+                .setTitle(R.string.nav_app)
+                .setPositiveButton(R.string.choose_app) { _, _ -> Projection.choose(this, "nav") { refresh() } }
+                .setNeutralButton(R.string.auto) { _, _ ->
+                    prefs.edit().remove("nav").apply()
+                    refresh()
+                }
+                .show()
+        }
     }
 
     /** Reminder cards in two columns, one on a narrow screen. */

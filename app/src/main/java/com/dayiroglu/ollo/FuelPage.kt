@@ -40,7 +40,7 @@ class FuelPage(private val activity: Activity) {
         }))
         activity.findViewById<View>(R.id.fuel_hint).visibility = if (litres == 0f) View.VISIBLE else View.INVISIBLE
         text(R.id.since_value, since?.let { "${it.roundToInt()} km" } ?: "—")
-        text(R.id.range, range?.let { "$it km" } ?: "--")
+        text(R.id.fuel_range, range?.let { "$it km" } ?: "--")
         activity.findViewById<FuelGaugeView>(R.id.fuel_gauge).level = level
     }
 

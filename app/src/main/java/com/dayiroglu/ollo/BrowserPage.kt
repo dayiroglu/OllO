@@ -50,7 +50,34 @@ class BrowserPage(private val activity: Activity) {
         }
         address.imeOptions = EditorInfo.IME_ACTION_GO or EditorInfo.IME_FLAG_NO_EXTRACT_UI
         frame.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> frame.post { fit() } }
+        val bar = activity.findViewById<View>(R.id.web_bar)
+        (frame.parent as View).addOnLayoutChangeListener { root, _, _, _, _, _, _, _, _ ->
+            root.post { inside(root, bar) }
+        }
         showBookmarks()
+    }
+
+    /** Keeps the corners of the toolbar and the page inside the rounded cockpit. */
+    private fun inside(root: View, bar: View) {
+        if (root.width <= root.height) return
+        val dp = activity.resources.displayMetrics.density
+        val radius = root.height / 2f
+        val inner = radius - 22 * dp
+        fun side(y: Float): Int {
+            val dy = minOf(kotlin.math.abs(y - radius), inner)
+            return (radius - kotlin.math.sqrt(inner * inner - dy * dy) + 4 * dp).toInt()
+        }
+        fun margins(view: View, side: Int, top: Int, bottom: Int) {
+            val params = view.layoutParams as FrameLayout.LayoutParams
+            if (params.marginStart == side && params.topMargin == top && params.bottomMargin == bottom) return
+            params.marginStart = side
+            params.marginEnd = side
+            params.topMargin = top
+            params.bottomMargin = bottom
+            view.layoutParams = params
+        }
+        margins(bar, side(30 * dp), (30 * dp).toInt(), 0)
+        margins(frame, side(root.height - 46 * dp), (96 * dp).toInt(), (42 * dp).toInt())
     }
 
     fun open() {

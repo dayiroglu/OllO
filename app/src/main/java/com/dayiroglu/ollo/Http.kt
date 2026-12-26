@@ -30,6 +30,23 @@ object Http {
         }
     }
 
+    /** Blocking download of a picture; null on any failure. */
+    fun bytes(context: Context, address: String): ByteArray? = try {
+        val connection = URL(address).openConnection() as HttpURLConnection
+        if (Build.VERSION.SDK_INT < 25 && connection is HttpsURLConnection) {
+            connection.sslSocketFactory = factory(context)
+        }
+        connection.connectTimeout = 10_000
+        connection.readTimeout = 10_000
+        try {
+            connection.inputStream.use { it.readBytes() }
+        } finally {
+            connection.disconnect()
+        }
+    } catch (e: Exception) {
+        null
+    }
+
     /** Android's own certificates plus ISRG Root X1. */
     @Synchronized
     private fun factory(context: Context): SSLSocketFactory = oldAndroidFactory ?: run {

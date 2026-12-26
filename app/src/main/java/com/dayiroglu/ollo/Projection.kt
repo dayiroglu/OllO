@@ -15,7 +15,7 @@ object Projection {
     private fun intent(context: Context, key: String = "projection") = prefs(context).getString(key, null)
         ?.let { context.packageManager.getLaunchIntentForPackage(it) }
 
-    fun label(context: Context): String? = intent(context)?.component?.let {
+    fun label(context: Context, key: String = "projection"): String? = intent(context, key)?.component?.let {
         context.packageManager.getActivityInfo(it, 0).loadLabel(context.packageManager).toString()
     }
 

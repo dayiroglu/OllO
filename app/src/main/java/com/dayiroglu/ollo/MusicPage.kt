@@ -129,6 +129,7 @@ class MusicPage(private val activity: Activity) {
         }
         disc.art = data?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
             ?: data?.getBitmap(MediaMetadata.METADATA_KEY_ART)
+            ?: song?.let { Covers.find(activity, it, data.getString(MediaMetadata.METADATA_KEY_ARTIST).orEmpty()) }
         val playing = controller?.playbackState?.state == PlaybackState.STATE_PLAYING || audio.isMusicActive
         play.setImageResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play)
         if (disc.playing != playing) {
