@@ -22,4 +22,44 @@
     <string name="btn_bluetooth">Bluetooth</string>
     <string name="btn_voice">Sesli komut</string>
     <string name="btn_settings">Ayarlar</string>
+    <string name="add">Bakım ekle</string>
+    <string name="settings">Ayarlar</string>
+    <string name="close">Kapat</string>
+    <string name="cancel">İptal</string>
+    <string name="back">Ana ekrana dön</string>
+    <string name="app_bar">Uygulama çubuğu</string>
+    <string name="app_bar_hint">Yatay ekranda uygulama simgelerinin yeri</string>
+    <string name="align_bottom">Alta hizala</string>
+    <string name="align_left">Sola hizala</string>
+    <string name="android_settings">Android ayarları</string>
+    <string name="name_hint">Adı</string>
+    <string name="due_date">Bitiş tarihi</string>
+    <string name="change_date">Tarihi değiştir</string>
+    <string name="delete">Sil</string>
+    <string name="months">%d ay</string>
+    <string name="days">%d gün</string>
+    <string name="overdue">Gecikti</string>
+    <string name="empty">Henüz bakım eklenmedi</string>
+    <string name="ok">Tamam</string>
+    <string-array name="maintenance_types">
+        <item>Motor yağı</item>
+        <item>Yağ filtresi</item>
+        <item>Hava filtresi</item>
+        <item>Yakıt filtresi</item>
+        <item>Polen filtresi</item>
+        <item>Bujiler</item>
+        <item>Fren balataları</item>
+        <item>Fren hidroliği</item>
+        <item>Antifriz</item>
+        <item>Triger kayışı</item>
+        <item>Lastik değişimi</item>
+        <item>Lastik rotasyonu</item>
+        <item>Rot ayarı ve balans</item>
+        <item>Akü kontrolü</item>
+        <item>Klima</item>
+        <item>Zorunlu trafik sigortası</item>
+        <item>Araç muayenesi</item>
+        <item>Yıkama</item>
+        <item>Diğer (adı yazın)</item>
+    </string-array>
 </resources>

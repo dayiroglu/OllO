@@ -22,4 +22,44 @@
     <string name="btn_bluetooth">Bluetooth</string>
     <string name="btn_voice">Голос</string>
     <string name="btn_settings">Настройки</string>
+    <string name="add">Добавить обслуживание</string>
+    <string name="settings">Настройки</string>
+    <string name="close">Закрыть</string>
+    <string name="cancel">Отмена</string>
+    <string name="back">На главный экран</string>
+    <string name="app_bar">Панель приложений</string>
+    <string name="app_bar_hint">Расположение значков в альбомной ориентации</string>
+    <string name="align_bottom">Снизу</string>
+    <string name="align_left">Слева</string>
+    <string name="android_settings">Настройки Android</string>
+    <string name="name_hint">Название</string>
+    <string name="due_date">Срок</string>
+    <string name="change_date">Изменить дату</string>
+    <string name="delete">Удалить</string>
+    <string name="months">%d мес.</string>
+    <string name="days">%d дн.</string>
+    <string name="overdue">Просрочено</string>
+    <string name="empty">Пока ничего не добавлено</string>
+    <string name="ok">ОК</string>
+    <string-array name="maintenance_types">
+        <item>Моторное масло</item>
+        <item>Масляный фильтр</item>
+        <item>Воздушный фильтр</item>
+        <item>Топливный фильтр</item>
+        <item>Салонный фильтр</item>
+        <item>Свечи зажигания</item>
+        <item>Тормозные колодки</item>
+        <item>Тормозная жидкость</item>
+        <item>Антифриз</item>
+        <item>Ремень ГРМ</item>
+        <item>Замена шин</item>
+        <item>Перестановка колёс</item>
+        <item>Развал-схождение и балансировка</item>
+        <item>Проверка аккумулятора</item>
+        <item>Кондиционер</item>
+        <item>Обязательная страховка</item>
+        <item>Техосмотр</item>
+        <item>Мойка</item>
+        <item>Другое (введите название)</item>
+    </string-array>
 </resources>

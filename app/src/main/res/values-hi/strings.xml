@@ -22,4 +22,44 @@
     <string name="btn_bluetooth">ब्लूटूथ</string>
     <string name="btn_voice">आवाज़</string>
     <string name="btn_settings">सेटिंग्स</string>
+    <string name="add">रखरखाव जोड़ें</string>
+    <string name="settings">सेटिंग्स</string>
+    <string name="close">बंद करें</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="back">होम पर लौटें</string>
+    <string name="app_bar">ऐप बार</string>
+    <string name="app_bar_hint">लैंडस्केप में ऐप आइकन की जगह</string>
+    <string name="align_bottom">नीचे</string>
+    <string name="align_left">बाईं ओर</string>
+    <string name="android_settings">Android सेटिंग्स</string>
+    <string name="name_hint">नाम</string>
+    <string name="due_date">अंतिम तारीख</string>
+    <string name="change_date">तारीख बदलें</string>
+    <string name="delete">हटाएँ</string>
+    <string name="months">%d महीने</string>
+    <string name="days">%d दिन</string>
+    <string name="overdue">समय बीत गया</string>
+    <string name="empty">अभी कुछ नहीं जोड़ा गया</string>
+    <string name="ok">ठीक है</string>
+    <string-array name="maintenance_types">
+        <item>इंजन ऑयल</item>
+        <item>ऑयल फ़िल्टर</item>
+        <item>एयर फ़िल्टर</item>
+        <item>फ़्यूल फ़िल्टर</item>
+        <item>केबिन फ़िल्टर</item>
+        <item>स्पार्क प्लग</item>
+        <item>ब्रेक पैड</item>
+        <item>ब्रेक फ़्लुइड</item>
+        <item>एंटीफ़्रीज़</item>
+        <item>टाइमिंग बेल्ट</item>
+        <item>टायर बदलना</item>
+        <item>टायर रोटेशन</item>
+        <item>अलाइनमेंट और बैलेंसिंग</item>
+        <item>बैटरी जाँच</item>
+        <item>एयर कंडीशनर</item>
+        <item>अनिवार्य वाहन बीमा</item>
+        <item>वाहन जाँच</item>
+        <item>धुलाई</item>
+        <item>अन्य (नाम लिखें)</item>
+    </string-array>
 </resources>

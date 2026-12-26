@@ -3,7 +3,9 @@ package com.dayiroglu.ollo
 import android.Manifest
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
@@ -12,9 +14,16 @@ import android.widget.Toast
 
 class MainActivity : Activity() {
     private lateinit var trip: TripComputer
+    private var dockBottom = false
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        dockBottom = readDockBottom()
+        val landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        setContentView(if (dockBottom && landscape) R.layout.activity_main_bottom else R.layout.activity_main)
+        findViewById<View>(R.id.card_maintenance).setOnClickListener {
+            MaintenanceDialogs.details(this) { showMaintenance() }
+        }
+        findViewById<View>(R.id.card_weather).setOnClickListener { toast(R.string.coming_soon) }
         trip = TripComputer(this, findViewById(R.id.gauge), findViewById(R.id.trip))
         if (!trip.hasPermission()) {
             requestPermissions(
@@ -32,12 +41,23 @@ class MainActivity : Activity() {
         open(R.id.btn_wifi, Intent(Settings.ACTION_WIFI_SETTINGS))
         open(R.id.btn_bluetooth, Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
         open(R.id.btn_voice, Intent(Intent.ACTION_VOICE_COMMAND))
-        open(R.id.btn_settings, Intent(Settings.ACTION_SETTINGS))
+        open(R.id.btn_settings, Intent(this, SettingsActivity::class.java))
 
         // Not built yet.
         for (id in intArrayOf(R.id.btn_radio, R.id.btn_fuel, R.id.btn_theme)) {
             findViewById<View>(id)?.setOnClickListener { toast(R.string.coming_soon) }
         }
+    }
+
+    private fun readDockBottom() = getSharedPreferences(SettingsActivity.PREFS, Context.MODE_PRIVATE)
+        .getBoolean(SettingsActivity.DOCK_BOTTOM, false)
+
+    private fun showMaintenance() =
+        Maintenance.show(findViewById(R.id.maintenance_rows), Maintenance.load(this).take(2), false)
+
+    override fun onResume() {
+        super.onResume()
+        if (dockBottom != readDockBottom()) recreate() else showMaintenance()
     }
 
     override fun onStart() {

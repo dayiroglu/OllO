@@ -31,5 +31,6 @@
             </intent-filter>
         </activity>
         <activity android:name=".AppsActivity" />
+        <activity android:name=".SettingsActivity" />
     </application>
 </manifest>

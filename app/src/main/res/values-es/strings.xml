@@ -22,4 +22,44 @@
     <string name="btn_bluetooth">Bluetooth</string>
     <string name="btn_voice">Voz</string>
     <string name="btn_settings">Ajustes</string>
+    <string name="add">Añadir mantenimiento</string>
+    <string name="settings">Ajustes</string>
+    <string name="close">Cerrar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="back">Volver al inicio</string>
+    <string name="app_bar">Barra de aplicaciones</string>
+    <string name="app_bar_hint">Posición de los iconos en horizontal</string>
+    <string name="align_bottom">Abajo</string>
+    <string name="align_left">Izquierda</string>
+    <string name="android_settings">Ajustes de Android</string>
+    <string name="name_hint">Nombre</string>
+    <string name="due_date">Fecha límite</string>
+    <string name="change_date">Cambiar fecha</string>
+    <string name="delete">Eliminar</string>
+    <string name="months">%d meses</string>
+    <string name="days">%d días</string>
+    <string name="overdue">Vencido</string>
+    <string name="empty">Aún no hay nada</string>
+    <string name="ok">Aceptar</string>
+    <string-array name="maintenance_types">
+        <item>Aceite de motor</item>
+        <item>Filtro de aceite</item>
+        <item>Filtro de aire</item>
+        <item>Filtro de combustible</item>
+        <item>Filtro de habitáculo</item>
+        <item>Bujías</item>
+        <item>Pastillas de freno</item>
+        <item>Líquido de frenos</item>
+        <item>Anticongelante</item>
+        <item>Correa de distribución</item>
+        <item>Cambio de neumáticos</item>
+        <item>Rotación de neumáticos</item>
+        <item>Alineación y equilibrado</item>
+        <item>Revisión de batería</item>
+        <item>Aire acondicionado</item>
+        <item>Seguro obligatorio</item>
+        <item>Inspección del vehículo</item>
+        <item>Lavado</item>
+        <item>Otro (escribe el nombre)</item>
+    </string-array>
 </resources>
