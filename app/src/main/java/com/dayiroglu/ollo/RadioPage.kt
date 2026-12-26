@@ -21,6 +21,7 @@ class RadioPage(private val activity: Activity) {
     private val wave = activity.findViewById<WaveView>(R.id.wave)
 
     init {
+        Curve.follow(list)
         activity.findViewById<View>(R.id.add_radio).setOnClickListener { askName() }
         activity.findViewById<View>(R.id.radio_prev).setOnClickListener { step(-1) }
         activity.findViewById<View>(R.id.radio_next).setOnClickListener { step(1) }
@@ -64,15 +65,11 @@ class RadioPage(private val activity: Activity) {
         wave.playing = state == RadioPlayer.State.PLAYING
 
         list.removeAllViews()
-        // The rows follow the curve of the cockpit.
-        val curve = intArrayOf(20, 6, 0, 2, 12, 30)
-        val density = activity.resources.displayMetrics.density
-        RadioPlayer.favorites(activity).forEachIndexed { index, station ->
+        RadioPlayer.favorites(activity).forEach { station ->
             val row = LayoutInflater.from(activity).inflate(R.layout.row_station, list, false)
             row.findViewById<TextView>(R.id.letter).text = station.name.take(1).uppercase()
             row.findViewById<TextView>(R.id.name).text = station.name
             row.isSelected = station == RadioPlayer.station
-            (row.layoutParams as LinearLayout.LayoutParams).marginStart = (curve[index % curve.size] * density).toInt()
             row.setOnClickListener { RadioPlayer.play(activity, station) }
             row.setOnLongClickListener {
                 AlertDialog.Builder(activity)

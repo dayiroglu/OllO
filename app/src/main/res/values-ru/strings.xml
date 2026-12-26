@@ -87,6 +87,29 @@
     <string name="previous">Назад</string>
     <string name="play">Играть или пауза</string>
     <string name="next">Вперёд</string>
+    <string name="recent_calls">НЕДАВНИЕ ВЫЗОВЫ</string>
+    <string name="call">Позвонить</string>
+    <string name="car_phone">Телефон машины</string>
+    <string name="no_calls">Вызовов нет</string>
+    <string name="allow_calls">Нажмите, чтобы видеть вызовы</string>
+    <string name="fuel_use">РАСХОД ТОПЛИВА</string>
+    <string name="no_fill">Заправок пока нет</string>
+    <string name="one_more_fill">Появится после следующей</string>
+    <string name="from_last_fill">По последней заправке</string>
+    <string name="fill_hint">Нажмите «Заправка»</string>
+    <string name="add_fill">+ Заправка</string>
+    <string name="since_fill">с последней заправки</string>
+    <string name="fill_title">Полный бак</string>
+    <string name="fill_litres">Литры</string>
+    <string name="fill_odometer">Пробег (км)</string>
+    <string name="tank_size">Объём бака, л (запас хода)</string>
+    <string name="fill_missing">Введите литры и км</string>
+    <string name="news">Новости</string>
+    <string name="expand">Увеличить</string>
+    <string name="directions">Маршрут</string>
+    <string name="no_place">Ничего не найдено</string>
+    <string name="start_nav">Поехали</string>
+    <string name="osm_credit">© участники OpenStreetMap</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+<style>
+html,body,#map{margin:0;height:100%;background:#2b2a28;font-family:sans-serif;color:#f2f3f5;overflow:hidden}
+.box{position:absolute;background:rgba(23,24,28,.92);border-radius:12px;z-index:2}
+#find{top:10px;left:24%;width:38%;display:flex}
+#find input{flex:1;background:none;border:0;outline:0;color:#f2f3f5;font-size:13px;padding:9px 14px}
+#results{top:50px;left:24%;width:48%;max-height:52%;overflow:auto;display:none}
+#results div{padding:9px 14px;font-size:12px;border-bottom:1px solid #333}
+button{background:none;border:0;color:#f2f3f5;font-size:22px;width:36px;height:36px}
+#here{top:10px;right:16%}
+#zoom{right:4%;top:38%;display:flex;flex-direction:column}
+#street{left:50%;bottom:17%;transform:translateX(-50%);padding:5px 12px;font-size:13px;font-weight:bold;white-space:nowrap;display:none}
+#trip{left:50%;bottom:36px;transform:translateX(-50%);padding:8px 16px;font-size:13px;white-space:nowrap;display:none;background:#ff7a1a}
+#credit{position:absolute;left:18%;bottom:8px;font-size:9px;color:#bbb;z-index:2}
+.me{width:38px;height:38px}
+</style></head><body>
+<div id="map"></div>
+<div class="box" id="find"><input id="query" type="search" enterkeyhint="search"></div>
+<div class="box" id="results"></div>
+<div class="box" id="here"><button>&#10148;</button></div>
+<div class="box" id="zoom"><button id="in">+</button><button id="out">&minus;</button></div>
+<div class="box" id="street"></div>
+<div class="box" id="trip"></div>
+<div id="credit"></div>
+<script>
+var words = /*WORDS*/null, position = /*START*/null, follow = true, heading = 0, target = null;
+var $ = function (id) { return document.getElementById(id); };
+$('query').placeholder = words.search;
+$('credit').textContent = words.credit;
+if (!window.maplibregl) document.body.textContent = words.offline;
+var map = new maplibregl.Map({
+  container: 'map', style: 'https://tiles.openfreemap.org/styles/dark',
+  center: position || [29, 41], zoom: position ? 16 : 9, pitch: 55, attributionControl: false
+});
+var arrow = document.createElement('div');
+arrow.innerHTML = '<svg class="me" viewBox="0 0 38 38"><circle cx="19" cy="19" r="18" fill="#ff7a1a" opacity=".3"/><path d="M19 7L29 29L19 24L9 29Z" fill="#ff7a1a" stroke="#fff" stroke-width="2"/></svg>';
+var marker = new maplibregl.Marker({element: arrow, rotationAlignment: 'map', pitchAlignment: 'map'});
+if (position) marker.setLngLat(position).addTo(map);
+var pin = new maplibregl.Marker({color: '#ff7a1a'});
+map.on('load', function () {
+  if (map.getSource('openmaptiles')) map.addLayer({
+    id: 'houses-3d', type: 'fill-extrusion', source: 'openmaptiles', 'source-layer': 'building', minzoom: 14,
+    paint: {'fill-extrusion-color': '#4a474d', 'fill-extrusion-opacity': 0.8,
+            'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 6]}
+  });
+  map.addSource('route', {type: 'geojson', data: {type: 'FeatureCollection', features: []}});
+  map.addLayer({id: 'route', type: 'line', source: 'route', paint: {'line-color': '#ff7a1a', 'line-width': 6}});
+});
+map.on('dragstart', function () { follow = false; });
+map.on('idle', street);
+window.move = function (lon, lat, bearing) {
+  position = [lon, lat];
+  if (bearing !== null) heading = bearing;
+  marker.setLngLat(position).setRotation(heading).addTo(map);
+  if (follow) map.easeTo({center: position, bearing: heading, zoom: Math.max(map.getZoom(), 15), duration: 900});
+};
+// Name of the nearest road in the tiles already loaded.
+function street() {
+  if (!position || !map.getSource('openmaptiles')) return;
+  var best = null, distance = 40, k = Math.cos(position[1] * Math.PI / 180);
+  map.querySourceFeatures('openmaptiles', {sourceLayer: 'transportation_name'}).forEach(function (f) {
+    var name = f.properties.name;
+    if (!name) return;
+    var lines = f.geometry.type === 'LineString' ? [f.geometry.coordinates] :
+      f.geometry.type === 'MultiLineString' ? f.geometry.coordinates : [];
+    lines.forEach(function (line) {
+      for (var i = 1; i < line.length; i++) {
+        var ax = (line[i-1][0] - position[0]) * k * 111320, ay = (line[i-1][1] - position[1]) * 111320;
+        var bx = (line[i][0] - position[0]) * k * 111320, by = (line[i][1] - position[1]) * 111320;
+        var dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, -(ax*dx + ay*dy) / (dx*dx + dy*dy || 1)));
+        var d = Math.hypot(ax + t*dx, ay + t*dy);
+        if (d < distance) { distance = d; best = name; }
+      }
+    });
+  });
+  $('street').textContent = best || '';
+  $('street').style.display = best ? 'block' : 'none';
+}
+$('here').onclick = function () {
+  follow = true;
+  if (position) map.easeTo({center: position, bearing: heading, zoom: 16, pitch: 55});
+};
+$('in').onclick = function () { map.zoomIn(); };
+$('out').onclick = function () { map.zoomOut(); };
+function note(text) {
+  var box = $('results');
+  box.textContent = '';
+  var row = document.createElement('div');
+  row.textContent = text;
+  box.appendChild(row);
+  box.style.display = 'block';
+  return row;
+}
+// Searches only when asked, as the public server's rules require.
+$('query').addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter' || !this.value.trim()) return;
+  this.blur();
+  var near = position ? '&viewbox=' + [position[0]-.5, position[1]+.5, position[0]+.5, position[1]-.5].join(',') : '';
+  fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&q=' + encodeURIComponent(this.value.trim()) + near)
+    .then(function (r) { return r.json(); })
+    .then(function (found) {
+      if (!found.length) { note(words.none); return; }
+      $('results').textContent = '';
+      found.forEach(function (place) {
+        var row = document.createElement('div');
+        row.textContent = place.display_name;
+        row.onclick = function () { choose([+place.lon, +place.lat]); };
+        $('results').appendChild(row);
+      });
+      $('results').style.display = 'block';
+    }).catch(function () { note(words.offline); });
+});
+$('query').addEventListener('input', function () {
+  if (this.value) return;
+  $('results').style.display = 'none';
+  $('trip').style.display = 'none';
+  pin.remove();
+  if (map.getSource('route')) map.getSource('route').setData({type: 'FeatureCollection', features: []});
+});
+function choose(to) {
+  $('results').style.display = 'none';
+  target = to;
+  follow = false;
+  pin.setLngLat(to).addTo(map);
+  $('trip').textContent = words.go;
+  $('trip').style.display = 'block';
+  if (!position) { map.easeTo({center: to, zoom: 15}); return; }
+  fetch('https://router.project-osrm.org/route/v1/driving/' + position.join(',') + ';' + to.join(',') + '?overview=full&geometries=geojson')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      var route = data.routes[0];
+      map.getSource('route').setData({type: 'Feature', geometry: route.geometry});
+      $('trip').textContent = (route.distance / 1000).toFixed(1) + ' km · ' + Math.round(route.duration / 60) + ' min · ' + words.go;
+      var bounds = route.geometry.coordinates.reduce(function (b, c) { return b.extend(c); },
+        new maplibregl.LngLatBounds(position, position));
+      map.fitBounds(bounds, {padding: {top: 70, bottom: 70, left: 90, right: 90}, pitch: 0, bearing: 0});
+    }).catch(function () { map.easeTo({center: to, zoom: 15}); });
+}
+$('trip').onclick = function () { if (target) ollo.navigate(target[1], target[0]); };
+</script></body></html>

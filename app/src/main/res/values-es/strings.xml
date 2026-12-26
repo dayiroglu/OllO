@@ -87,6 +87,29 @@
     <string name="previous">Anterior</string>
     <string name="play">Reproducir o pausar</string>
     <string name="next">Siguiente</string>
+    <string name="recent_calls">LLAMADAS RECIENTES</string>
+    <string name="call">Llamar</string>
+    <string name="car_phone">Teléfono del coche</string>
+    <string name="no_calls">Sin llamadas</string>
+    <string name="allow_calls">Toca para ver llamadas</string>
+    <string name="fuel_use">CONSUMO</string>
+    <string name="no_fill">Sin repostajes</string>
+    <string name="one_more_fill">Se calcula en el próximo</string>
+    <string name="from_last_fill">Según el último repostaje</string>
+    <string name="fill_hint">Toca «Añadir» para empezar</string>
+    <string name="add_fill">+ Añadir repostaje</string>
+    <string name="since_fill">desde el último repostaje</string>
+    <string name="fill_title">Depósito lleno</string>
+    <string name="fill_litres">Litros</string>
+    <string name="fill_odometer">Kilometraje</string>
+    <string name="tank_size">Depósito en litros (autonomía)</string>
+    <string name="fill_missing">Introduce litros y km</string>
+    <string name="news">Noticias</string>
+    <string name="expand">Ampliar</string>
+    <string name="directions">Cómo llegar</string>
+    <string name="no_place">Sin resultados</string>
+    <string name="start_nav">Iniciar</string>
+    <string name="osm_credit">© colaboradores de OpenStreetMap</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

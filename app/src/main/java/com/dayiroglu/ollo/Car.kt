@@ -17,7 +17,11 @@ object Car {
         prefs(context).edit().putLong("odometer_mm", km * 1_000_000L).apply()
     }
 
+    /** Everything GPS has measured, whether or not the odometer was entered. */
+    fun travelled(context: Context) = prefs(context).getLong("total_mm", 0L)
+
     fun addDistance(context: Context, metres: Float) {
+        prefs(context).edit().putLong("total_mm", travelled(context) + (metres * 1000).toLong()).apply()
         val current = prefs(context).getLong("odometer_mm", -1L)
         if (current >= 0) {
             prefs(context).edit().putLong("odometer_mm", current + (metres * 1000).toLong()).apply()

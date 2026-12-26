@@ -87,6 +87,29 @@
     <string name="previous">Önceki</string>
     <string name="play">Oynat veya duraklat</string>
     <string name="next">Sonraki</string>
+    <string name="recent_calls">SON ARAMALAR</string>
+    <string name="call">Ara</string>
+    <string name="car_phone">Aracın telefonu</string>
+    <string name="no_calls">Arama kaydı yok</string>
+    <string name="allow_calls">Aramaları görmek için dokun</string>
+    <string name="fuel_use">YAKIT TÜKETİMİ</string>
+    <string name="no_fill">Henüz dolum yok</string>
+    <string name="one_more_fill">Sonraki dolumda hesaplanır</string>
+    <string name="from_last_fill">Son dolumdan hesaplandı</string>
+    <string name="fill_hint">Başlamak için «Dolum ekle»ye dokun</string>
+    <string name="add_fill">+ Dolum ekle</string>
+    <string name="since_fill">son dolumdan bu yana</string>
+    <string name="fill_title">Depoyu doldurdum</string>
+    <string name="fill_litres">Alınan litre</string>
+    <string name="fill_odometer">Göstergedeki km</string>
+    <string name="tank_size">Depo hacmi, litre (menzil için)</string>
+    <string name="fill_missing">Litre ve km girin</string>
+    <string name="news">Haber</string>
+    <string name="expand">Büyüt</string>
+    <string name="directions">Yol tarifi</string>
+    <string name="no_place">Yer bulunamadı</string>
+    <string name="start_nav">Başlat</string>
+    <string name="osm_credit">© OpenStreetMap katkıcıları</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>

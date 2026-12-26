@@ -36,5 +36,14 @@ class CircleFrame(context: Context, attrs: AttributeSet?) : FrameLayout(context,
             }
             child.layout(x, inset, x + size, inset + size)
         }
+        // The middle block shrinks to the room left between the two circles.
+        val room = width - 2 * (inset + size) - 8 * resources.displayMetrics.density
+        for (i in 0 until childCount) {
+            val child = getChildAt(i)
+            if (child.tag != "center" || child.width == 0) continue
+            val scale = min(1f, room / child.width)
+            child.scaleX = scale
+            child.scaleY = scale
+        }
     }
 }

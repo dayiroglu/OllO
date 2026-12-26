@@ -1,0 +1,15 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="516dp" android:layout_height="700dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/recent_calls" android:textSize="10sp" android:textColor="@color/muted" android:layout_marginStart="100dp" android:layout_marginTop="68dp"/>
+        <ScrollView android:layout_width="300dp" android:layout_height="240dp" android:scrollbars="none" android:layout_marginStart="0dp" android:layout_marginTop="90dp">
+            <LinearLayout android:id="@+id/calls" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+        </ScrollView>
+        <LinearLayout android:layout_width="300dp" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:layout_gravity="center_horizontal" android:layout_marginTop="350dp">
+            <TextView android:id="@+id/caller_letter" android:layout_width="67dp" android:layout_height="67dp" android:includeFontPadding="false" android:gravity="center" android:background="@drawable/avatar" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/text"/>
+            <TextView android:id="@+id/caller_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginTop="14dp" android:gravity="center" android:maxLines="1" android:ellipsize="end" android:textSize="25sp" android:textStyle="bold" android:textColor="@color/text"/>
+            <TextView android:id="@+id/caller_number" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginTop="6dp" android:gravity="center" android:textSize="15sp" android:textColor="@color/muted"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginTop="540dp">
+            <TextView android:id="@+id/call" android:layout_width="153dp" android:layout_height="50dp" android:includeFontPadding="false" android:gravity="center" android:text="@string/call" android:textSize="14sp" android:textColor="@color/text" android:textStyle="bold" android:background="@drawable/pill_green" android:clickable="true" android:focusable="true" />
+            <TextView android:id="@+id/car_phone" android:layout_width="170dp" android:layout_height="50dp" android:includeFontPadding="false" android:gravity="center" android:text="@string/car_phone" android:textSize="14sp" android:textColor="@color/text" android:textStyle="bold" android:background="@drawable/pill_dark" android:clickable="true" android:focusable="true" android:layout_marginStart="14dp"/>
+        </LinearLayout>
+</FrameLayout>

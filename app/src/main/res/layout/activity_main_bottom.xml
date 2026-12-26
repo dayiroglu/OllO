@@ -15,7 +15,7 @@
             <com.dayiroglu.ollo.CockpitPager android:id="@+id/pager" android:layout_width="match_parent" android:layout_height="match_parent">
                 <com.dayiroglu.ollo.CircleFrame android:layout_width="match_parent" android:layout_height="match_parent">
                     <com.dayiroglu.ollo.SpeedGaugeView android:layout_width="232dp" android:layout_height="232dp" android:id="@+id/gauge" android:layout_gravity="start|center_vertical" android:layout_marginStart="32dp" android:tag="left"/>
-                    <LinearLayout android:layout_width="480dp" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:layout_gravity="center">
+                    <LinearLayout android:tag="center" android:layout_width="480dp" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:layout_gravity="center">
                         <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="EEEE" android:format24Hour="EEEE" android:textSize="13sp" android:textColor="@color/muted" android:includeFontPadding="false"/>
                         <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="d MMMM" android:format24Hour="d MMMM" android:textSize="24sp" android:textColor="@color/text" android:includeFontPadding="false" android:layout_marginTop="4dp"/>
                         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp">
@@ -28,7 +28,7 @@
                                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/weather" android:textSize="10sp" android:textColor="@color/muted" android:includeFontPadding="false" android:layout_marginStart="6dp"/>
                             </LinearLayout>
                             <LinearLayout android:layout_width="0dp" android:layout_height="30dp" android:orientation="horizontal" android:gravity="center" android:background="@drawable/chip" android:layout_weight="1" android:layout_marginStart="6dp">
-                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false"/>
+                                <TextView android:id="@+id/range" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false"/>
                                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/range" android:textSize="10sp" android:textColor="@color/muted" android:includeFontPadding="false" android:layout_marginStart="6dp"/>
                             </LinearLayout>
                         </LinearLayout>
@@ -45,7 +45,19 @@
                 <com.dayiroglu.ollo.PageBox android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/page_radio">
                     <include layout="@layout/page_radio"/>
                 </com.dayiroglu.ollo.PageBox>
-            </com.dayiroglu.ollo.CockpitPager>
+            <com.dayiroglu.ollo.PageBox android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/page_phone">
+                        <include layout="@layout/page_phone"/>
+                    </com.dayiroglu.ollo.PageBox>
+                    <com.dayiroglu.ollo.PageBox android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/page_fuel">
+                        <include layout="@layout/page_fuel"/>
+                    </com.dayiroglu.ollo.PageBox>
+                    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:tag="content">
+                        <include layout="@layout/page_browser"/>
+                    </FrameLayout>
+                    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:tag="content">
+                        <include layout="@layout/page_map"/>
+                    </FrameLayout>
+                </com.dayiroglu.ollo.CockpitPager>
             <com.dayiroglu.ollo.DotsView android:id="@+id/dots" android:layout_width="match_parent" android:layout_height="16dp" android:layout_gravity="bottom" android:layout_marginBottom="18dp"/>
         </FrameLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="118dp" android:orientation="horizontal">

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="208dp" android:layout_height="34dp" android:layout_marginBottom="4dp"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="190dp" android:layout_height="34dp" android:layout_marginBottom="4dp"
     android:gravity="center_vertical" android:background="@drawable/station" android:paddingStart="7dp" android:paddingEnd="10dp" android:clickable="true" android:focusable="true">
     <TextView android:id="@+id/letter" android:layout_width="20dp" android:layout_height="20dp" android:gravity="center" android:background="@drawable/letter" android:textColor="@color/text" android:textSize="10sp" android:textStyle="bold" />
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false" android:id="@+id/name" android:layout_marginStart="7dp" android:maxLines="1" android:ellipsize="end"/>
+    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false" android:id="@+id/name" android:layout_marginStart="7dp" android:maxLines="1" android:ellipsize="end"/>
 </LinearLayout>

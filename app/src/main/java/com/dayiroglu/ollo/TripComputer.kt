@@ -23,6 +23,7 @@ class TripComputer(
     private val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
     private val store = context.getSharedPreferences("trip", Context.MODE_PRIVATE)
     private var previous: Location? = null
+    var onFix: (Location) -> Unit = {}
     private val signalLost = Runnable { gauge.speed = null }
 
     fun hasPermission() =
@@ -44,6 +45,7 @@ class TripComputer(
     }
 
     override fun onLocationChanged(location: Location) {
+        onFix(location)
         val speed = if (location.hasSpeed()) location.speed else 0f
         // Below about 4 km/h GPS noise looks like movement.
         val moving = speed > 1.2f

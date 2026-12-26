@@ -1,6 +1,7 @@
 package com.dayiroglu.ollo
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -8,15 +9,29 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
 import android.provider.Settings
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import android.widget.Toast
 
 class MainActivity : Activity() {
+    private companion object {
+        const val PHONE = 3
+        const val FUEL = 4
+        const val BROWSER = 5
+        const val MAP = 6
+    }
+
     private lateinit var trip: TripComputer
     private var dockBottom = false
     private lateinit var pager: CockpitPager
     private lateinit var music: MusicPage
     private lateinit var radio: RadioPage
+    private lateinit var phone: PhonePage
+    private lateinit var fuel: FuelPage
+    private lateinit var browser: BrowserPage
+    private lateinit var map: MapPage
+    private var expanded = false
 
     // Checks once a minute; Weather itself decides whether a new forecast is due.
     private val weatherTick = object : Runnable {
@@ -45,14 +60,36 @@ class MainActivity : Activity() {
         pager = findViewById(R.id.pager)
         val dots = findViewById<DotsView>(R.id.dots)
         dots.count = pager.childCount
-        pager.onPage = { dots.selected = it }
         music = MusicPage(this)
         radio = RadioPage(this)
+        phone = PhonePage(this)
+        fuel = FuelPage(this)
+        browser = BrowserPage(this)
+        map = MapPage(this)
+        pager.onPage = {
+            dots.selected = it
+            // The map and the browser have the pull button where the dots are.
+            dots.visibility = if (it >= BROWSER) View.INVISIBLE else View.VISIBLE
+            expand(false)
+            when (it) {
+                PHONE -> phone.load()
+                FUEL -> fuel.show()
+                BROWSER -> browser.open()
+                MAP -> map.open()
+            }
+        }
+        setUpPull(R.id.pull_browser)
+        setUpPull(R.id.pull_map)
         pager.show(savedInstanceState?.getInt("page") ?: 0, animate = false)
         findViewById<View>(R.id.btn_music).setOnClickListener { pager.show(1) }
         findViewById<View>(R.id.btn_radio).setOnClickListener { pager.show(2) }
+        findViewById<View>(R.id.btn_phone).setOnClickListener { pager.show(PHONE) }
+        findViewById<View>(R.id.btn_fuel).setOnClickListener { pager.show(FUEL) }
+        findViewById<View>(R.id.btn_web).setOnClickListener { pager.show(BROWSER) }
+        findViewById<View>(R.id.btn_map).setOnClickListener { pager.show(MAP) }
         Weather.show(this)
         trip = TripComputer(this, findViewById(R.id.gauge), findViewById(R.id.trip))
+        trip.onFix = { map.move(it) }
         if (!trip.hasPermission()) {
             requestPermissions(
                 arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1
@@ -61,9 +98,6 @@ class MainActivity : Activity() {
 
         findViewById<View>(R.id.btn_nav).setOnClickListener { Projection.open(this) }
         open(R.id.btn_calendar, category(Intent.CATEGORY_APP_CALENDAR))
-        open(R.id.btn_phone, Intent(Intent.ACTION_DIAL))
-        open(R.id.btn_map, category(Intent.CATEGORY_APP_MAPS))
-        open(R.id.btn_web, category(Intent.CATEGORY_APP_BROWSER))
         open(R.id.btn_apps, Intent(this, AppsActivity::class.java))
         open(R.id.btn_wifi, Intent(Settings.ACTION_WIFI_SETTINGS))
         open(R.id.btn_bluetooth, Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
@@ -71,7 +105,7 @@ class MainActivity : Activity() {
         open(R.id.btn_settings, Intent(this, SettingsActivity::class.java))
 
         // Not built yet.
-        for (id in intArrayOf(R.id.btn_fuel, R.id.btn_theme)) {
+        for (id in intArrayOf(R.id.btn_theme)) {
             findViewById<View>(id)?.setOnClickListener { toast(R.string.coming_soon) }
         }
     }
@@ -92,6 +126,10 @@ class MainActivity : Activity() {
         trip.start()
         music.start()
         radio.start()
+        fuel.show()
+        if (pager.page == PHONE) phone.load()
+        browser.resume()
+        map.resume()
         pager.removeCallbacks(weatherTick)
         // Give GPS a moment to deliver a first position.
         pager.postDelayed(weatherTick, 3000)
@@ -111,6 +149,8 @@ class MainActivity : Activity() {
     override fun onStop() {
         music.stop()
         radio.stop()
+        browser.pause()
+        map.pause()
         pager.removeCallbacks(weatherTick)
         trip.stop()
         super.onStop()
@@ -118,6 +158,44 @@ class MainActivity : Activity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         trip.start()
+        if (requestCode == 2) phone.load()
+    }
+
+    override fun onDestroy() {
+        browser.destroy()
+        map.destroy()
+        super.onDestroy()
+    }
+
+    /** Tap or drag the button: the cockpit grows over the cards, and back. */
+    @SuppressLint("ClickableViewAccessibility")
+    private fun setUpPull(id: Int) {
+        val button = findViewById<View>(id)
+        if (resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE) {
+            button.visibility = View.GONE
+            return
+        }
+        var downY = 0f
+        button.setOnTouchListener { view, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> downY = event.rawY
+                MotionEvent.ACTION_UP -> {
+                    val moved = event.rawY - downY
+                    val slop = ViewConfiguration.get(this).scaledTouchSlop
+                    if (moved > slop) expand(true) else if (moved < -slop) expand(false) else view.performClick()
+                }
+            }
+            true
+        }
+        button.setOnClickListener { expand(!expanded) }
+    }
+
+    private fun expand(value: Boolean) {
+        expanded = value
+        val cards = findViewById<View>(R.id.card_maintenance).parent as View
+        (cards.parent as View).visibility = if (value) View.GONE else View.VISIBLE
+        findViewById<View>(R.id.pull_browser).rotation = if (value) 180f else 0f
+        findViewById<View>(R.id.pull_map).rotation = if (value) 180f else 0f
     }
 
     private fun category(name: String) = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, name)

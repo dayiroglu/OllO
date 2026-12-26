@@ -44,6 +44,8 @@ class CockpitPager(context: Context, attrs: AttributeSet?) : FrameLayout(context
                 downY = event.y
             }
             MotionEvent.ACTION_MOVE -> {
+                // The map and the browser keep their gestures; only their rounded ends change page.
+                if (getChildAt(page).tag == "content" && downX > width * 0.09f && downX < width * 0.91f) return false
                 val dx = abs(event.x - downX)
                 if (dx > ViewConfiguration.get(context).scaledTouchSlop * 2 && dx > abs(event.y - downY)) return true
             }
