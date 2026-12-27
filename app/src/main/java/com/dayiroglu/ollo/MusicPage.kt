@@ -29,6 +29,7 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
     private val disc = activity.findViewById<DiscView>(R.id.disc)
     private val dial = activity.findViewById<DiscView?>(R.id.dial)
     private val homePlay = activity.findViewById<ImageButton>(R.id.home_play)
+    private val homeSong = activity.findViewById<TextView>(R.id.home_song)
     private var allowed = false
     private var colored: android.graphics.Bitmap? = null
     private val progress = activity.findViewById<View>(R.id.progress_box)
@@ -231,6 +232,12 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         homePlay.setImageResource(
             if (RadioPlayer.on || (!RadioPlayer.last && playing)) R.drawable.ic_pause else R.drawable.ic_play
         )
+        // What the home buttons control: the radio's song or station, else the music.
+        val radio = RadioPlayer.on || RadioPlayer.last
+        val now = if (radio) RadioPlayer.title ?: RadioPlayer.station?.name
+        else song?.let { listOf(it, artist.text.toString()).filter { part -> part.isNotEmpty() }.joinToString(" · ") }
+        homeSong.text = now.orEmpty()
+        homeSong.visibility = if (now.isNullOrEmpty()) View.INVISIBLE else View.VISIBLE
         if (disc.playing != playing) {
             disc.playing = playing
             dial?.playing = playing

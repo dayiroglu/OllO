@@ -5,9 +5,14 @@ import android.content.Intent
 import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.MediaPlayer
+import android.os.Handler
+import android.os.Looper
 import android.os.PowerManager
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.DataInputStream
+import java.net.HttpURLConnection
+import java.net.URL
 
 data class Station(
     val name: String,
@@ -26,6 +31,51 @@ object RadioPlayer {
     var station: Station? = null
         private set
     var onChange: () -> Unit = {}
+
+    /** The song the station says it is playing, if it says so. */
+    var title: String? = null
+        private set
+    private val handler = Handler(Looper.getMainLooper())
+    private val ask = object : Runnable {
+        override fun run() {
+            val target = station ?: return
+            Thread {
+                val found = streamTitle(target.url)
+                handler.post {
+                    if (found != null && on && station?.url == target.url && found != title) {
+                        title = found.ifEmpty { null }
+                        onChange()
+                    }
+                }
+            }.start()
+            handler.postDelayed(this, 20_000)
+        }
+    }
+
+    /** Reads one metadata block of a Shoutcast or Icecast stream; null if there is none. */
+    private fun streamTitle(address: String): String? = try {
+        val connection = URL(address).openConnection() as HttpURLConnection
+        connection.setRequestProperty("Icy-MetaData", "1")
+        connection.connectTimeout = 6_000
+        connection.readTimeout = 6_000
+        try {
+            val step = connection.getHeaderField("icy-metaint")?.toIntOrNull()
+            if (step == null || step !in 1..200_000) null else {
+                val input = DataInputStream(connection.inputStream)
+                input.readFully(ByteArray(step))
+                val block = ByteArray(input.readUnsignedByte() * 16)
+                input.readFully(block)
+                var text = String(block, Charsets.UTF_8)
+                // Many Turkish stations still send the old Windows encoding.
+                if ('\uFFFD' in text) text = String(block, charset("windows-1254"))
+                Regex("StreamTitle='(.*?)';").find(text)?.groupValues?.get(1)?.trim()?.trim('-', ' ')
+            }
+        } finally {
+            connection.disconnect()
+        }
+    } catch (e: Exception) {
+        null
+    }
 
     /** True while the radio, not a music app, is what the driver listened to last. */
     var last = false
@@ -102,12 +152,16 @@ object RadioPlayer {
 
     private fun change(new: State) {
         state = new
+        handler.removeCallbacks(ask)
+        if (new == State.PLAYING) ask.run()
         if (new == State.STOPPED || new == State.ERROR) service(false)
         onChange()
     }
 
     @Suppress("DEPRECATION")
     private fun release() {
+        handler.removeCallbacks(ask)
+        title = null
         player?.release()
         player = null
         audio?.abandonAudioFocus(focus)
