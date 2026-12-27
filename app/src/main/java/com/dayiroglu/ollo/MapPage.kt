@@ -19,8 +19,40 @@ class MapPage(private val activity: Activity) {
     private var web: WebView? = null
     private var last: Location? = null
 
+    /** The height the web view keeps while the cockpit grows or shrinks, or 0. */
+    private var held = 0
+
     init {
         Web.round(frame)
+        frame.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> follow() }
+    }
+
+    // Redrawing the map at every step of the animation stutters, so it is sized once
+    // for the large cockpit and only slid to stay centred.
+    fun hold(extra: Int) {
+        val view = web ?: return
+        held = frame.height + extra
+        view.layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, held)
+        follow()
+    }
+
+    fun release() {
+        if (held == 0) return
+        held = 0
+        val view = web ?: return
+        view.layoutParams = FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+        )
+        view.translationY = 0f
+        view.evaluateJavascript("window.crop&&crop(0)", null)
+    }
+
+    private fun follow() {
+        val view = web ?: return
+        if (held == 0) return
+        val hidden = (held - frame.height).coerceAtLeast(0) / 2f
+        view.translationY = -hidden
+        view.evaluateJavascript("window.crop&&crop(${hidden / activity.resources.displayMetrics.density})", null)
     }
 
     private val prefs = activity.getSharedPreferences(SettingsActivity.PREFS, Activity.MODE_PRIVATE)

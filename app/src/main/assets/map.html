@@ -4,20 +4,21 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
 <style>
-html,body,#map{margin:0;height:100%;background:#2b2a28;font-family:sans-serif;color:#f2f3f5;overflow:hidden}
+html{--crop:0px}
+html,body,#map{margin:0;height:100%;background:#323231;font-family:sans-serif;color:#f2f3f5;overflow:hidden}
 .box{position:absolute;background:rgba(23,24,28,.92);border-radius:12px;z-index:2}
-#find{top:10px;left:24%;width:38%;display:flex}
+#find{top:calc(10px + var(--crop));left:24%;width:38%;display:flex}
 #find input{flex:1;background:none;border:0;outline:0;color:#f2f3f5;font-size:13px;padding:9px 14px}
-#results{top:50px;left:24%;width:48%;max-height:52%;overflow:auto;display:none}
+#results{top:calc(50px + var(--crop));left:24%;width:48%;max-height:52%;overflow:auto;display:none}
 #results div{padding:9px 14px;font-size:12px;border-bottom:1px solid #333}
 button{background:none;border:0;color:#f2f3f5;font-size:22px;width:36px;height:36px}
-#here{top:10px;right:16%}
+#here{top:calc(10px + var(--crop));right:16%}
 #zoom{right:4%;top:38%;display:flex;flex-direction:column}
-#street{left:50%;bottom:17%;transform:translateX(-50%);padding:5px 12px;font-size:13px;font-weight:bold;white-space:nowrap;display:none}
-#trip{left:50%;bottom:36px;transform:translateX(-50%);padding:8px 16px;font-size:13px;white-space:nowrap;display:none;background:var(--accent)}
-#credit{position:absolute;left:18%;bottom:8px;font-size:9px;color:#bbb;z-index:2}
+#street{left:50%;bottom:calc(17% + var(--crop));transform:translateX(-50%);padding:5px 12px;font-size:13px;font-weight:bold;white-space:nowrap;display:none}
+#trip{left:50%;bottom:calc(36px + var(--crop));transform:translateX(-50%);padding:8px 16px;font-size:13px;white-space:nowrap;display:none;background:var(--accent)}
+#credit{position:absolute;left:18%;bottom:calc(8px + var(--crop));font-size:9px;color:#bbb;z-index:2}
 .me{width:38px;height:38px}
-body.light,body.light #map{background:#e8e9ec;color:#17181c}
+body.light,body.light #map{background:#f7f6ef;color:#17181c}
 body.light .box{background:rgba(255,255,255,.94)}
 body.light #find input,body.light button{color:#17181c}
 body.light #trip{background:var(--accent)}
@@ -42,7 +43,8 @@ $('query').placeholder = words.search;
 $('credit').textContent = words.credit;
 if (!window.maplibregl) document.body.textContent = words.offline;
 var map = new maplibregl.Map({
-  container: 'map', style: 'https://tiles.openfreemap.org/styles/' + (options.light ? 'positron' : 'dark'),
+  container: 'map',
+  style: {version: 8, sources: {}, layers: [{id: 'blank', type: 'background', paint: {'background-color': options.light ? '#f7f6ef' : '#323231'}}]},
   center: position || [29, 41], zoom: position ? 16 : 9, pitch: options.tilt ? 55 : 0, attributionControl: false
 });
 var arrow = document.createElement('div');
@@ -50,15 +52,67 @@ arrow.innerHTML = '<svg class="me" viewBox="0 0 38 38"><circle cx="19" cy="19" r
 var marker = new maplibregl.Marker({element: arrow, rotationAlignment: 'map', pitchAlignment: 'map'});
 if (position) marker.setLngLat(position).addTo(map);
 var pin = new maplibregl.Marker({color: options.accent});
-map.on('load', function () {
-  if (map.getSource('openmaptiles')) map.addLayer({
-    id: 'houses-3d', type: 'fill-extrusion', source: 'openmaptiles', 'source-layer': 'building', minzoom: 14,
-    paint: {'fill-extrusion-color': options.light ? '#d4d6db' : '#4a474d', 'fill-extrusion-opacity': 0.8,
-            'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 6]}
+// One colourful style for both modes; the dark one is the same colours turned down.
+var ink = document.createElement('canvas').getContext('2d');
+function parse(color) {
+  ink.fillStyle = '#000';
+  ink.fillStyle = color;
+  var c = ink.fillStyle;
+  if (c.charAt(0) === '#') return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16), 1];
+  return c.match(/[\d.]+/g).map(Number);
+}
+function dim(value, k) {
+  if (typeof value === 'string') {
+    if (!/^(#|rgb|hsl|white$|black$)/.test(value)) return value;
+    var c = parse(value);
+    return 'rgba(' + Math.round(c[0] * k) + ',' + Math.round(c[1] * k) + ',' + Math.round(c[2] * k) + ',' + c[3] + ')';
+  }
+  if (Array.isArray(value)) return value.map(function (v) { return dim(v, k); });
+  if (value && typeof value === 'object') {
+    var copy = {};
+    for (var key in value) copy[key] = dim(value[key], k);
+    return copy;
+  }
+  return value;
+}
+function paintStyle(style) {
+  style.layers = style.layers.filter(function (layer) { return layer.type !== 'fill-extrusion'; });
+  style.layers.forEach(function (layer) {
+    var id = layer.id, paint = layer.paint = layer.paint || {}, casing = /casing/.test(id);
+    if (layer.type === 'background') paint['background-color'] = '#f7f6ef';
+    if (layer.type === 'line' && /highway|road|bridge|tunnel/.test(id) && !/rail|path|transit|pier/.test(id)) {
+      if (/motorway/.test(id)) paint['line-color'] = casing ? '#d5857b' : '#eaa79d';
+      else if (/primary|trunk/.test(id)) paint['line-color'] = casing ? '#d8ad87' : '#eccbac';
+      else if (/secondary|tertiary/.test(id)) paint['line-color'] = casing ? '#bfc372' : '#dde29c';
+    }
+    if (layer.type === 'fill' && /^building/.test(id)) paint['fill-color'] = '#dbd8d5';
+    if (options.light) return;
+    if (layer.type === 'symbol') {
+      if (paint['text-color']) paint['text-color'] = /water/.test(id) ? '#8fb4dd' : '#cdd0d6';
+      if (paint['text-halo-color']) paint['text-halo-color'] = '#232427';
+      paint['icon-opacity'] = 0.65;
+      return;
+    }
+    var k = layer.type === 'background' ? 0.205 : /water/.test(id) ? 0.4 : /building/.test(id) ? 0.34
+      : layer.type === 'line' ? (casing ? 0.3 : 0.37) : 0.27;
+    Object.keys(paint).forEach(function (key) { if (/color/.test(key)) paint[key] = dim(paint[key], k); });
   });
-  map.addSource('route', {type: 'geojson', data: {type: 'FeatureCollection', features: []}});
+  return style;
+}
+var path = {type: 'FeatureCollection', features: []};
+map.on('style.load', function () {
+  if (map.getSource('route')) return;
+  map.addSource('route', {type: 'geojson', data: path});
   map.addLayer({id: 'route', type: 'line', source: 'route', paint: {'line-color': options.accent, 'line-width': 6}});
 });
+function loadStyle() {
+  fetch('https://tiles.openfreemap.org/styles/bright')
+    .then(function (r) { return r.json(); })
+    .then(function (style) { map.setStyle(paintStyle(style), {diff: false}); })
+    .catch(function () { setTimeout(loadStyle, 5000); });
+}
+loadStyle();
+window.crop = function (pixels) { document.documentElement.style.setProperty('--crop', pixels + 'px'); };
 map.on('dragstart', function () { follow = false; });
 map.on('idle', street);
 // Camera that follows the car, shaped by the settings.
@@ -148,7 +202,8 @@ $('query').addEventListener('input', function () {
   $('results').style.display = 'none';
   $('trip').style.display = 'none';
   pin.remove();
-  if (map.getSource('route')) map.getSource('route').setData({type: 'FeatureCollection', features: []});
+  path = {type: 'FeatureCollection', features: []};
+  if (map.getSource('route')) map.getSource('route').setData(path);
 });
 function choose(to) {
   $('results').style.display = 'none';
@@ -162,7 +217,8 @@ function choose(to) {
     .then(function (r) { return r.json(); })
     .then(function (data) {
       var route = data.routes[0];
-      map.getSource('route').setData({type: 'Feature', geometry: route.geometry});
+      path = {type: 'Feature', geometry: route.geometry};
+      if (map.getSource('route')) map.getSource('route').setData(path);
       $('trip').textContent = (route.distance / 1000).toFixed(1) + ' km · ' + Math.round(route.duration / 60) + ' ' + words.minutes + ' · ' + words.go;
       var bounds = route.geometry.coordinates.reduce(function (b, c) { return b.extend(c); },
         new maplibregl.LngLatBounds(position, position));

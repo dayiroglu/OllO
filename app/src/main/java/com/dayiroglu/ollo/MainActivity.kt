@@ -260,6 +260,10 @@ class MainActivity : Activity() {
             cards.layoutParams = params
         }
         fun finish() {
+            cards.post {
+                map.release()
+                browser.release()
+            }
             set(1f)
             params.height = ViewGroup.LayoutParams.WRAP_CONTENT
             cards.alpha = 1f
@@ -268,9 +272,14 @@ class MainActivity : Activity() {
         }
         if (!animate) return finish()
         val from = if (cards.visibility == View.VISIBLE) params.height.takeIf { it >= 0 } ?: fullHeight else 0
+        // The most the cockpit still has to gain, or has gained.
+        val extra = if (cards.visibility == View.VISIBLE) cards.height + params.bottomMargin else 0
+        if (pager.page == MAP) map.hold(extra) else browser.hold(extra)
         cards.visibility = View.VISIBLE
         sliding = ValueAnimator.ofFloat(from.toFloat() / fullHeight, if (value) 0f else 1f).apply {
             this.duration = duration
+            // The web page draws its new size before anything moves.
+            startDelay = 90
             interpolator = DecelerateInterpolator()
             addUpdateListener { set(it.animatedValue as Float) }
             addListener(object : AnimatorListenerAdapter() {

@@ -23,6 +23,7 @@ class BrowserPage(private val activity: Activity) {
     private val zoomLabel = activity.findViewById<TextView>(R.id.zoom)
     private val bookmarks = activity.findViewById<LinearLayout>(R.id.bookmarks)
     private var web: WebView? = null
+    private var held = false
     private var zoom = store.getInt("zoom", 80)
     private val home = "https://www.google.com/"
 
@@ -92,6 +93,22 @@ class BrowserPage(private val activity: Activity) {
         view.layoutParams = params
     }
 
+    /** While the cockpit grows or shrinks the page keeps its largest size and is only clipped. */
+    fun hold(extra: Int) {
+        val view = web ?: return
+        if (!held) {
+            held = true
+            val height = ((frame.height + extra) / (zoom / 100f)).toInt()
+            view.layoutParams = FrameLayout.LayoutParams(view.width, height)
+        }
+    }
+
+    fun release() {
+        if (!held) return
+        held = false
+        fit()
+    }
+
     fun open() {
         if (web != null) return
         web = Web.create(activity) { if (!address.hasFocus()) address.setText(it) }?.also {
@@ -122,7 +139,7 @@ class BrowserPage(private val activity: Activity) {
     private fun fit() {
         zoomLabel.text = "$zoom%"
         val view = web ?: return
-        if (frame.width == 0) return
+        if (held || frame.width == 0) return
         val scale = zoom / 100f
         val width = (frame.width / scale).toInt()
         val height = (frame.height / scale).toInt()
