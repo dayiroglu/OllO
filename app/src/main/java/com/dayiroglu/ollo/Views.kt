@@ -202,8 +202,6 @@ class TunerView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         paint.strokeWidth = 2f
         for (i in 0..45) {
             val angle = 135f + i * 6f
-            // No ticks right under the frequency, where the needle points.
-            if (abs(angle - 270f) < 22f) continue
             paint.color = when {
                 i % 9 != 0 -> context.getColor(R.color.dot_off)
                 angle < 270f -> accent
@@ -247,7 +245,8 @@ class TunerView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         paint.typeface = Typeface.DEFAULT_BOLD
         canvas.drawText(frequency ?: "--.-", 200f, 208f, paint.apply { textSize = 68f })
         paint.textSize = 24f
-        canvas.drawText(frequency ?: "--.-", 200f, 30f, paint)
+        // Above the needle only a real frequency; no placeholder dashes there.
+        frequency?.let { canvas.drawText(it, 200f, 30f, paint) }
     }
 }
 
