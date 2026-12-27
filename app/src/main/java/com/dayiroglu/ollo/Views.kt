@@ -202,8 +202,8 @@ class TunerView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         paint.strokeWidth = 2f
         for (i in 0..45) {
             val angle = 135f + i * 6f
-            // No ticks where the needle points, under the frequency.
-            if (abs(angle - 270f) < 22f) continue
+            // The top stays clear, from the 98.5 label to the 103.5 one.
+            if (abs(angle - 270f) < 42f) continue
             paint.color = when {
                 i % 9 != 0 -> context.getColor(R.color.dot_off)
                 angle < 270f -> accent
