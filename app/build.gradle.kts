@@ -37,6 +37,10 @@ android {
 
 // Offline maps (.map files); LGPL, compatible with the app's GPL.
 dependencies {
-    implementation("org.mapsforge:mapsforge-map-android:0.25.0")
-    implementation("org.mapsforge:mapsforge-themes:0.25.0")
+    implementation("com.github.mapsforge.mapsforge:mapsforge-core:0.27.0@jar")
+    implementation("com.github.mapsforge.mapsforge:mapsforge-map:0.27.0@jar")
+    implementation("com.github.mapsforge.mapsforge:mapsforge-map-reader:0.27.0@jar")
+    implementation("com.github.mapsforge.mapsforge:mapsforge-themes:0.27.0@jar")
+    implementation("com.github.mapsforge.mapsforge:mapsforge-map-android:0.27.0@jar")
+    implementation("com.caverock:androidsvg:1.4")
 }
