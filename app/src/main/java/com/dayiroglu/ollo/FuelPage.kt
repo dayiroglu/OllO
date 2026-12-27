@@ -64,7 +64,8 @@ class FuelPage(private val activity: Activity) {
         }))
         // Instant consumption needs data from the engine, which a launcher cannot read.
         text(R.id.instant_value, "-- L/100 km")
-        text(R.id.fuel_range, range?.let { "$it km" } ?: "-- km")
+        text(R.id.page_range, range?.let { "$it km" } ?: "-- km")
+        text(R.id.fuel_range, range?.let { "$it km" } ?: "--")
         text(R.id.since_value, since?.let { "${it.roundToInt()} km" } ?: "— km")
         val minutes = (millis / 60_000).coerceAtLeast(0)
         text(R.id.since_time, activity.getString(R.string.duration_value,
@@ -77,7 +78,7 @@ class FuelPage(private val activity: Activity) {
 
         color(R.id.fuel_percent, if (low) LOW_RED else text)
         color(R.id.fuel_level_label, if (low) LOW_RED else activity.getColor(R.color.muted))
-        color(R.id.fuel_range, if (low) LOW_RED else text)
+        color(R.id.page_range, if (low) LOW_RED else text)
         activity.findViewById<View>(R.id.fuel_warn).visibility = if (low) View.VISIBLE else View.GONE
         activity.findViewById<View>(R.id.range_warn).visibility = if (low) View.VISIBLE else View.GONE
         activity.findViewById<ImageView>(R.id.range_icon).imageTintList =

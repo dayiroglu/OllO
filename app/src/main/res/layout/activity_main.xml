@@ -14,7 +14,7 @@
             <com.dayiroglu.ollo.CockpitPager android:id="@+id/pager" android:layout_width="match_parent" android:layout_height="match_parent">
                 <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
-                        <com.dayiroglu.ollo.SpeedGaugeView android:layout_width="232dp" android:layout_height="232dp" android:id="@+id/gauge"/>
+                        <com.dayiroglu.ollo.SpeedGaugeView android:layout_width="260dp" android:layout_height="260dp" android:id="@+id/gauge"/>
                         <LinearLayout android:layout_width="288dp" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:layout_gravity="center">
                             <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="EEEE" android:format24Hour="EEEE" android:textSize="13sp" android:textColor="@color/muted" android:includeFontPadding="false"/>
                             <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="d MMMM" android:format24Hour="d MMMM" android:textSize="24sp" android:textColor="@color/text" android:includeFontPadding="false" android:layout_marginTop="4dp"/>
@@ -22,7 +22,7 @@
                                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false" android:layout_marginStart="8dp" android:id="@+id/sunrise" android:drawableStart="@drawable/ic_sunrise" android:drawablePadding="4dp"/>
                                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false" android:layout_marginStart="8dp" android:id="@+id/sunset" android:drawableStart="@drawable/ic_sunset" android:drawablePadding="4dp"/>
                             </LinearLayout>
-                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                            <LinearLayout android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
                                 <LinearLayout android:layout_width="0dp" android:layout_height="30dp" android:orientation="horizontal" android:gravity="center" android:background="@drawable/chip" android:layout_weight="1">
                                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--°" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false" android:id="@+id/weather_chip"/>
                                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/weather" android:textSize="10sp" android:textColor="@color/muted" android:includeFontPadding="false" android:layout_marginStart="6dp"/>
@@ -32,7 +32,7 @@
                                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/range" android:textSize="10sp" android:textColor="@color/muted" android:includeFontPadding="false" android:layout_marginStart="6dp"/>
                                 </LinearLayout>
                             </LinearLayout>
-                            <LinearLayout android:layout_width="match_parent" android:layout_height="30dp" android:orientation="horizontal" android:gravity="center" android:background="@drawable/chip" android:layout_marginTop="6dp">
+                            <LinearLayout android:visibility="gone" android:layout_width="match_parent" android:layout_height="30dp" android:orientation="horizontal" android:gravity="center" android:background="@drawable/chip" android:layout_marginTop="6dp">
                                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 km · 0:00" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false" android:id="@+id/trip"/>
                                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/today" android:textSize="10sp" android:textColor="@color/muted" android:includeFontPadding="false" android:layout_marginStart="6dp"/>
                             </LinearLayout>
@@ -42,7 +42,7 @@
 <ImageButton android:id="@+id/home_next" android:layout_width="46dp" android:layout_height="46dp" android:src="@drawable/ic_next" android:background="@drawable/round_media" android:padding="13dp" android:scaleType="fitCenter" android:contentDescription="@string/next"/>
 </LinearLayout>
                         </LinearLayout>
-                        <com.dayiroglu.ollo.AnalogClockView android:layout_width="232dp" android:layout_height="232dp" android:layout_marginTop="8dp"/>
+                        <com.dayiroglu.ollo.AnalogClockView android:layout_width="260dp" android:layout_height="260dp" android:layout_marginTop="8dp"/>
                     </LinearLayout>
                 </FrameLayout>
                 <com.dayiroglu.ollo.PageBox android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/page_music">
@@ -79,14 +79,7 @@
         <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
         <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:orientation="horizontal" android:gravity="center">
             <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_nav" android:src="@drawable/ic_nav" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_nav" android:layout_marginStart="4dp"/>
-            <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_home" android:src="@drawable/ic_home" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_home" android:layout_marginStart="4dp"/>
-            <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_music" android:src="@drawable/ic_music" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_music" android:layout_marginStart="4dp"/>
-            <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_radio" android:src="@drawable/ic_radio" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_radio" android:layout_marginStart="4dp"/>
-            <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_phone" android:src="@drawable/ic_phone" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_phone" android:layout_marginStart="4dp"/>
-            <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_fuel" android:src="@drawable/ic_fuel" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_fuel" android:layout_marginStart="4dp"/>
-            <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_map" android:src="@drawable/ic_map" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_map" android:layout_marginStart="4dp"/>
-            <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_web" android:src="@drawable/ic_globe" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_web" android:layout_marginStart="4dp"/>
-            <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_apps" android:src="@drawable/ic_apps" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_apps" android:layout_marginStart="4dp"/>
+            <LinearLayout android:id="@+id/dock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal"/>
             <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_theme" android:src="@drawable/ic_sun" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_theme" android:layout_marginStart="4dp"/>
         </LinearLayout>
     </LinearLayout>

@@ -70,15 +70,22 @@ class SettingsRows(private val activity: Activity, private val page: LinearLayou
         addRow(row)
     }
 
-    private fun card(title: Int, hint: Int, end: View, click: (() -> Unit)?) {
+    private fun card(title: Int, hint: Int, end: View, click: (() -> Unit)?) =
+        card(activity.getString(title), if (hint == 0) null else activity.getString(hint), end, click)
+
+    /** A tappable row whose words are made at run time. */
+    fun item(title: String, hint: String, click: () -> Unit) =
+        card(title, hint, label("›", 18f, R.color.muted), click)
+
+    private fun card(title: String, hint: String?, end: View, click: (() -> Unit)?) {
         val card = LinearLayout(activity).apply {
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(18), dp(14), dp(18), dp(14))
             if (click != null) setOnClickListener { click() }
         }
         val words = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
-        words.addView(label(activity.getString(title), 16f, R.color.text, true))
-        if (hint != 0) words.addView(label(activity.getString(hint), 12f, R.color.muted))
+        words.addView(label(title, 16f, R.color.text, true))
+        if (hint != null) words.addView(label(hint, 12f, R.color.muted))
         card.addView(words, LinearLayout.LayoutParams(0, -2, 1f))
         card.addView(end, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(12) })
         addRow(card)

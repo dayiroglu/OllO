@@ -235,6 +235,23 @@
     <string name="card_fuel">कार्ड: ईंधन</string>
     <string name="card_web">कार्ड: इंटरनेट</string>
     <string name="card_map">कार्ड: नक्शा</string>
+    <string name="fn_navigation">नेविगेशन</string>
+    <string name="fn_android_auto">Android Auto</string>
+    <string name="fn_carplay">CarPlay</string>
+    <string name="fn_camera">कैमरा</string>
+    <string name="fn_files">फ़ाइलें</string>
+    <string name="dock_count">बटनों की संख्या</string>
+    <string name="dock_count_hint">4 से 10 तक</string>
+    <string name="dock_assign">बटन सेट करें (या होम स्क्रीन पर दबाए रखें)</string>
+    <string name="dock_button">बटन %d</string>
+    <string name="dock_change">ऐप या कार्य बदलें</string>
+    <string name="dock_rename">नाम बदलें</string>
+    <string name="dock_reset">रीसेट (%s)</string>
+    <string name="dock_functions">OllO कार्य (संगीत, नेविगेशन…)</string>
+    <string name="dock_opens">बटन %d क्या खोले?</string>
+    <string name="dock_function_of">बटन %d का कार्य</string>
+    <string name="dock_is_app">ऐप: %s</string>
+    <string name="dock_is_function">कार्य: %s</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>

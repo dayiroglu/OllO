@@ -235,6 +235,23 @@
     <string name="card_fuel">Tarjeta: combustible</string>
     <string name="card_web">Tarjeta: internet</string>
     <string name="card_map">Tarjeta: mapa</string>
+    <string name="fn_navigation">Navegación</string>
+    <string name="fn_android_auto">Android Auto</string>
+    <string name="fn_carplay">CarPlay</string>
+    <string name="fn_camera">Cámara</string>
+    <string name="fn_files">Archivos</string>
+    <string name="dock_count">Número de botones</string>
+    <string name="dock_count_hint">De 4 a 10</string>
+    <string name="dock_assign">ASIGNAR BOTONES (o mantén uno en la pantalla principal)</string>
+    <string name="dock_button">Botón %d</string>
+    <string name="dock_change">Cambiar app o función</string>
+    <string name="dock_rename">Cambiar nombre</string>
+    <string name="dock_reset">Restablecer (%s)</string>
+    <string name="dock_functions">Funciones de OllO (Música, Navegación…)</string>
+    <string name="dock_opens">¿Qué abre el botón %d?</string>
+    <string name="dock_function_of">Función del botón %d</string>
+    <string name="dock_is_app">App: %s</string>
+    <string name="dock_is_function">Función: %s</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

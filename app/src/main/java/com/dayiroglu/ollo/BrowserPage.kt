@@ -59,25 +59,37 @@ class BrowserPage(private val activity: Activity) {
 
     /** Keeps the corners of the toolbar and the page inside the rounded cockpit. */
     private fun inside(root: View, bar: View) {
-        if (root.width <= root.height) return
         val dp = activity.resources.displayMetrics.density
+        if (root.width <= root.height) {
+            // Portrait: a tall pill with 180dp corners.
+            val radius = minOf(180 * dp, root.width / 2f)
+            val inner = radius - 22 * dp
+            fun side(fromEdge: Float): Int {
+                val dy = (radius - fromEdge).coerceIn(0f, inner)
+                return (radius - kotlin.math.sqrt(inner * inner - dy * dy) + 4 * dp).toInt()
+            }
+            margins(bar, side(96 * dp), (96 * dp).toInt(), 0)
+            margins(frame, side(80 * dp), (162 * dp).toInt(), (80 * dp).toInt())
+            return
+        }
         val radius = root.height / 2f
         val inner = radius - 22 * dp
         fun side(y: Float): Int {
             val dy = minOf(kotlin.math.abs(y - radius), inner)
             return (radius - kotlin.math.sqrt(inner * inner - dy * dy) + 4 * dp).toInt()
         }
-        fun margins(view: View, side: Int, top: Int, bottom: Int) {
-            val params = view.layoutParams as FrameLayout.LayoutParams
-            if (params.marginStart == side && params.topMargin == top && params.bottomMargin == bottom) return
-            params.marginStart = side
-            params.marginEnd = side
-            params.topMargin = top
-            params.bottomMargin = bottom
-            view.layoutParams = params
-        }
         margins(bar, side(30 * dp), (30 * dp).toInt(), 0)
         margins(frame, side(root.height - 46 * dp), (96 * dp).toInt(), (42 * dp).toInt())
+    }
+
+    private fun margins(view: View, side: Int, top: Int, bottom: Int) {
+        val params = view.layoutParams as FrameLayout.LayoutParams
+        if (params.marginStart == side && params.topMargin == top && params.bottomMargin == bottom) return
+        params.marginStart = side
+        params.marginEnd = side
+        params.topMargin = top
+        params.bottomMargin = bottom
+        view.layoutParams = params
     }
 
     fun open() {

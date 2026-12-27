@@ -235,6 +235,23 @@
     <string name="card_fuel">Kart: yakıt</string>
     <string name="card_web">Kart: internet</string>
     <string name="card_map">Kart: harita</string>
+    <string name="fn_navigation">Navigasyon</string>
+    <string name="fn_android_auto">Android Auto</string>
+    <string name="fn_carplay">CarPlay</string>
+    <string name="fn_camera">Kamera</string>
+    <string name="fn_files">Dosyalar</string>
+    <string name="dock_count">Uygulama çubuğu düğme sayısı</string>
+    <string name="dock_count_hint">4 ile 10 arası</string>
+    <string name="dock_assign">DÜĞMELERE DEĞER ATA (ana ekranda basılı da tutabilirsin)</string>
+    <string name="dock_button">Düğme %d</string>
+    <string name="dock_change">Uygulamayı veya işlevi değiştir</string>
+    <string name="dock_rename">Yeniden adlandır</string>
+    <string name="dock_reset">Sıfırla (%s)</string>
+    <string name="dock_functions">OllO işlevleri (Müzik, Navigasyon, Android Auto…)</string>
+    <string name="dock_opens">%d düğmesi ne açsın?</string>
+    <string name="dock_function_of">%d düğmesinin işlevi</string>
+    <string name="dock_is_app">Uygulama: %s</string>
+    <string name="dock_is_function">İşlev: %s</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>

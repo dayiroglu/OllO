@@ -235,6 +235,23 @@
     <string name="card_fuel">Карточка: топливо</string>
     <string name="card_web">Карточка: интернет</string>
     <string name="card_map">Карточка: карта</string>
+    <string name="fn_navigation">Навигация</string>
+    <string name="fn_android_auto">Android Auto</string>
+    <string name="fn_carplay">CarPlay</string>
+    <string name="fn_camera">Камера</string>
+    <string name="fn_files">Файлы</string>
+    <string name="dock_count">Количество кнопок</string>
+    <string name="dock_count_hint">От 4 до 10</string>
+    <string name="dock_assign">НАЗНАЧЕНИЕ КНОПОК (или удерживайте на главном экране)</string>
+    <string name="dock_button">Кнопка %d</string>
+    <string name="dock_change">Изменить приложение или функцию</string>
+    <string name="dock_rename">Переименовать</string>
+    <string name="dock_reset">Сбросить (%s)</string>
+    <string name="dock_functions">Функции OllO (музыка, навигация…)</string>
+    <string name="dock_opens">Что открывает кнопка %d?</string>
+    <string name="dock_function_of">Функция кнопки %d</string>
+    <string name="dock_is_app">Приложение: %s</string>
+    <string name="dock_is_function">Функция: %s</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>

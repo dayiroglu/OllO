@@ -235,6 +235,23 @@
     <string name="card_fuel">Card: fuel</string>
     <string name="card_web">Card: internet</string>
     <string name="card_map">Card: map</string>
+    <string name="fn_navigation">Navigation</string>
+    <string name="fn_android_auto">Android Auto</string>
+    <string name="fn_carplay">CarPlay</string>
+    <string name="fn_camera">Camera</string>
+    <string name="fn_files">Files</string>
+    <string name="dock_count">Number of buttons</string>
+    <string name="dock_count_hint">From 4 to 10</string>
+    <string name="dock_assign">ASSIGN BUTTONS (or hold one on the home screen)</string>
+    <string name="dock_button">Button %d</string>
+    <string name="dock_change">Change app or function</string>
+    <string name="dock_rename">Rename</string>
+    <string name="dock_reset">Reset (%s)</string>
+    <string name="dock_functions">OllO functions (Music, Navigation, Android Auto…)</string>
+    <string name="dock_opens">What does button %d open?</string>
+    <string name="dock_function_of">Function of button %d</string>
+    <string name="dock_is_app">App: %s</string>
+    <string name="dock_is_function">Function: %s</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

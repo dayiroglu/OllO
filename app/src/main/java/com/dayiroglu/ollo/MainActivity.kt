@@ -104,12 +104,6 @@ class MainActivity : Activity() {
         applyLook()
         val saved = savedInstanceState?.getInt("page") ?: 0
         pager.show(if (cards.getOrElse(saved) { false }) saved else pager.first(), animate = false)
-        findViewById<View>(R.id.btn_music).setOnClickListener { pager.show(1) }
-        findViewById<View>(R.id.btn_radio).setOnClickListener { pager.show(2) }
-        findViewById<View>(R.id.btn_phone).setOnClickListener { pager.show(PHONE) }
-        findViewById<View>(R.id.btn_fuel).setOnClickListener { pager.show(FUEL) }
-        findViewById<View>(R.id.btn_web).setOnClickListener { pager.show(BROWSER) }
-        findViewById<View>(R.id.btn_map).setOnClickListener { pager.show(MAP) }
         Weather.show(this)
         trip = TripComputer(this, findViewById(R.id.gauge), findViewById(R.id.trip))
         trip.onFix = { map.move(it) }
@@ -120,8 +114,9 @@ class MainActivity : Activity() {
         }
 
         findViewById<View>(R.id.btn_nav).setOnClickListener { Projection.open(this) }
-        findViewById<View>(R.id.btn_home).setOnClickListener { pager.show(0) }
-        open(R.id.btn_apps, Intent(this, AppsActivity::class.java))
+        Dock.build(this, findViewById(R.id.dock), { function ->
+            if (function.page >= 0) pager.show(function.page) else Dock.run(this, function)
+        }) { recreate() }
         open(R.id.btn_wifi, Intent(Settings.ACTION_WIFI_SETTINGS))
         open(R.id.btn_bluetooth, Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
         open(R.id.btn_voice, Intent(Intent.ACTION_VOICE_COMMAND))

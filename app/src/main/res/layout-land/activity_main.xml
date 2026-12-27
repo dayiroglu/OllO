@@ -3,22 +3,7 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal">
         <LinearLayout android:layout_width="85dp" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_horizontal" android:paddingTop="10dp" android:paddingBottom="10dp">
             <ImageButton android:layout_width="43dp" android:layout_height="43dp" android:id="@+id/btn_nav" android:src="@drawable/ic_nav" android:background="@drawable/round_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_nav"/>
-            <LinearLayout android:layout_width="65dp" android:layout_height="0dp" android:orientation="vertical" android:gravity="center_horizontal" android:background="@drawable/side_bar" android:paddingTop="12dp" android:paddingBottom="12dp" android:layout_marginTop="9dp" android:layout_weight="1">
-                <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_home" android:src="@drawable/ic_home" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_home"/>
-                <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
-                <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_music" android:src="@drawable/ic_music" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_music"/>
-                <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
-                <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_radio" android:src="@drawable/ic_radio" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_radio"/>
-                <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
-                <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_phone" android:src="@drawable/ic_phone" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_phone"/>
-                <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
-                <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_fuel" android:src="@drawable/ic_fuel" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_fuel"/>
-                <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
-                <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_map" android:src="@drawable/ic_map" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_map"/>
-                <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
-                <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_web" android:src="@drawable/ic_globe" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_web"/>
-                <Space android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1"/>
-                <ImageButton android:layout_width="41dp" android:layout_height="41dp" android:id="@+id/btn_apps" android:src="@drawable/ic_apps" android:background="@drawable/side_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_apps"/>
+            <LinearLayout android:id="@+id/dock" android:layout_width="65dp" android:layout_height="0dp" android:orientation="vertical" android:gravity="center_horizontal" android:background="@drawable/side_bar" android:paddingTop="12dp" android:paddingBottom="12dp" android:layout_marginTop="9dp" android:layout_weight="1">
             </LinearLayout>
             <ImageButton android:layout_width="43dp" android:layout_height="43dp" android:id="@+id/btn_theme" android:src="@drawable/ic_sun" android:background="@drawable/round_button" android:padding="11dp" android:scaleType="fitCenter" android:contentDescription="@string/btn_theme" android:layout_marginTop="9dp"/>
         </LinearLayout>

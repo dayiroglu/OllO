@@ -25,6 +25,7 @@ class SettingsActivity : Activity() {
     private val prefs by lazy { getSharedPreferences(PREFS, Context.MODE_PRIVATE) }
     private val tabs = mapOf(
         R.id.tab_look to R.id.page_look,
+        R.id.tab_dock to R.id.page_dock,
         R.id.tab_music to R.id.page_music_settings,
         R.id.tab_care to R.id.page_care,
         R.id.tab_map to R.id.page_map_settings,
@@ -91,6 +92,7 @@ class SettingsActivity : Activity() {
         findViewById<Switch>(R.id.oil_switch).isChecked = items.any { it.type == Maintenance.OIL }
         showTiles(items)
         showLook()
+        showDock()
         paint()
         showMusic()
         showMap()
@@ -118,6 +120,28 @@ class SettingsActivity : Activity() {
         rows.colors(R.string.accent, R.string.accent_hint, prefs.getInt(Accent.KEY, 0)) { put(Accent.KEY, it) }
         rows.choice(R.string.text_size, R.string.text_size_hint,
             listOf(R.string.size_s, R.string.size_m, R.string.size_l, R.string.size_xl), prefs.getInt(Look.TEXT, 1)) { put(Look.TEXT, it) }
+    }
+
+    private fun showDock() {
+        val rows = rows(R.id.page_dock_more)
+        val count = Dock.count(this)
+        rows.value(R.string.dock_count, R.string.dock_count_hint, "$count") {
+            val choices = (Dock.MIN..Dock.MAX).toList()
+            ListDialog.show(this, R.string.dock_count, choices.map { if (it == count) "$it  ✓" else "$it" }) {
+                Dock.setCount(this, choices[it])
+                refresh()
+            }
+        }
+        rows.heading(R.string.dock_assign)
+        rows.startGroup()
+        for (slot in 0 until count) {
+            val line = if (Dock.isApp(this, slot)) R.string.dock_is_app else R.string.dock_is_function
+            rows.item(
+                getString(R.string.dock_button, slot + 1) + "  ·  " + Dock.name(this, slot),
+                getString(line, Dock.target(this, slot))
+            ) { Dock.menu(this, slot) { refresh() } }
+        }
+        rows.endGroup()
     }
 
     /** The highlight colour on the fixed parts of this screen. */

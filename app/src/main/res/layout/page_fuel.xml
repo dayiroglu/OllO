@@ -16,7 +16,7 @@
 <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_fuel" android:tint="@color/muted" android:id="@+id/range_icon"/>
 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/remaining_range" android:textSize="11sp" android:textColor="@color/muted" android:maxLines="1" android:ellipsize="end"/>
-<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="--" android:textSize="12sp" android:textColor="@color/text" android:id="@+id/fuel_range" android:layout_marginTop="4dp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="--" android:textSize="12sp" android:textColor="@color/text" android:id="@+id/page_range" android:layout_marginTop="4dp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end"/>
 </LinearLayout>
 <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_warning" android:id="@+id/range_warn" android:tint="#F04438" android:visibility="gone"/>
 </LinearLayout>
