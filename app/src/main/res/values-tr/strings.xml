@@ -301,6 +301,20 @@
     <string name="warn_off">Kapalı</string>
     <string name="greeting">Merhaba, %s</string>
     <string name="speed_over">Hız uyarısı: %s</string>
+    <string name="language">Dil</string>
+    <string name="language_hint">OllO’nun dili</string>
+    <string name="resume_play">Kaldığı yerden çal</string>
+    <string name="resume_play_hint">OllO açılınca son radyo veya müzik devam eder</string>
+    <string name="default_home">Varsayılan ana ekran</string>
+    <string name="default_home_hint">Ana ekran tuşu ve açılışta OllO gelsin</string>
+    <string name="backup">Yedekle</string>
+    <string name="backup_hint">Ayarları, radyoları ve bakımları dosyaya kaydet</string>
+    <string name="backup_done">Yedek kaydedildi</string>
+    <string name="backup_failed">Yedek kaydedilemedi</string>
+    <string name="restore">Geri yükle</string>
+    <string name="restore_hint">Bir OllO yedek dosyasını yükle</string>
+    <string name="restore_confirm">Şimdiki ayarlar ve kayıtlar değiştirilecek. Devam edilsin mi?</string>
+    <string name="restore_failed">Okunabilir bir OllO yedeği bulunamadı</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>

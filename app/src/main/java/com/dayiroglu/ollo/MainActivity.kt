@@ -61,6 +61,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Autoplay.start(this)
         look = Look.signature(this)
         light = Look.isLight(this)
         val dockBottom = Look.prefs(this).getBoolean(SettingsActivity.DOCK_BOTTOM, false)

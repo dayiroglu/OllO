@@ -301,6 +301,20 @@
     <string name="warn_off">Off</string>
     <string name="greeting">Hello, %s</string>
     <string name="speed_over">Speed warning: %s</string>
+    <string name="language">Language</string>
+    <string name="language_hint">The language of OllO</string>
+    <string name="resume_play">Resume on start</string>
+    <string name="resume_play_hint">Goes on with the last radio or music when OllO starts</string>
+    <string name="default_home">Default home screen</string>
+    <string name="default_home_hint">Open OllO with the home button and at start-up</string>
+    <string name="backup">Back up</string>
+    <string name="backup_hint">Save settings, stations and upkeep to a file</string>
+    <string name="backup_done">Backup saved</string>
+    <string name="backup_failed">The backup could not be saved</string>
+    <string name="restore">Restore</string>
+    <string name="restore_hint">Load an OllO backup file</string>
+    <string name="restore_confirm">Current settings and records will be replaced. Continue?</string>
+    <string name="restore_failed">No readable OllO backup found</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

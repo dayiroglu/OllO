@@ -154,6 +154,7 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
 
     private fun key(code: Int) {
         RadioPlayer.last = false
+        Autoplay.music(activity)
         audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code))
         audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code))
         play.postDelayed({ update() }, 300)
@@ -228,7 +229,10 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         val icon = if (playing) R.drawable.ic_pause else R.drawable.ic_play
         play.setImageResource(icon)
         // A music app that starts playing takes over the home buttons.
-        if (!RadioPlayer.on && controller?.playbackState?.state == PlaybackState.STATE_PLAYING) RadioPlayer.last = false
+        if (!RadioPlayer.on && controller?.playbackState?.state == PlaybackState.STATE_PLAYING) {
+            RadioPlayer.last = false
+            Autoplay.music(activity)
+        }
         homePlay.setImageResource(
             if (RadioPlayer.on || (!RadioPlayer.last && playing)) R.drawable.ic_pause else R.drawable.ic_play
         )

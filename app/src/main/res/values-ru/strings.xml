@@ -301,6 +301,20 @@
     <string name="warn_off">Выкл.</string>
     <string name="greeting">Привет, %s</string>
     <string name="speed_over">Превышение: %s</string>
+    <string name="language">Язык</string>
+    <string name="language_hint">Язык OllO</string>
+    <string name="resume_play">Продолжать при запуске</string>
+    <string name="resume_play_hint">При запуске OllO продолжает последнее радио или музыку</string>
+    <string name="default_home">Главный экран по умолчанию</string>
+    <string name="default_home_hint">Открывать OllO кнопкой «Домой» и при включении</string>
+    <string name="backup">Резервная копия</string>
+    <string name="backup_hint">Сохранить настройки, станции и обслуживание в файл</string>
+    <string name="backup_done">Копия сохранена</string>
+    <string name="backup_failed">Не удалось сохранить копию</string>
+    <string name="restore">Восстановить</string>
+    <string name="restore_hint">Загрузить файл копии OllO</string>
+    <string name="restore_confirm">Текущие настройки и записи будут заменены. Продолжить?</string>
+    <string name="restore_failed">Читаемая копия OllO не найдена</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>

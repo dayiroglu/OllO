@@ -301,6 +301,20 @@
     <string name="warn_off">Desactivado</string>
     <string name="greeting">Hola, %s</string>
     <string name="speed_over">Aviso de velocidad: %s</string>
+    <string name="language">Idioma</string>
+    <string name="language_hint">El idioma de OllO</string>
+    <string name="resume_play">Reanudar al iniciar</string>
+    <string name="resume_play_hint">Continúa con la última radio o música al abrir OllO</string>
+    <string name="default_home">Pantalla de inicio predeterminada</string>
+    <string name="default_home_hint">Abrir OllO con el botón de inicio y al arrancar</string>
+    <string name="backup">Copia de seguridad</string>
+    <string name="backup_hint">Guardar ajustes, emisoras y mantenimiento en un archivo</string>
+    <string name="backup_done">Copia guardada</string>
+    <string name="backup_failed">No se pudo guardar la copia</string>
+    <string name="restore">Restaurar</string>
+    <string name="restore_hint">Cargar un archivo de copia de OllO</string>
+    <string name="restore_confirm">Se reemplazarán los ajustes y registros actuales. ¿Continuar?</string>
+    <string name="restore_failed">No se encontró una copia de OllO legible</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

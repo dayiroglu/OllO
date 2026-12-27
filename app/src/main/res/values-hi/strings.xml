@@ -301,6 +301,20 @@
     <string name="warn_off">बंद</string>
     <string name="greeting">नमस्ते, %s</string>
     <string name="speed_over">गति चेतावनी: %s</string>
+    <string name="language">भाषा</string>
+    <string name="language_hint">OllO की भाषा</string>
+    <string name="resume_play">शुरू होने पर जारी रखें</string>
+    <string name="resume_play_hint">OllO खुलने पर पिछला रेडियो या संगीत चलता है</string>
+    <string name="default_home">डिफ़ॉल्ट होम स्क्रीन</string>
+    <string name="default_home_hint">होम बटन और स्टार्ट-अप पर OllO खोलें</string>
+    <string name="backup">बैकअप लें</string>
+    <string name="backup_hint">सेटिंग, स्टेशन और रखरखाव फ़ाइल में सहेजें</string>
+    <string name="backup_done">बैकअप सहेजा गया</string>
+    <string name="backup_failed">बैकअप सहेजा नहीं जा सका</string>
+    <string name="restore">पुनर्स्थापित करें</string>
+    <string name="restore_hint">OllO बैकअप फ़ाइल लोड करें</string>
+    <string name="restore_confirm">मौजूदा सेटिंग और रिकॉर्ड बदल दिए जाएँगे। जारी रखें?</string>
+    <string name="restore_failed">पढ़ने योग्य OllO बैकअप नहीं मिला</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>

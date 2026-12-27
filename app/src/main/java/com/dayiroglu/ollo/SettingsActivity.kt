@@ -106,6 +106,7 @@ class SettingsActivity : Activity() {
         showMap()
         showVehicle()
         showAbout()
+        showSystem()
     }
 
     private fun showLook() {
@@ -123,6 +124,12 @@ class SettingsActivity : Activity() {
         }
         rows.choice(R.string.clock_format, R.string.clock_format_hint,
             listOf(R.string.auto, R.string.hours_12, R.string.hours_24), prefs.getInt(Look.CLOCK, 0)) { put(Look.CLOCK, it) }
+        val languages = listOf(getString(R.string.system), "English", "Türkçe", "Español", "हिन्दी", "Русский")
+        rows.choiceOf(R.string.language, R.string.language_hint, languages,
+            Look.LANGUAGES.indexOf(Look.language(this)).coerceAtLeast(0)) {
+            prefs.edit().putString(Look.LANGUAGE, Look.LANGUAGES[it]).apply()
+            recreate()
+        }
         rows.choice(R.string.theme_mode, R.string.theme_mode_hint,
             listOf(R.string.dark, R.string.light, R.string.auto, R.string.system), Look.mode(this)) { put(Look.MODE, it) }
         rows.colors(R.string.accent, R.string.accent_hint, prefs.getInt(Accent.KEY, 0)) { put(Accent.KEY, it) }
@@ -270,6 +277,100 @@ class SettingsActivity : Activity() {
         rows.endGroup()
     }
 
+    private fun showSystem() {
+        val rows = rows(R.id.page_system_rows)
+        rows.startGroup()
+        val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        val current = packageManager.resolveActivity(home, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)
+        val isHome = current?.activityInfo?.packageName == packageName
+        rows.value(R.string.default_home, R.string.default_home_hint, getString(if (isHome) R.string.on else R.string.off)) {
+            try {
+                startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
+            } catch (e: Exception) {
+                // Without that screen, pressing "home" offers the choice.
+                startActivity(home)
+            }
+        }
+        rows.value(R.string.backup, R.string.backup_hint, "") { saveBackup() }
+        rows.value(R.string.restore, R.string.restore_hint, "") { loadBackup() }
+        rows.endGroup()
+    }
+
+    private fun toast(text: String) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
+
+    private fun saveBackup() {
+        try {
+            val pick = Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("application/json").putExtra(Intent.EXTRA_TITLE, Backup.NAME)
+            startActivityForResult(pick, BACKUP_SAVE)
+        } catch (e: Exception) {
+            if (mayUseStorage(BACKUP_SAVE)) saveToFolder()
+        }
+    }
+
+    private fun loadBackup() {
+        try {
+            val pick = Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+            startActivityForResult(pick, BACKUP_LOAD)
+        } catch (e: Exception) {
+            if (mayUseStorage(BACKUP_LOAD)) loadFromFolder()
+        }
+    }
+
+    /** For head units with no file picker. False while the permission is being asked. */
+    private fun mayUseStorage(request: Int): Boolean {
+        val permission = android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+        if (android.os.Build.VERSION.SDK_INT > 29 ||
+            checkSelfPermission(permission) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) return true
+        requestPermissions(arrayOf(permission), request)
+        return false
+    }
+
+    private fun backupFiles() = listOfNotNull(
+        android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS),
+        getExternalFilesDir(null)
+    ).map { java.io.File(it, Backup.NAME) }
+
+    private fun saveToFolder() {
+        for (file in backupFiles()) {
+            try {
+                file.writeText(Backup.write(this))
+                return toast(getString(R.string.backup_done) + "\n" + file.path)
+            } catch (e: Exception) {
+                // Try the app's own folder.
+            }
+        }
+        toast(getString(R.string.backup_failed))
+    }
+
+    private fun loadFromFolder() {
+        val text = backupFiles().firstNotNullOfOrNull { file ->
+            try {
+                file.readText()
+            } catch (e: Exception) {
+                null
+            }
+        }
+        if (text == null) toast(getString(R.string.restore_failed)) else confirmRestore(text)
+    }
+
+    private fun confirmRestore(text: String) {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.restore)
+            .setMessage(R.string.restore_confirm)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                if (!Backup.restore(this, text)) toast(getString(R.string.restore_failed))
+                else {
+                    // Start over, so that every screen reads the restored values.
+                    startActivity(Intent(this, MainActivity::class.java)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
     private fun browse(address: String) {
         try {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(address)))
@@ -309,6 +410,9 @@ class SettingsActivity : Activity() {
     private fun showMusic() {
         val rows = rows(R.id.page_music_settings)
         rows.heading(R.string.tab_music)
+        rows.toggle(R.string.resume_play, R.string.resume_play_hint, prefs.getBoolean(Autoplay.KEY, false)) {
+            prefs.edit().putBoolean(Autoplay.KEY, it).apply()
+        }
         val none = getString(R.string.not_set)
         rows.value(R.string.music_app, R.string.music_app_hint, Projection.label(this, "player") ?: none) {
             Projection.choose(this, "player") { refresh() }
@@ -452,11 +556,35 @@ class SettingsActivity : Activity() {
     }
 
     override fun onRequestPermissionsResult(request: Int, permissions: Array<out String>, results: IntArray) {
-        if (request == STORAGE) chooseMap()
+        val granted = results.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED
+        when (request) {
+            STORAGE -> chooseMap()
+            // Without the permission the app's own folder still works.
+            BACKUP_SAVE -> saveToFolder()
+            BACKUP_LOAD -> if (granted) loadFromFolder() else toast(getString(R.string.restore_failed))
+        }
     }
 
     override fun onActivityResult(request: Int, result: Int, data: Intent?) {
         val uri = data?.data
+        if (result == RESULT_OK && uri != null && request == BACKUP_SAVE) {
+            try {
+                contentResolver.openOutputStream(uri)!!.use { it.write(Backup.write(this).toByteArray()) }
+                toast(getString(R.string.backup_done))
+            } catch (e: Exception) {
+                toast(getString(R.string.backup_failed))
+            }
+            return
+        }
+        if (result == RESULT_OK && uri != null && request == BACKUP_LOAD) {
+            val text = try {
+                contentResolver.openInputStream(uri)!!.use { it.bufferedReader().readText() }
+            } catch (e: Exception) {
+                null
+            }
+            if (text == null) toast(getString(R.string.restore_failed)) else confirmRestore(text)
+            return
+        }
         if (request != MAP_FILE || result != RESULT_OK || uri == null) return
         try {
             contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -523,6 +651,8 @@ class SettingsActivity : Activity() {
     companion object {
         private const val STORAGE = 31
         private const val MAP_FILE = 32
+        private const val BACKUP_SAVE = 33
+        private const val BACKUP_LOAD = 34
         const val PAGE = "page"
         const val PREFS = "settings"
         const val UPKEEP = "upkeep"

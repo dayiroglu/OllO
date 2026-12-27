@@ -90,6 +90,7 @@ object RadioPlayer {
         service(true)
         station = target
         last = true
+        Autoplay.radio(context, target.url)
         audio = (context.applicationContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager).also {
             it.requestAudioFocus(focus, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN)
         }

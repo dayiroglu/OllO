@@ -2,6 +2,8 @@ package com.dayiroglu.ollo
 
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Resources
+import android.os.Build
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -13,6 +15,12 @@ object Look {
     const val TEXT = "text_size"
     const val CLOCK = "clock_format"
     const val ICONS = "status_icons"
+    const val LANGUAGE = "language"
+
+    /** The languages of the app after "as the device". */
+    val LANGUAGES = listOf("", "en", "tr", "es", "hi", "ru")
+
+    fun language(context: Context) = prefs(context).getString(LANGUAGE, "").orEmpty()
 
     const val DARK = 0
     const val LIGHT = 1
@@ -62,12 +70,21 @@ object Look {
 
     /** Changes when the home screen has to be rebuilt. */
     fun signature(context: Context) = prefs(context).let {
-        listOf(mode(context), it.getInt(TEXT, 1), it.getInt(Accent.KEY, 0), it.getInt(CLOCK, 0),
+        listOf(language(context), mode(context), it.getInt(TEXT, 1), it.getInt(Accent.KEY, 0), it.getInt(CLOCK, 0),
             it.getBoolean(ICONS, true), it.getBoolean(SettingsActivity.DOCK_BOTTOM, false), cards(context).joinToString(), Dock.signature(context), Weather.signature(context), Units.signature(context)).joinToString()
     }
 
     fun wrap(base: Context): Context {
         val configuration = Configuration(base.resources.configuration)
+        @Suppress("DEPRECATION")
+        val device = Resources.getSystem().configuration.let {
+            if (Build.VERSION.SDK_INT >= 24) it.locales[0] else it.locale
+        }
+        val code = language(base)
+        // The country stays the device's: it decides units and nearby news stations.
+        val locale = if (code.isEmpty()) device else Locale(code, device.country)
+        Locale.setDefault(locale)
+        if (code.isNotEmpty()) configuration.setLocale(locale)
         // The dashboard already scales to the screen, so system enlargement is limited.
         val size = floatArrayOf(0.9f, 1f, 1.08f, 1.16f)[prefs(base).getInt(TEXT, 1).coerceIn(0, 3)]
         configuration.fontScale = configuration.fontScale.coerceAtMost(1.1f) * size
