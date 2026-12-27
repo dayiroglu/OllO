@@ -28,7 +28,6 @@ class SettingsActivity : Activity() {
         R.id.tab_dock to R.id.page_dock,
         R.id.tab_music to R.id.page_drive,
         R.id.tab_vehicle to R.id.page_vehicle,
-        R.id.tab_care to R.id.page_care,
         R.id.tab_about to R.id.page_about
     )
 
@@ -186,7 +185,7 @@ class SettingsActivity : Activity() {
     }
 
     private fun showVehicle() {
-        val rows = rows(R.id.page_vehicle)
+        val rows = rows(R.id.page_vehicle_rows)
         fun put(key: String, value: Int) {
             prefs.edit().putInt(key, value).apply()
             refresh()
