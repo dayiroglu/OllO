@@ -14,6 +14,16 @@ import javax.net.ssl.TrustManagerFactory
 object Http {
     private var oldAndroidFactory: SSLSocketFactory? = null
 
+    /** Before Android 7.1 the players and downloads of libraries need the extra certificate too. */
+    fun trustOnOldAndroid(context: Context) {
+        if (Build.VERSION.SDK_INT >= 25) return
+        try {
+            HttpsURLConnection.setDefaultSSLSocketFactory(factory(context))
+        } catch (e: Exception) {
+            // Stations with such certificates then fail as before.
+        }
+    }
+
     /** Blocking GET; call it off the main thread. */
     fun get(context: Context, address: String): String {
         val connection = URL(address).openConnection() as HttpURLConnection

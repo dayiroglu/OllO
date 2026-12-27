@@ -105,6 +105,9 @@ object Accent {
             activity.findViewById<T>(id)?.let(action)
         }
         cluster(activity)
+        for (id in intArrayOf(R.id.card_maintenance, R.id.card_weather)) {
+            on<View>(id) { it.background = shape(activity, activity.getColor(R.color.glass), 28f, accent, 1.5f) }
+        }
         on<View>(R.id.cluster_ring) { it.background = shape(activity, well, 999f, mix(activity, well, 0.3f), 1f) }
         for (id in intArrayOf(R.id.pull_browser, R.id.pull_map)) {
             on<View>(id) { it.background = shape(activity, surface, 20f, accent, 2f) }

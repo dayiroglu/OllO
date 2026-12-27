@@ -39,6 +39,7 @@ object CrashLog {
 class OllOApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        Http.trustOnOldAndroid(this)
         CrashLog.install(this)
     }
 }

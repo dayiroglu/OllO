@@ -2,15 +2,21 @@ package com.dayiroglu.ollo
 
 import android.content.Context
 import android.content.Intent
-import android.media.AudioAttributes
 import android.media.AudioManager
-import android.media.MediaPlayer
 import android.os.Handler
 import android.os.Looper
-import android.os.PowerManager
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.Metadata
+import androidx.media3.common.MimeTypes
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.extractor.metadata.icy.IcyInfo
 import org.json.JSONArray
 import org.json.JSONObject
-import java.io.DataInputStream
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -36,46 +42,15 @@ object RadioPlayer {
     var title: String? = null
         private set
     private val handler = Handler(Looper.getMainLooper())
-    private val ask = object : Runnable {
-        override fun run() {
-            val target = station ?: return
-            Thread {
-                val found = streamTitle(target.url)
-                handler.post {
-                    if (found != null && on && station?.url == target.url && found != title) {
-                        title = found.ifEmpty { null }
-                        onChange()
-                    }
-                }
-            }.start()
-            handler.postDelayed(this, 20_000)
+    /** A station that neither plays nor fails is given up after this. */
+    private val giveUp = Runnable {
+        if (state == State.CONNECTING) {
+            release()
+            change(State.ERROR)
         }
     }
-
-    /** Reads one metadata block of a Shoutcast or Icecast stream; null if there is none. */
-    private fun streamTitle(address: String): String? = try {
-        val connection = URL(address).openConnection() as HttpURLConnection
-        connection.setRequestProperty("Icy-MetaData", "1")
-        connection.connectTimeout = 6_000
-        connection.readTimeout = 6_000
-        try {
-            val step = connection.getHeaderField("icy-metaint")?.toIntOrNull()
-            if (step == null || step !in 1..200_000) null else {
-                val input = DataInputStream(connection.inputStream)
-                input.readFully(ByteArray(step))
-                val block = ByteArray(input.readUnsignedByte() * 16)
-                input.readFully(block)
-                var text = String(block, Charsets.UTF_8)
-                // Many Turkish stations still send the old Windows encoding.
-                if ('\uFFFD' in text) text = String(block, charset("windows-1254"))
-                Regex("StreamTitle='(.*?)';").find(text)?.groupValues?.get(1)?.trim()?.trim('-', ' ')
-            }
-        } finally {
-            connection.disconnect()
-        }
-    } catch (e: Exception) {
-        null
-    }
+    /** Counts play() calls, so a late answer for an earlier station is dropped. */
+    private var turn = 0
 
     /** True while the radio, not a music app, is what the driver listened to last. */
     var last = false
@@ -90,7 +65,7 @@ object RadioPlayer {
         val next = if (current < 0) 0 else Math.floorMod(current + direction, stations.size)
         play(context, stations[next])
     }
-    private var player: MediaPlayer? = null
+    private var player: ExoPlayer? = null
     private var audio: AudioManager? = null
     private var app: Context? = null
 
@@ -119,30 +94,100 @@ object RadioPlayer {
             it.requestAudioFocus(focus, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN)
         }
         state = State.CONNECTING
-        try {
-            player = MediaPlayer().apply {
-                setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build())
-                setWakeMode(context.applicationContext, PowerManager.PARTIAL_WAKE_LOCK)
-                setDataSource(target.url)
-                setOnPreparedListener {
-                    try {
-                        it.start()
-                        change(State.PLAYING)
-                    } catch (e: Exception) {
-                        change(State.ERROR)
-                    }
-                }
-                setOnErrorListener { _, _, _ ->
-                    change(State.ERROR)
-                    true
-                }
-                prepareAsync()
-            }
-        } catch (e: Exception) {
-            state = State.ERROR
-        }
-        if (state == State.ERROR) service(false)
+        handler.postDelayed(giveUp, 25_000)
+        open(target.url, hls = false, retry = true)
         onChange()
+    }
+
+    private fun open(url: String, hls: Boolean, retry: Boolean) {
+        val context = app ?: return
+        val mine = turn
+        player?.release()
+        val web = DefaultHttpDataSource.Factory()
+            .setUserAgent("OllO car launcher")
+            .setAllowCrossProtocolRedirects(true)
+            .setConnectTimeoutMs(10_000)
+            .setReadTimeoutMs(10_000)
+        val item = MediaItem.Builder().setUri(url)
+        if (hls) item.setMimeType(MimeTypes.APPLICATION_M3U8)
+        player = ExoPlayer.Builder(context)
+            .setMediaSourceFactory(DefaultMediaSourceFactory(context).setDataSourceFactory(web))
+            .build().apply {
+                setWakeMode(C.WAKE_MODE_NETWORK)
+                addListener(object : Player.Listener {
+                    override fun onPlaybackStateChanged(playbackState: Int) {
+                        if (mine != turn) return
+                        if (playbackState == Player.STATE_READY) change(State.PLAYING)
+                        // A live stream only ends when the server drops it.
+                        if (playbackState == Player.STATE_ENDED) handler.post { if (mine == turn) open(url, hls, retry) }
+                    }
+
+                    override fun onPlayerError(error: PlaybackException) {
+                        if (mine != turn) return
+                        if (retry) another(url, mine) else {
+                            release()
+                            change(State.ERROR)
+                        }
+                    }
+
+                    override fun onMetadata(metadata: Metadata) {
+                        if (mine != turn) return
+                        for (i in 0 until metadata.length()) {
+                            val info = metadata.get(i) as? IcyInfo ?: continue
+                            val found = songTitle(info.rawMetadata)
+                            if (found != title) {
+                                title = found
+                                onChange()
+                            }
+                        }
+                    }
+                })
+                setMediaItem(item.build())
+                playWhenReady = true
+                prepare()
+            }
+    }
+
+    /** Second try: the address may be a playlist file, or an HLS stream with no telling name. */
+    private fun another(url: String, mine: Int) {
+        state = State.CONNECTING
+        Thread {
+            val entry = playlistEntry(url)
+            handler.post {
+                if (mine != turn) return@post
+                if (entry != null) open(entry, hls = false, retry = false) else open(url, hls = true, retry = false)
+            }
+        }.start()
+    }
+
+    /** The first address in a .pls or .m3u file; null for anything else. */
+    private fun playlistEntry(address: String): String? = try {
+        val connection = URL(address).openConnection() as HttpURLConnection
+        connection.connectTimeout = 6_000
+        connection.readTimeout = 6_000
+        try {
+            val type = connection.contentType.orEmpty().lowercase()
+            val path = address.substringBefore('?').lowercase()
+            if ("mpegurl" !in type && "scpls" !in type && !path.endsWith(".pls") && !path.endsWith(".m3u")) null else {
+                val buffer = CharArray(8192)
+                val read = connection.inputStream.reader().read(buffer)
+                val text = String(buffer, 0, read.coerceAtLeast(0))
+                if ("#EXT-X" in text) null else text.lineSequence()
+                    .map { it.trim().substringAfter("File1=") }
+                    .firstOrNull { it.startsWith("http") }
+            }
+        } finally {
+            connection.disconnect()
+        }
+    } catch (e: Exception) {
+        null
+    }
+
+    private fun songTitle(block: ByteArray): String? {
+        var text = String(block, Charsets.UTF_8)
+        // Many Turkish stations still send the old Windows encoding.
+        if ('\uFFFD' in text) text = String(block, charset("windows-1254"))
+        return Regex("StreamTitle='(.*?)';").find(text)?.groupValues?.get(1)?.trim()?.trim('-', ' ')?.ifEmpty { null }
     }
 
     fun stop() {
@@ -152,15 +197,15 @@ object RadioPlayer {
 
     private fun change(new: State) {
         state = new
-        handler.removeCallbacks(ask)
-        if (new == State.PLAYING) ask.run()
+        if (new != State.CONNECTING) handler.removeCallbacks(giveUp)
         if (new == State.STOPPED || new == State.ERROR) service(false)
         onChange()
     }
 
     @Suppress("DEPRECATION")
     private fun release() {
-        handler.removeCallbacks(ask)
+        turn++
+        handler.removeCallbacks(giveUp)
         title = null
         player?.release()
         player = null

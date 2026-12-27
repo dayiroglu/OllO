@@ -43,4 +43,7 @@ dependencies {
     implementation("com.github.mapsforge.mapsforge:mapsforge-themes:0.27.0@jar")
     implementation("com.github.mapsforge.mapsforge:mapsforge-map-android:0.27.0@jar")
     implementation("com.caverock:androidsvg:1.4")
+    // Internet radio: the system player stalls on many stations.
+    implementation("androidx.media3:media3-exoplayer:1.5.1")
+    implementation("androidx.media3:media3-exoplayer-hls:1.5.1")
 }
