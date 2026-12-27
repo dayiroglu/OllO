@@ -252,13 +252,22 @@
     <string name="dock_function_of">Función del botón %d</string>
     <string name="dock_is_app">App: %s</string>
     <string name="dock_is_function">Función: %s</string>
-    <string name="tab_drive">Conducción</string>
     <string name="weather_show">Mostrar el tiempo</string>
     <string name="weather_show_hint">Tarjeta e inicio; requiere internet</string>
     <string name="weather_unit">Unidad</string>
     <string name="weather_city">Ciudad</string>
     <string name="weather_city_hint">Automático usa el GPS</string>
     <string name="weather_city_auto">Automático</string>
+    <string name="tab_media">Multimedia</string>
+    <string name="tab_apps">Apps</string>
+    <string name="drawer">CAJÓN DE APPS</string>
+    <string name="columns">Columnas</string>
+    <string name="columns_hint">Apps por fila en la pantalla de apps</string>
+    <string name="icon_size">Tamaño de icono</string>
+    <string name="icon_size_hint">En la pantalla de apps</string>
+    <string name="icon_small">Pequeño</string>
+    <string name="icon_normal">Normal</string>
+    <string name="icon_large">Grande</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

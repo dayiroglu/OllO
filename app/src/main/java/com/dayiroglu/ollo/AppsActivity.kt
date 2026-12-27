@@ -15,6 +15,11 @@ import android.widget.TextView
 
 /** All launchable apps in a grid. */
 class AppsActivity : Activity() {
+    companion object {
+        const val COLUMNS = "drawer_columns"
+        const val ICON = "drawer_icon"
+    }
+
     override fun attachBaseContext(base: Context) = super.attachBaseContext(Look.wrap(base))
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,8 +34,10 @@ class AppsActivity : Activity() {
         fun dp(value: Int) = (value * density).toInt()
 
         val grid = GridView(this).apply {
-            numColumns = GridView.AUTO_FIT
-            columnWidth = dp(96)
+            val columns = Look.prefs(this@AppsActivity).getInt(COLUMNS, 0)
+            val side = intArrayOf(44, 56, 72)[Look.prefs(this@AppsActivity).getInt(ICON, 1).coerceIn(0, 2)]
+            numColumns = if (columns == 0) GridView.AUTO_FIT else columns
+            columnWidth = dp(side + 40)
             stretchMode = GridView.STRETCH_COLUMN_WIDTH
             verticalSpacing = dp(16)
             setPadding(dp(16), dp(16), dp(16), dp(16))
@@ -48,7 +55,11 @@ class AppsActivity : Activity() {
                     }
                     val (info, label) = apps[position]
                     val icon = info.loadIcon(packageManager)
-                    icon.setBounds(0, 0, dp(56), dp(56))
+                    // Many columns on a narrow screen leave less room than the chosen size.
+                    val room = if (columns == 0 || parent.width == 0) dp(side)
+                    else (parent.width - dp(32)) / columns - dp(8)
+                    val size = minOf(dp(side), room)
+                    icon.setBounds(0, 0, size, size)
                     view.setCompoundDrawables(null, icon, null, null)
                     view.text = label
                     return view

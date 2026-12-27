@@ -68,14 +68,15 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         })
         activity.findViewById<View>(R.id.music_middle).setOnClickListener { choosePlayer() }
         activity.findViewById<View>(R.id.music_prev).setOnClickListener { key(KeyEvent.KEYCODE_MEDIA_PREVIOUS) }
-        activity.findViewById<View>(R.id.home_prev).setOnClickListener { key(KeyEvent.KEYCODE_MEDIA_PREVIOUS) }
-        activity.findViewById<View>(R.id.home_next).setOnClickListener { key(KeyEvent.KEYCODE_MEDIA_NEXT) }
+        // The home buttons follow the source in use, radio or music.
+        activity.findViewById<View>(R.id.home_prev).setOnClickListener { homeStep(-1, KeyEvent.KEYCODE_MEDIA_PREVIOUS) }
+        activity.findViewById<View>(R.id.home_next).setOnClickListener { homeStep(1, KeyEvent.KEYCODE_MEDIA_NEXT) }
         homePlay.setOnClickListener {
-            // The radio of OllO is not a media session, so it is stopped directly.
-            if (radioOn()) {
-                RadioPlayer.stop()
-                play.postDelayed({ update() }, 300)
-            } else play.performClick()
+            val station = RadioPlayer.station
+            if (RadioPlayer.on) RadioPlayer.stop()
+            else if (RadioPlayer.last && station != null) RadioPlayer.play(activity, station)
+            else play.performClick()
+            play.postDelayed({ update() }, 300)
         }
         play.setOnClickListener {
             // With nothing to control yet, open the player the driver picked.
@@ -108,8 +109,12 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         dial?.playing = false
     }
 
-    private fun radioOn() =
-        RadioPlayer.state == RadioPlayer.State.PLAYING || RadioPlayer.state == RadioPlayer.State.CONNECTING
+    private fun homeStep(direction: Int, code: Int) {
+        if (RadioPlayer.on || RadioPlayer.last) {
+            RadioPlayer.step(activity, direction)
+            play.postDelayed({ update() }, 300)
+        } else key(code)
+    }
 
     private fun prefs() = activity.getSharedPreferences(SettingsActivity.PREFS, Context.MODE_PRIVATE)
 
@@ -147,6 +152,7 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
     }
 
     private fun key(code: Int) {
+        RadioPlayer.last = false
         audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code))
         audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code))
         play.postDelayed({ update() }, 300)
@@ -220,7 +226,11 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         val playing = controller?.playbackState?.state == PlaybackState.STATE_PLAYING || audio.isMusicActive
         val icon = if (playing) R.drawable.ic_pause else R.drawable.ic_play
         play.setImageResource(icon)
-        homePlay.setImageResource(icon)
+        // A music app that starts playing takes over the home buttons.
+        if (!RadioPlayer.on && controller?.playbackState?.state == PlaybackState.STATE_PLAYING) RadioPlayer.last = false
+        homePlay.setImageResource(
+            if (RadioPlayer.on || (!RadioPlayer.last && playing)) R.drawable.ic_pause else R.drawable.ic_play
+        )
         if (disc.playing != playing) {
             disc.playing = playing
             dial?.playing = playing

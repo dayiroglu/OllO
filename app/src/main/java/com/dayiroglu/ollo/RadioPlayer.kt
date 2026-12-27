@@ -26,6 +26,20 @@ object RadioPlayer {
     var station: Station? = null
         private set
     var onChange: () -> Unit = {}
+
+    /** True while the radio, not a music app, is what the driver listened to last. */
+    var last = false
+
+    val on get() = state == State.PLAYING || state == State.CONNECTING
+
+    /** The favourite before (-1) or after (1) the current one. */
+    fun step(context: Context, direction: Int) {
+        val stations = favorites(context)
+        if (stations.isEmpty()) return
+        val current = stations.indexOfFirst { it.url == station?.url }
+        val next = if (current < 0) 0 else Math.floorMod(current + direction, stations.size)
+        play(context, stations[next])
+    }
     private var player: MediaPlayer? = null
     private var audio: AudioManager? = null
     private var app: Context? = null
@@ -50,6 +64,7 @@ object RadioPlayer {
         app = context.applicationContext
         service(true)
         station = target
+        last = true
         audio = (context.applicationContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager).also {
             it.requestAudioFocus(focus, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN)
         }

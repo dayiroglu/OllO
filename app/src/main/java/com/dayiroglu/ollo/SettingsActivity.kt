@@ -92,6 +92,7 @@ class SettingsActivity : Activity() {
         showTiles(items)
         showLook()
         showDock()
+        showDrawer()
         paint()
         showMusic()
         showWeather()
@@ -120,6 +121,23 @@ class SettingsActivity : Activity() {
         rows.colors(R.string.accent, R.string.accent_hint, prefs.getInt(Accent.KEY, 0)) { put(Accent.KEY, it) }
         rows.choice(R.string.text_size, R.string.text_size_hint,
             listOf(R.string.size_s, R.string.size_m, R.string.size_l, R.string.size_xl), prefs.getInt(Look.TEXT, 1)) { put(Look.TEXT, it) }
+    }
+
+    private fun showDrawer() {
+        val rows = rows(R.id.page_apps)
+        rows.heading(R.string.drawer)
+        val columns = prefs.getInt(AppsActivity.COLUMNS, 0)
+        val counts = listOf(0, 4, 5, 6, 7, 8)
+        rows.choiceOf(R.string.columns, R.string.columns_hint,
+            counts.map { if (it == 0) getString(R.string.auto) else "$it" }, counts.indexOf(columns)) {
+            prefs.edit().putInt(AppsActivity.COLUMNS, counts[it]).apply()
+            refresh()
+        }
+        rows.choice(R.string.icon_size, R.string.icon_size_hint,
+            listOf(R.string.icon_small, R.string.icon_normal, R.string.icon_large), prefs.getInt(AppsActivity.ICON, 1)) {
+            prefs.edit().putInt(AppsActivity.ICON, it).apply()
+            refresh()
+        }
     }
 
     private fun showDock() {

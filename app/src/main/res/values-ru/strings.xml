@@ -252,13 +252,22 @@
     <string name="dock_function_of">Функция кнопки %d</string>
     <string name="dock_is_app">Приложение: %s</string>
     <string name="dock_is_function">Функция: %s</string>
-    <string name="tab_drive">Поездка</string>
     <string name="weather_show">Показывать погоду</string>
     <string name="weather_show_hint">Карточка и главный экран; нужен интернет</string>
     <string name="weather_unit">Единицы</string>
     <string name="weather_city">Город</string>
     <string name="weather_city_hint">Авто использует GPS</string>
     <string name="weather_city_auto">Авто</string>
+    <string name="tab_media">Медиа</string>
+    <string name="tab_apps">Приложения</string>
+    <string name="drawer">МЕНЮ ПРИЛОЖЕНИЙ</string>
+    <string name="columns">Столбцы</string>
+    <string name="columns_hint">Приложений в ряду на экране всех приложений</string>
+    <string name="icon_size">Размер значков</string>
+    <string name="icon_size_hint">На экране всех приложений</string>
+    <string name="icon_small">Мелкие</string>
+    <string name="icon_normal">Обычные</string>
+    <string name="icon_large">Крупные</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>

@@ -120,13 +120,16 @@ class SettingsRows(private val activity: Activity, private val page: LinearLayou
     }
 
     /** One of a few options side by side. */
-    fun choice(title: Int, hint: Int, options: List<Int>, selected: Int, pick: (Int) -> Unit) {
+    fun choice(title: Int, hint: Int, options: List<Int>, selected: Int, pick: (Int) -> Unit) =
+        choiceOf(title, hint, options.map { activity.getString(it) }, selected, pick)
+
+    fun choiceOf(title: Int, hint: Int, options: List<String>, selected: Int, pick: (Int) -> Unit) {
         val bar = LinearLayout(activity).apply {
             setBackgroundResource(R.drawable.tab_bar)
             setPadding(dp(3), dp(3), dp(3), dp(3))
         }
         options.forEachIndexed { index, option ->
-            val item = label(activity.getString(option), 13f, R.color.text).apply {
+            val item = label(option, 13f, R.color.text).apply {
                 gravity = Gravity.CENTER
                 setPadding(dp(14), 0, dp(14), 0)
                 background = tab(activity)

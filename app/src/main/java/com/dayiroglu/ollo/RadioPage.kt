@@ -85,13 +85,7 @@ class RadioPage(private val activity: Activity) {
 
     private fun current() = RadioPlayer.station ?: RadioPlayer.favorites(activity).firstOrNull()
 
-    private fun step(direction: Int) {
-        val stations = RadioPlayer.favorites(activity)
-        if (stations.isEmpty()) return
-        val current = stations.indexOfFirst { it.url == RadioPlayer.station?.url }
-        val next = if (current < 0) 0 else Math.floorMod(current + direction, stations.size)
-        RadioPlayer.play(activity, stations[next])
-    }
+    private fun step(direction: Int) = RadioPlayer.step(activity, direction)
 
     /** Internet stations rarely say their FM frequency, but many have it in the name. */
     private fun frequency(station: Station): String? =
