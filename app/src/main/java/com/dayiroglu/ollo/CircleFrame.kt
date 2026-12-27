@@ -49,7 +49,7 @@ class CircleFrame(context: Context, attrs: AttributeSet?) : FrameLayout(context,
         var listEnd = 0
         for (i in 0 until childCount) {
             val child = getChildAt(i)
-            if (child.tag != "list") continue
+            if (child.tag != "list" || child.visibility == GONE) continue
             val x = (width * 0.022f).toInt()
             val y = (height * 0.12f).toInt()
             child.layout(x, y, x + child.measuredWidth, y + child.measuredHeight)

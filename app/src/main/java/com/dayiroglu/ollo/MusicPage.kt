@@ -6,6 +6,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.res.Configuration
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.media.AudioManager
@@ -17,12 +18,16 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.SeekBar
 import android.widget.TextView
 import java.util.Locale
 
-/** OllO's own song list; while another music app plays, it controls that one. */
+/**
+ * Two cards that a long press switches between: the records, for whatever music app plays,
+ * and OllO's own player with the songs on the device and on USB sticks.
+ */
 class MusicPage(private val activity: Activity, private val recolor: () -> Unit) {
     private val audio = activity.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private val sessions = activity.getSystemService(Context.MEDIA_SESSION_SERVICE) as MediaSessionManager
@@ -30,6 +35,8 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
     private val title = activity.findViewById<TextView>(R.id.song_title)
     private val artist = activity.findViewById<TextView>(R.id.song_artist)
     private val dial = activity.findViewById<DiscView>(R.id.dial)
+    private val disc = activity.findViewById<DiscView>(R.id.disc)
+    private val box = activity.findViewById<View>(R.id.music_list)
     private val songs = activity.findViewById<ArcListView>(R.id.songs)
     private val count = activity.findViewById<TextView>(R.id.music_count)
     private val filters = listOf(R.id.filter_all, R.id.filter_usb, R.id.filter_device)
@@ -91,12 +98,18 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
                         choosePlayer()
                     }
                 }
-                setOnLongClickListener {
-                    systemPlayer()
-                    true
-                }
             }
         }
+        // Anywhere on the card, apart from the buttons and the seek bar.
+        val card = (activity.findViewById<View>(R.id.page_music) as ViewGroup).getChildAt(0)
+        for (view in listOf(card, disc, dial, box, activity.findViewById(R.id.music_middle), activity.findViewById(R.id.song))) {
+            view.setOnLongClickListener {
+                switchCard()
+                true
+            }
+        }
+        songs.onHold = { switchCard() }
+        arrange()
         filters.forEachIndexed { index, pill -> pill.setOnClickListener { LocalPlayer.setFilter(activity, index) } }
         songs.onPick = {
             val list = LocalPlayer.list(activity)
@@ -121,9 +134,10 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
             // With nothing to control yet, start the first song, else the player the driver picked.
             val chosen = chosenPlayer()
             val first = LocalPlayer.list(activity).firstOrNull()
+            val idle = controller() == null && !audio.isMusicActive
             if (LocalPlayer.last) LocalPlayer.toggle()
-            else if (controller() == null && !audio.isMusicActive && first != null) LocalPlayer.play(activity, first)
-            else if (controller() == null && !audio.isMusicActive && chosen != null) launch(chosen)
+            else if (idle && first != null && (ownCard() || chosen == null)) LocalPlayer.play(activity, first)
+            else if (idle && chosen != null) launch(chosen)
             else key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
             this.play.postDelayed({ update() }, 300)
         }
@@ -134,14 +148,39 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         if (LocalPlayer.last) LocalPlayer.step(activity, direction) else key(code)
     }
 
-    private fun systemPlayer() {
-        try {
-            val intent = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_MUSIC)
-            activity.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            // It takes over from here.
-            LocalPlayer.leave()
-        } catch (e: Exception) {
-            choosePlayer()
+    private fun ownCard() = prefs().getBoolean(OWN_CARD, false)
+
+    private fun switchCard() {
+        prefs().edit().putBoolean(OWN_CARD, !ownCard()).apply()
+        // Back on the records, a paused song of OllO makes way for the music app.
+        if (!ownCard() && !LocalPlayer.playing) LocalPlayer.leave()
+        arrange()
+        update()
+    }
+
+    /** Shows the parts of the chosen card and puts the middle block where it has room. */
+    private fun arrange() {
+        val own = ownCard()
+        fun shown(view: View, on: Boolean) {
+            view.visibility = if (on) View.VISIBLE else View.GONE
+        }
+        shown(disc, !own)
+        shown(box, own)
+        shown(count, own)
+        fun top(view: View, value: Int) {
+            val params = view.layoutParams as ViewGroup.MarginLayoutParams
+            params.topMargin = (value * activity.resources.displayMetrics.density).toInt()
+            view.layoutParams = params
+        }
+        val song = activity.findViewById<View>(R.id.song)
+        if (activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+            top(song, if (own) 60 else 82)
+        } else {
+            // The records card has the large disc; the list takes the place of the lower half.
+            shown(dial, own)
+            top(song, if (own) 238 else 350)
+            top(progress, if (own) 280 else 398)
+            top(activity.findViewById(R.id.music_buttons), if (own) 346 else 476)
         }
     }
 
@@ -170,6 +209,7 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
             activity.unregisterReceiver(sticks)
         }
         dial.playing = false
+        disc.playing = false
     }
 
     private fun homeStep(direction: Int, code: Int) {
@@ -290,6 +330,7 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
 
     private fun showCover(art: Bitmap?) {
         dial.art = art
+        disc.art = art
         if (art != null && art !== colored) {
             colored = art
             if (Accent.fromArt(activity, art)) recolor()
@@ -307,6 +348,7 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         homeSong.text = now.orEmpty()
         homeSong.visibility = if (now.isNullOrEmpty()) View.INVISIBLE else View.VISIBLE
         dial.playing = playing
+        disc.playing = playing
     }
 
     private fun showOwn(track: Track) {
@@ -358,5 +400,6 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
 
     companion object {
         const val PERMISSION = 5
+        private const val OWN_CARD = "music_own_card"
     }
 }

@@ -25,6 +25,14 @@ class ArcListView(context: Context, attrs: AttributeSet?) : View(context, attrs)
     private var note = ""
     var onPick: (Int) -> Unit = {}
     var onNote: () -> Unit = {}
+    var onHold: () -> Unit = {}
+
+    private var held = false
+    private val hold = Runnable {
+        held = true
+        performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+        onHold()
+    }
 
     private var first = 0f
     private var downY = 0f
@@ -107,10 +115,13 @@ class ArcListView(context: Context, attrs: AttributeSet?) : View(context, attrs)
                 downY = event.y
                 lastY = event.y
                 dragging = false
+                held = false
+                postDelayed(hold, ViewConfiguration.getLongPressTimeout().toLong())
             }
             MotionEvent.ACTION_MOVE -> {
                 if (!dragging && abs(event.y - downY) > ViewConfiguration.get(context).scaledTouchSlop) {
                     dragging = true
+                    removeCallbacks(hold)
                     parent.requestDisallowInterceptTouchEvent(true)
                 }
                 if (dragging && items.size > rows) {
@@ -119,14 +130,16 @@ class ArcListView(context: Context, attrs: AttributeSet?) : View(context, attrs)
                 }
                 lastY = event.y
             }
-            MotionEvent.ACTION_UP -> if (!dragging) {
+            MotionEvent.ACTION_CANCEL -> removeCallbacks(hold)
+            MotionEvent.ACTION_UP -> if (!dragging && !held) {
+                removeCallbacks(hold)
                 if (items.isEmpty()) onNote() else {
                     val at = floor(first + event.y / row).toInt()
                     val shown = floor(event.y / row + first - floor(first)).toInt()
                     if (items.size > rows || shown < items.size) onPick(Math.floorMod(at, items.size))
                 }
                 performClick()
-            }
+            } else removeCallbacks(hold)
         }
         return true
     }
