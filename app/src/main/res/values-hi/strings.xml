@@ -225,6 +225,16 @@
         <string name="last_call">पिछली कॉल: %s</string>
         <string name="unknown_number">अज्ञात नंबर</string>
         <string name="call_history">कॉल इतिहास</string>
+    <string name="card_settings">कार्ड सेटिंग</string>
+    <string name="card_settings_hint">कॉकपिट के पेज चुनें</string>
+    <string name="card_keep_one">कम से कम एक कार्ड चालू रहना चाहिए</string>
+    <string name="card_clock">कार्ड: घड़ी और कैलेंडर</string>
+    <string name="card_music">कार्ड: संगीत</string>
+    <string name="card_radio">कार्ड: रेडियो</string>
+    <string name="card_phone">कार्ड: फ़ोन</string>
+    <string name="card_fuel">कार्ड: ईंधन</string>
+    <string name="card_web">कार्ड: इंटरनेट</string>
+    <string name="card_map">कार्ड: नक्शा</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>

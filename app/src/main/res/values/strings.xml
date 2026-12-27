@@ -225,6 +225,16 @@
         <string name="last_call">Last call: %s</string>
         <string name="unknown_number">Unknown number</string>
         <string name="call_history">Call history</string>
+    <string name="card_settings">Card settings</string>
+    <string name="card_settings_hint">Choose the cockpit pages</string>
+    <string name="card_keep_one">At least one card must stay on</string>
+    <string name="card_clock">Card: clock and calendar</string>
+    <string name="card_music">Card: music</string>
+    <string name="card_radio">Card: radio</string>
+    <string name="card_phone">Card: phone</string>
+    <string name="card_fuel">Card: fuel</string>
+    <string name="card_web">Card: internet</string>
+    <string name="card_map">Card: map</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

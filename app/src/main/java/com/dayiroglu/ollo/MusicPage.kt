@@ -28,6 +28,7 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
     private val artist = activity.findViewById<TextView>(R.id.song_artist)
     private val disc = activity.findViewById<DiscView>(R.id.disc)
     private val dial = activity.findViewById<DiscView?>(R.id.dial)
+    private val homePlay = activity.findViewById<ImageButton>(R.id.home_play)
     private var allowed = false
     private var colored: android.graphics.Bitmap? = null
     private val progress = activity.findViewById<View>(R.id.progress_box)
@@ -67,6 +68,15 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         })
         activity.findViewById<View>(R.id.music_middle).setOnClickListener { choosePlayer() }
         activity.findViewById<View>(R.id.music_prev).setOnClickListener { key(KeyEvent.KEYCODE_MEDIA_PREVIOUS) }
+        activity.findViewById<View>(R.id.home_prev).setOnClickListener { key(KeyEvent.KEYCODE_MEDIA_PREVIOUS) }
+        activity.findViewById<View>(R.id.home_next).setOnClickListener { key(KeyEvent.KEYCODE_MEDIA_NEXT) }
+        homePlay.setOnClickListener {
+            // The radio of OllO is not a media session, so it is stopped directly.
+            if (radioOn()) {
+                RadioPlayer.stop()
+                play.postDelayed({ update() }, 300)
+            } else play.performClick()
+        }
         play.setOnClickListener {
             // With nothing to control yet, open the player the driver picked.
             val chosen = chosenPlayer()
@@ -97,6 +107,9 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         disc.playing = false
         dial?.playing = false
     }
+
+    private fun radioOn() =
+        RadioPlayer.state == RadioPlayer.State.PLAYING || RadioPlayer.state == RadioPlayer.State.CONNECTING
 
     private fun prefs() = activity.getSharedPreferences(SettingsActivity.PREFS, Context.MODE_PRIVATE)
 
@@ -205,7 +218,9 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         }
         showProgress(controller)
         val playing = controller?.playbackState?.state == PlaybackState.STATE_PLAYING || audio.isMusicActive
-        play.setImageResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play)
+        val icon = if (playing) R.drawable.ic_pause else R.drawable.ic_play
+        play.setImageResource(icon)
+        homePlay.setImageResource(icon)
         if (disc.playing != playing) {
             disc.playing = playing
             dial?.playing = playing

@@ -70,7 +70,9 @@ class MainActivity : Activity() {
 
         pager = findViewById(R.id.pager)
         val dots = findViewById<DotsView>(R.id.dots)
-        dots.count = pager.childCount
+        val cards = Look.cards(this)
+        pager.enabled = cards
+        dots.count = cards.count { it }
         music = MusicPage(this) {
             Accent.paint(this)
             radio.redraw()
@@ -84,7 +86,7 @@ class MainActivity : Activity() {
         browser = BrowserPage(this)
         map = MapPage(this)
         pager.onPage = {
-            dots.selected = it
+            dots.selected = cards.take(it).count { on -> on }
             // The map and the browser have the pull button where the dots are.
             dots.visibility = if (it >= BROWSER) View.INVISIBLE else View.VISIBLE
             expand(false, animate = false)
@@ -100,7 +102,8 @@ class MainActivity : Activity() {
         setUpPull(R.id.pull_map)
         Accent.alarm = false
         applyLook()
-        pager.show(savedInstanceState?.getInt("page") ?: 0, animate = false)
+        val saved = savedInstanceState?.getInt("page") ?: 0
+        pager.show(if (cards.getOrElse(saved) { false }) saved else pager.first(), animate = false)
         findViewById<View>(R.id.btn_music).setOnClickListener { pager.show(1) }
         findViewById<View>(R.id.btn_radio).setOnClickListener { pager.show(2) }
         findViewById<View>(R.id.btn_phone).setOnClickListener { pager.show(PHONE) }
@@ -182,7 +185,7 @@ class MainActivity : Activity() {
     // Home pressed while already home: back to the first page.
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        pager.show(0)
+        pager.show(pager.first())
     }
 
     override fun onStop() {

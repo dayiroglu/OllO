@@ -16,6 +16,7 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import org.json.JSONArray
@@ -29,9 +30,10 @@ class RadioPage(private val activity: Activity) {
     private val play = activity.findViewById<ImageButton>(R.id.radio_play)
     private val wave = activity.findViewById<WaveView>(R.id.wave)
     private val tuner = activity.findViewById<TunerView>(R.id.tuner)
+    private val scroll = activity.findViewById<ScrollView>(R.id.station_scroll)
+    private var shown: String? = null
 
     init {
-        Curve.follow(list)
         activity.findViewById<View>(R.id.add_radio).setOnClickListener { askName() }
         activity.findViewById<View>(R.id.radio_prev).setOnClickListener { step(-1) }
         activity.findViewById<View>(R.id.radio_next).setOnClickListener { step(1) }
@@ -146,6 +148,21 @@ class RadioPage(private val activity: Activity) {
                 true
             }
             list.addView(row)
+        }
+        if (station?.url != shown) {
+            shown = station?.url
+            reveal()
+        }
+    }
+
+    /** A station that moved past the edge of the list comes to the top of it. */
+    private fun reveal() {
+        list.post {
+            val row = (0 until list.childCount).map { list.getChildAt(it) }.firstOrNull { it.isSelected } ?: return@post
+            if (row.top >= scroll.scrollY && row.bottom <= scroll.scrollY + scroll.height) return@post
+            // Room below the last rows, so any of them can reach the top.
+            list.setPadding(0, 0, 0, (scroll.height - row.height).coerceAtLeast(0))
+            list.post { scroll.smoothScrollTo(0, row.top) }
         }
     }
 

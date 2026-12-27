@@ -18,6 +18,16 @@ object Look {
     const val LIGHT = 1
     const val AUTO = 2
 
+    /** The cockpit pages in their order. */
+    val CARDS = listOf(
+        R.string.card_clock, R.string.card_music, R.string.card_radio, R.string.card_phone,
+        R.string.card_fuel, R.string.card_web, R.string.card_map
+    )
+
+    fun cards(context: Context) = BooleanArray(CARDS.size) { prefs(context).getBoolean("card_$it", true) }
+
+    fun setCard(context: Context, index: Int, on: Boolean) = prefs(context).edit().putBoolean("card_$index", on).apply()
+
     fun prefs(context: Context) = context.getSharedPreferences(SettingsActivity.PREFS, Context.MODE_PRIVATE)
 
     fun mode(context: Context) = prefs(context).getInt(MODE, if (prefs(context).getBoolean("light", false)) LIGHT else DARK)
@@ -53,7 +63,7 @@ object Look {
     /** Changes when the home screen has to be rebuilt. */
     fun signature(context: Context) = prefs(context).let {
         listOf(mode(context), it.getInt(TEXT, 1), it.getInt(Accent.KEY, 0), it.getInt(CLOCK, 0),
-            it.getBoolean(ICONS, true), it.getBoolean(SettingsActivity.DOCK_BOTTOM, false)).joinToString()
+            it.getBoolean(ICONS, true), it.getBoolean(SettingsActivity.DOCK_BOTTOM, false), cards(context).joinToString()).joinToString()
     }
 
     fun wrap(base: Context): Context {

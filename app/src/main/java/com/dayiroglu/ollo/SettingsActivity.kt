@@ -104,6 +104,10 @@ class SettingsActivity : Activity() {
             prefs.edit().putInt(key, value).apply()
             recreate()
         }
+        val on = Look.cards(this)
+        rows.value(R.string.card_settings, R.string.card_settings_hint, "${on.count { it }}/${on.size}") {
+            CardDialog.show(this) { refresh() }
+        }
         rows.toggle(R.string.status_icons, R.string.status_icons_hint, prefs.getBoolean(Look.ICONS, true)) {
             prefs.edit().putBoolean(Look.ICONS, it).apply()
         }

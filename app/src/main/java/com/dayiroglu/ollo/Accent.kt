@@ -108,7 +108,7 @@ object Accent {
         for (id in intArrayOf(R.id.pull_browser, R.id.pull_map)) {
             on<View>(id) { it.background = shape(activity, surface, 20f, accent, 2f) }
         }
-        for (id in intArrayOf(R.id.music_play, R.id.radio_play)) {
+        for (id in intArrayOf(R.id.music_play, R.id.radio_play, R.id.home_play)) {
             on<View>(id) { it.background = shape(activity, accent, 999f) }
         }
         on<ImageButton>(R.id.btn_nav) { it.imageTintList = ColorStateList.valueOf(accent) }

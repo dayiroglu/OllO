@@ -29,4 +29,5 @@
     <color name="gauge_tick">#85878D</color>
     <color name="knob_face">#FFFFFF</color>
     <color name="knob_mark">#6B6D74</color>
+    <color name="seek_track">#B7BBC4</color>
 </resources>

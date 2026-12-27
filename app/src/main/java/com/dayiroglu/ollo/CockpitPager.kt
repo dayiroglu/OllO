@@ -13,6 +13,9 @@ class CockpitPager(context: Context, attrs: AttributeSet?) : FrameLayout(context
     var page = 0
         private set
     var onPage: (Int) -> Unit = {}
+
+    /** Pages that are turned off are skipped. */
+    var enabled = BooleanArray(0)
     private var downX = 0f
     private var downY = 0f
 
@@ -21,9 +24,20 @@ class CockpitPager(context: Context, attrs: AttributeSet?) : FrameLayout(context
         for (i in 1 until childCount) getChildAt(i).visibility = View.INVISIBLE
     }
 
+    private fun isOn(index: Int) = enabled.getOrElse(index) { true }
+
+    fun first() = (0 until childCount).firstOrNull { isOn(it) } ?: 0
+
+    /** The nearest page that is on, to the left or the right. */
+    private fun step(direction: Int) {
+        var next = page + direction
+        while (next in 0 until childCount && !isOn(next)) next += direction
+        if (next in 0 until childCount) show(next)
+    }
+
     fun show(target: Int, animate: Boolean = true) {
         val next = target.coerceIn(0, childCount - 1)
-        if (next == page) return
+        if (next == page || !isOn(next)) return
         val direction = if (next > page) 1 else -1
         getChildAt(page).visibility = View.INVISIBLE
         getChildAt(next).apply {
@@ -61,7 +75,7 @@ class CockpitPager(context: Context, attrs: AttributeSet?) : FrameLayout(context
             }
             MotionEvent.ACTION_UP -> {
                 val dx = event.x - downX
-                if (abs(dx) > 50 * resources.displayMetrics.density) show(if (dx < 0) page + 1 else page - 1)
+                if (abs(dx) > 50 * resources.displayMetrics.density) step(if (dx < 0) 1 else -1)
             }
         }
         return true

@@ -225,6 +225,16 @@
         <string name="last_call">Son Arama: %s</string>
         <string name="unknown_number">Bilinmeyen Numara</string>
         <string name="call_history">Çağrı Geçmişi</string>
+    <string name="card_settings">Kart ayarları</string>
+    <string name="card_settings_hint">Kokpitte görünecek kartları seç</string>
+    <string name="card_keep_one">En az bir kart açık kalmalı</string>
+    <string name="card_clock">Kart: saat ve takvim</string>
+    <string name="card_music">Kart: müzik</string>
+    <string name="card_radio">Kart: radyo</string>
+    <string name="card_phone">Kart: telefon</string>
+    <string name="card_fuel">Kart: yakıt</string>
+    <string name="card_web">Kart: internet</string>
+    <string name="card_map">Kart: harita</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>

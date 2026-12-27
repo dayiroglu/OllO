@@ -225,6 +225,16 @@
         <string name="last_call">Última llamada: %s</string>
         <string name="unknown_number">Número desconocido</string>
         <string name="call_history">Historial</string>
+    <string name="card_settings">Ajustes de tarjetas</string>
+    <string name="card_settings_hint">Elige las páginas del panel</string>
+    <string name="card_keep_one">Debe quedar al menos una tarjeta</string>
+    <string name="card_clock">Tarjeta: reloj y calendario</string>
+    <string name="card_music">Tarjeta: música</string>
+    <string name="card_radio">Tarjeta: radio</string>
+    <string name="card_phone">Tarjeta: teléfono</string>
+    <string name="card_fuel">Tarjeta: combustible</string>
+    <string name="card_web">Tarjeta: internet</string>
+    <string name="card_map">Tarjeta: mapa</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

@@ -14,7 +14,7 @@
             <com.dayiroglu.ollo.CockpitPager android:id="@+id/pager" android:layout_width="match_parent" android:layout_height="match_parent">
                 <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
-                        <com.dayiroglu.ollo.SpeedGaugeView android:layout_width="260dp" android:layout_height="260dp" android:id="@+id/gauge"/>
+                        <com.dayiroglu.ollo.SpeedGaugeView android:layout_width="232dp" android:layout_height="232dp" android:id="@+id/gauge"/>
                         <LinearLayout android:layout_width="288dp" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:layout_gravity="center">
                             <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="EEEE" android:format24Hour="EEEE" android:textSize="13sp" android:textColor="@color/muted" android:includeFontPadding="false"/>
                             <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="d MMMM" android:format24Hour="d MMMM" android:textSize="24sp" android:textColor="@color/text" android:includeFontPadding="false" android:layout_marginTop="4dp"/>
@@ -36,8 +36,13 @@
                                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 km · 0:00" android:textSize="13sp" android:textColor="@color/text" android:includeFontPadding="false" android:id="@+id/trip"/>
                                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/today" android:textSize="10sp" android:textColor="@color/muted" android:includeFontPadding="false" android:layout_marginStart="6dp"/>
                             </LinearLayout>
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center_vertical">
+<ImageButton android:id="@+id/home_prev" android:layout_width="46dp" android:layout_height="46dp" android:src="@drawable/ic_prev" android:background="@drawable/round_media" android:padding="13dp" android:scaleType="fitCenter" android:contentDescription="@string/previous"/>
+<ImageButton android:id="@+id/home_play" android:layout_width="56dp" android:layout_height="56dp" android:src="@drawable/ic_play" android:background="@drawable/round_orange" android:padding="16dp" android:scaleType="fitCenter" android:contentDescription="@string/play" android:layout_marginStart="12dp" android:layout_marginEnd="12dp"/>
+<ImageButton android:id="@+id/home_next" android:layout_width="46dp" android:layout_height="46dp" android:src="@drawable/ic_next" android:background="@drawable/round_media" android:padding="13dp" android:scaleType="fitCenter" android:contentDescription="@string/next"/>
+</LinearLayout>
                         </LinearLayout>
-                        <com.dayiroglu.ollo.AnalogClockView android:layout_width="260dp" android:layout_height="260dp" android:layout_marginTop="8dp"/>
+                        <com.dayiroglu.ollo.AnalogClockView android:layout_width="232dp" android:layout_height="232dp" android:layout_marginTop="8dp"/>
                     </LinearLayout>
                 </FrameLayout>
                 <com.dayiroglu.ollo.PageBox android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/page_music">

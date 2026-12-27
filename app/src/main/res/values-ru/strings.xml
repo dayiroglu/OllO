@@ -225,6 +225,16 @@
         <string name="last_call">Последний звонок: %s</string>
         <string name="unknown_number">Неизвестный номер</string>
         <string name="call_history">Журнал вызовов</string>
+    <string name="card_settings">Настройки карточек</string>
+    <string name="card_settings_hint">Выберите страницы панели</string>
+    <string name="card_keep_one">Хотя бы одна карточка должна остаться</string>
+    <string name="card_clock">Карточка: часы и календарь</string>
+    <string name="card_music">Карточка: музыка</string>
+    <string name="card_radio">Карточка: радио</string>
+    <string name="card_phone">Карточка: телефон</string>
+    <string name="card_fuel">Карточка: топливо</string>
+    <string name="card_web">Карточка: интернет</string>
+    <string name="card_map">Карточка: карта</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>
