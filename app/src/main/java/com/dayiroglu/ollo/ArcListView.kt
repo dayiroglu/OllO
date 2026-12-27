@@ -17,8 +17,8 @@ import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 /**
- * A list without an end whose rows follow the round side of the cockpit.
- * The chosen row moves to the top and the first one follows the last.
+ * A list whose rows follow the round side of the cockpit. Unless [follow] is set it has no end:
+ * the chosen row moves to the top and the first one follows the last.
  */
 class ArcListView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     private var items = emptyList<String>()
@@ -29,7 +29,7 @@ class ArcListView(context: Context, attrs: AttributeSet?) : View(context, attrs)
     var onNote: () -> Unit = {}
     /** A long press, with the row it was on or -1. */
     var onHold: (Int) -> Unit = {}
-    /** The chosen row only moves to the top once it has left the list. */
+    /** A list with a start and an end; the chosen row only moves once it has left the list. */
     var follow = false
     private var details = emptyList<String>()
     private var moving: ValueAnimator? = null
@@ -55,17 +55,23 @@ class ArcListView(context: Context, attrs: AttributeSet?) : View(context, attrs)
     private fun rowAt(y: Float): Int {
         if (items.isEmpty()) return -1
         val shown = floor(y / row + first - floor(first)).toInt()
+        val at = floor(first + y / row).toInt()
+        if (follow) return if (at in items.indices) at else -1
         if (items.size <= rows && shown >= items.size) return -1
-        return Math.floorMod(floor(first + y / row).toInt(), items.size)
+        return Math.floorMod(at, items.size)
     }
+
+    /** The furthest a list with an end can be scrolled. */
+    private val end get() = (items.size - height / row).coerceAtLeast(0f)
 
     /** Turns the list the short way round until row [index] is at the top. */
     private fun bring(index: Int) {
         val size = items.size
         var way = Math.floorMod(index - first.roundToInt(), size)
         if (way > size / 2) way -= size
+        val target = if (follow) index.toFloat().coerceAtMost(end) else first.roundToInt() + way.toFloat()
         moving?.cancel()
-        moving = ValueAnimator.ofFloat(first, first.roundToInt() + way.toFloat()).apply {
+        moving = ValueAnimator.ofFloat(first, target).apply {
             duration = 280
             addUpdateListener {
                 first = it.animatedValue as Float
@@ -94,7 +100,12 @@ class ArcListView(context: Context, attrs: AttributeSet?) : View(context, attrs)
 
     private fun place() {
         if (items.size <= rows) first = 0f
-        else if (chosen >= 0 && Math.floorMod(chosen - first.roundToInt(), items.size) >= rows) bring(chosen)
+        else {
+            if (follow) first = first.coerceIn(0f, end)
+            val out = if (follow) chosen < first - 0.5f || chosen > first + rows - 0.5f
+            else Math.floorMod(chosen - first.roundToInt(), items.size) >= rows
+            if (chosen >= 0 && out) bring(chosen)
+        }
         invalidate()
     }
 
@@ -123,7 +134,8 @@ class ArcListView(context: Context, attrs: AttributeSet?) : View(context, attrs)
         val room = indent(height - row / 2).coerceAtLeast(indent(row / 2))
         val wide = width - room
         for (k in 0..rows) {
-            if (k >= items.size && items.size <= rows) break
+            if (follow && base + k >= items.size) break
+            if (!follow && k >= items.size && items.size <= rows) break
             val index = Math.floorMod(base + k, items.size)
             val top = (k - part) * row
             if (top >= height) break
@@ -178,6 +190,7 @@ class ArcListView(context: Context, attrs: AttributeSet?) : View(context, attrs)
                 }
                 if (dragging && items.size > rows) {
                     first += (lastY - event.y) / row
+                    if (follow) first = first.coerceIn(0f, end)
                     invalidate()
                 }
                 lastY = event.y

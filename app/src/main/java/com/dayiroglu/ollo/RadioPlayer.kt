@@ -19,6 +19,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import java.text.Collator
 
 data class Station(
     val name: String,
@@ -222,13 +223,15 @@ object RadioPlayer {
 
     fun favorites(context: Context): List<Station> {
         val array = JSONArray(context.getSharedPreferences("radio", Context.MODE_PRIVATE).getString("favorites", "[]"))
+        // In alphabetical order, the way the driver's language sorts.
+        val order = Collator.getInstance()
         return (0 until array.length()).map {
             val item = array.getJSONObject(it)
             Station(
                 item.getString("name"), item.getString("url"), item.optString("frequency"),
                 item.optString("place"), item.optString("tags")
             )
-        }
+        }.sortedWith { a, b -> order.compare(a.name.trim(), b.name.trim()) }
     }
 
     fun save(context: Context, stations: List<Station>) {
