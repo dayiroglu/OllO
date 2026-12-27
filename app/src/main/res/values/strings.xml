@@ -315,6 +315,12 @@
     <string name="restore_hint">Load an OllO backup file</string>
     <string name="restore_confirm">Current settings and records will be replaced. Continue?</string>
     <string name="restore_failed">No readable OllO backup found</string>
+    <string name="welcome">Welcome at start</string>
+    <string name="welcome_hint">Greet the driver while OllO opens</string>
+    <string name="hello_morning">Good morning</string>
+    <string name="hello_day">Good day</string>
+    <string name="hello_evening">Good evening</string>
+    <string name="hello_night">Good night</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

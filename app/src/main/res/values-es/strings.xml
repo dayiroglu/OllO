@@ -315,6 +315,12 @@
     <string name="restore_hint">Cargar un archivo de copia de OllO</string>
     <string name="restore_confirm">Se reemplazarán los ajustes y registros actuales. ¿Continuar?</string>
     <string name="restore_failed">No se encontró una copia de OllO legible</string>
+    <string name="welcome">Bienvenida al iniciar</string>
+    <string name="welcome_hint">Saluda al conductor al abrir OllO</string>
+    <string name="hello_morning">Buenos días</string>
+    <string name="hello_day">Buenas tardes</string>
+    <string name="hello_evening">Buenas tardes</string>
+    <string name="hello_night">Buenas noches</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

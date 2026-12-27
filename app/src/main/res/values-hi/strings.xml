@@ -315,6 +315,12 @@
     <string name="restore_hint">OllO बैकअप फ़ाइल लोड करें</string>
     <string name="restore_confirm">मौजूदा सेटिंग और रिकॉर्ड बदल दिए जाएँगे। जारी रखें?</string>
     <string name="restore_failed">पढ़ने योग्य OllO बैकअप नहीं मिला</string>
+    <string name="welcome">शुरू में स्वागत</string>
+    <string name="welcome_hint">OllO खुलते समय ड्राइवर का अभिवादन</string>
+    <string name="hello_morning">सुप्रभात</string>
+    <string name="hello_day">नमस्ते</string>
+    <string name="hello_evening">शुभ संध्या</string>
+    <string name="hello_night">शुभ रात्रि</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>

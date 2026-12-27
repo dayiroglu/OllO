@@ -140,6 +140,8 @@ class MainActivity : Activity() {
             Look.toggle(this)
             recreate()
         }
+        // Last, so it lies over everything else.
+        Welcome.show(this)
     }
 
     private fun applyLook() {

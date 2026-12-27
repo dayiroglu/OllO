@@ -315,6 +315,12 @@
     <string name="restore_hint">Загрузить файл копии OllO</string>
     <string name="restore_confirm">Текущие настройки и записи будут заменены. Продолжить?</string>
     <string name="restore_failed">Читаемая копия OllO не найдена</string>
+    <string name="welcome">Приветствие при запуске</string>
+    <string name="welcome_hint">Приветствует водителя при открытии OllO</string>
+    <string name="hello_morning">Доброе утро</string>
+    <string name="hello_day">Добрый день</string>
+    <string name="hello_evening">Добрый вечер</string>
+    <string name="hello_night">Доброй ночи</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>

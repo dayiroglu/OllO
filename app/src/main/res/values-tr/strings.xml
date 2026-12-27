@@ -315,6 +315,12 @@
     <string name="restore_hint">Bir OllO yedek dosyasını yükle</string>
     <string name="restore_confirm">Şimdiki ayarlar ve kayıtlar değiştirilecek. Devam edilsin mi?</string>
     <string name="restore_failed">Okunabilir bir OllO yedeği bulunamadı</string>
+    <string name="welcome">Açılışta Karşılama</string>
+    <string name="welcome_hint">OllO açılırken sürücüyü selamlar</string>
+    <string name="hello_morning">Günaydın</string>
+    <string name="hello_day">İyi günler</string>
+    <string name="hello_evening">İyi akşamlar</string>
+    <string name="hello_night">İyi geceler</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>
