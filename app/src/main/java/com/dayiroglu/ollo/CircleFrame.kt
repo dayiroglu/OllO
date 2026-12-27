@@ -10,7 +10,10 @@ import kotlin.math.min
  * cockpit and sit concentric with its rounded ends.
  */
 class CircleFrame(context: Context, attrs: AttributeSet?) : FrameLayout(context, attrs) {
-    private fun size(width: Int, height: Int) = min(height * 0.84f, width * 0.30f).toInt()
+    // The records of the music page stay large on squarer screens too.
+    private val records get() = (0 until childCount).any { getChildAt(it) is DiscView }
+
+    private fun size(width: Int, height: Int) = min(height * 0.84f, width * if (records) 0.32f else 0.30f).toInt()
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
@@ -27,17 +30,19 @@ class CircleFrame(context: Context, attrs: AttributeSet?) : FrameLayout(context,
         val height = bottom - top
         val size = size(width, height)
         val inset = (height - size) / 2
+        // A record smaller than the cockpit end may sit closer to the side than its centre.
+        val side = if (records) min(inset, (height * 0.085f).toInt()) else inset
         for (i in 0 until childCount) {
             val child = getChildAt(i)
             val x = when (child.tag) {
-                "left" -> inset
-                "right" -> width - inset - size
+                "left" -> side
+                "right" -> width - side - size
                 else -> continue
             }
             child.layout(x, inset, x + size, inset + size)
         }
         // The middle block shrinks to the room left between the two circles.
-        val room = width - 2 * (inset + size) - 8 * resources.displayMetrics.density
+        val room = width - 2 * (side + size) - 8 * resources.displayMetrics.density
         for (i in 0 until childCount) {
             val child = getChildAt(i)
             if (child.tag != "center" || child.width == 0) continue

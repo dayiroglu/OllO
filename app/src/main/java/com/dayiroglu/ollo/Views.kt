@@ -131,22 +131,22 @@ class DiscView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
 
     // The bars move with a pattern, not the real audio: that would need microphone permission.
     private fun drawDial(canvas: Canvas) {
-        drawGrooves(canvas, 122f, 52f, 8f)
+        drawGrooves(canvas, 125f, 52f, 8f)
         drawNote(canvas, Accent.mix(context, Color.parseColor("#111215"), 0.18f))
         paint.style = Paint.Style.STROKE
-        paint.strokeWidth = 4f
+        paint.strokeWidth = 4.5f
         paint.strokeCap = Paint.Cap.ROUND
-        paint.color = if (playing) Accent.color(context) else Color.parseColor("#3A3B40")
+        paint.color = Accent.color(context)
         val time = android.os.SystemClock.uptimeMillis() / 1000.0
         for (i in 0..54) {
             val length = if (playing) {
-                4f + 15f * abs(sin(time * 1.8 + i * 0.7) * sin(time * 0.8 + i * 0.31)).toFloat()
+                9f + 13f * abs(sin(time * 1.8 + i * 0.7) * sin(time * 0.8 + i * 0.31)).toFloat()
             } else {
-                11f + 5f * sin(i * 1.7f)
+                16f + 5f * sin(i * 1.7f)
             }
             canvas.save()
             canvas.rotate(135f + i * 5f, 151f, 151f)
-            canvas.drawLine(280f, 151f, 280f + length, 151f, paint)
+            canvas.drawLine(299f - length, 151f, 299f, 151f, paint)
             canvas.restore()
         }
         paint.strokeCap = Paint.Cap.BUTT
