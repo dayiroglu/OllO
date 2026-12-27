@@ -30,4 +30,6 @@
     <color name="knob_face">#FFFFFF</color>
     <color name="knob_mark">#6B6D74</color>
     <color name="seek_track">#B7BBC4</color>
+    <color name="song_pill">#14000000</color>
+    <color name="song_pill_line">#24000000</color>
 </resources>

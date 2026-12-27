@@ -32,4 +32,6 @@
     <color name="orange">#FF7A1A</color>
     <color name="ic_launcher_background">#111419</color>
     <color name="seek_track">#5A5D66</color>
+    <color name="song_pill">#14FFFFFF</color>
+    <color name="song_pill_line">#24FFFFFF</color>
 </resources>
