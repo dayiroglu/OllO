@@ -2,9 +2,7 @@ package com.dayiroglu.ollo
 
 import android.app.Activity
 import android.app.AlertDialog
-import android.content.Intent
 import android.content.res.ColorStateList
-import android.media.audiofx.AudioEffect
 import android.text.InputType
 import android.text.SpannableStringBuilder
 import android.text.Spanned
@@ -21,7 +19,6 @@ import android.widget.TextView
 import android.widget.Toast
 import org.json.JSONArray
 import java.net.URLEncoder
-import java.util.Locale
 
 /** Internet radio: favourites, and search in the radio-browser.info directory. */
 class RadioPage(private val activity: Activity) {
@@ -47,27 +44,6 @@ class RadioPage(private val activity: Activity) {
             }
         }
         tuner.setOnClickListener { current()?.let { askFrequency(it) } }
-        // The head unit's own FM/AM tuner is a vendor app; the driver picks it once.
-        val fm = activity.findViewById<View>(R.id.tool_fm)
-        fm.setOnClickListener { Projection.open(activity, "fm_radio") }
-        fm.setOnLongClickListener {
-            Projection.choose(activity, "fm_radio") { Projection.open(activity, "fm_radio") }
-            true
-        }
-        activity.findViewById<View>(R.id.tool_rds).setOnClickListener {
-            Look.prefs(activity).edit().putBoolean(RDS, !rds()).apply()
-            show()
-        }
-        activity.findViewById<View>(R.id.tool_news).setOnClickListener {
-            search("tag=news&countrycode=" + Locale.getDefault().country)
-        }
-        activity.findViewById<View>(R.id.tool_sound).setOnClickListener {
-            try {
-                activity.startActivityForResult(Intent(AudioEffect.ACTION_DISPLAY_AUDIO_EFFECT_CONTROL_PANEL), 4)
-            } catch (e: Exception) {
-                Toast.makeText(activity, R.string.not_found, Toast.LENGTH_SHORT).show()
-            }
-        }
     }
 
     fun start() {
@@ -80,8 +56,6 @@ class RadioPage(private val activity: Activity) {
     fun stop() {
         RadioPlayer.onChange = {}
     }
-
-    private fun rds() = Look.prefs(activity).getBoolean(RDS, true)
 
     private fun current() = RadioPlayer.station ?: RadioPlayer.favorites(activity).firstOrNull()
 
@@ -111,8 +85,6 @@ class RadioPage(private val activity: Activity) {
             else -> activity.getString(R.string.live)
         })
         text(R.id.station_tags, station?.tags.orEmpty())
-        val details = if (rds()) View.VISIBLE else View.INVISIBLE
-        activity.findViewById<View>(R.id.station_tags).visibility = details
         tuner.frequency = frequency
 
         val active = state == RadioPlayer.State.PLAYING || state == RadioPlayer.State.CONNECTING
@@ -267,7 +239,6 @@ class RadioPage(private val activity: Activity) {
     }
 
     private companion object {
-        const val RDS = "radio_rds"
         val FM = Regex("(?<![\\d.,])(8[7-9]|9\\d|10[0-8])[.,]\\d(?!\\d)")
     }
 }

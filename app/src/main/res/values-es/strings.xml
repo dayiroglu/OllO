@@ -321,6 +321,14 @@
     <string name="hello_day">Buenas tardes</string>
     <string name="hello_evening">Buenas tardes</string>
     <string name="hello_night">Buenas noches</string>
+    <string name="filter_all">Todo</string>
+    <string name="filter_usb">USB</string>
+    <string name="filter_device">Interna</string>
+    <string name="songs_count">%1$s · %2$d canciones</string>
+    <string name="allow_music">Toca para permitir el acceso</string>
+    <string name="loading_songs">Buscando canciones…</string>
+    <string name="no_songs">No hay canciones</string>
+    <string name="music_playing">Sonando música</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

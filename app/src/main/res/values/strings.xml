@@ -321,6 +321,14 @@
     <string name="hello_day">Good day</string>
     <string name="hello_evening">Good evening</string>
     <string name="hello_night">Good night</string>
+    <string name="filter_all">All</string>
+    <string name="filter_usb">USB</string>
+    <string name="filter_device">Device</string>
+    <string name="songs_count">%1$s · %2$d songs</string>
+    <string name="allow_music">Tap to allow access to music</string>
+    <string name="loading_songs">Looking for songs…</string>
+    <string name="no_songs">No songs found</string>
+    <string name="music_playing">Music is playing</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

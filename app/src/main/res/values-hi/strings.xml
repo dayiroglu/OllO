@@ -321,6 +321,14 @@
     <string name="hello_day">नमस्ते</string>
     <string name="hello_evening">शुभ संध्या</string>
     <string name="hello_night">शुभ रात्रि</string>
+    <string name="filter_all">सभी</string>
+    <string name="filter_usb">USB</string>
+    <string name="filter_device">डिवाइस</string>
+    <string name="songs_count">%1$s · %2$d गाने</string>
+    <string name="allow_music">संगीत तक पहुँच के लिए टैप करें</string>
+    <string name="loading_songs">गाने खोजे जा रहे हैं…</string>
+    <string name="no_songs">कोई गाना नहीं मिला</string>
+    <string name="music_playing">संगीत चल रहा है</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>

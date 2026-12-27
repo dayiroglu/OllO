@@ -1,10 +1,13 @@
 package com.dayiroglu.ollo
 
 import android.app.Activity
+import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.media.AudioManager
 import android.media.MediaMetadata
 import android.media.session.MediaController
@@ -19,19 +22,29 @@ import android.widget.SeekBar
 import android.widget.TextView
 import java.util.Locale
 
-/** Controls whatever music app is playing. */
+/** OllO's own song list; while another music app plays, it controls that one. */
 class MusicPage(private val activity: Activity, private val recolor: () -> Unit) {
     private val audio = activity.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private val sessions = activity.getSystemService(Context.MEDIA_SESSION_SERVICE) as MediaSessionManager
     private val play = activity.findViewById<ImageButton>(R.id.music_play)
     private val title = activity.findViewById<TextView>(R.id.song_title)
     private val artist = activity.findViewById<TextView>(R.id.song_artist)
-    private val disc = activity.findViewById<DiscView>(R.id.disc)
-    private val dial = activity.findViewById<DiscView?>(R.id.dial)
+    private val dial = activity.findViewById<DiscView>(R.id.dial)
+    private val songs = activity.findViewById<ArcListView>(R.id.songs)
+    private val count = activity.findViewById<TextView>(R.id.music_count)
+    private val filters = listOf(R.id.filter_all, R.id.filter_usb, R.id.filter_device)
+        .map { activity.findViewById<TextView>(it) }
+    /** A stick was put in or taken out. */
+    private val sticks = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            play.postDelayed({ LocalPlayer.load(activity) }, 2000)
+        }
+    }
+    private var listening = false
     private val homePlay = activity.findViewById<ImageButton>(R.id.home_play)
     private val homeSong = activity.findViewById<TextView>(R.id.home_song)
     private var allowed = false
-    private var colored: android.graphics.Bitmap? = null
+    private var colored: Bitmap? = null
     private val progress = activity.findViewById<View>(R.id.progress_box)
     private val player = activity.findViewById<TextView>(R.id.player_name)
     private val time = activity.findViewById<TextView>(R.id.song_time)
@@ -63,12 +76,37 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
 
             override fun onStopTrackingTouch(bar: SeekBar) {
                 dragging = false
-                controller()?.transportControls?.seekTo(duration * bar.progress / bar.max)
+                if (LocalPlayer.last) LocalPlayer.seek(duration * bar.progress / bar.max)
+                else controller()?.transportControls?.seekTo(duration * bar.progress / bar.max)
                 play.postDelayed({ update() }, 300)
             }
         })
-        activity.findViewById<View>(R.id.music_middle).setOnClickListener { choosePlayer() }
-        activity.findViewById<View>(R.id.music_prev).setOnClickListener { key(KeyEvent.KEYCODE_MEDIA_PREVIOUS) }
+        for (id in intArrayOf(R.id.music_middle, R.id.song)) {
+            activity.findViewById<View>(id).apply {
+                setOnClickListener {
+                    // Another app's song can only be read once OllO may see it.
+                    if (allowed || LocalPlayer.last) choosePlayer() else try {
+                        activity.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+                    } catch (e: Exception) {
+                        choosePlayer()
+                    }
+                }
+                setOnLongClickListener {
+                    systemPlayer()
+                    true
+                }
+            }
+        }
+        filters.forEachIndexed { index, pill -> pill.setOnClickListener { LocalPlayer.setFilter(activity, index) } }
+        songs.onPick = {
+            val list = LocalPlayer.list(activity)
+            if (it < list.size) LocalPlayer.play(activity, list[it])
+        }
+        songs.onNote = {
+            if (!LocalPlayer.allowed(activity)) activity.requestPermissions(arrayOf(LocalPlayer.permission()), PERMISSION)
+            else LocalPlayer.load(activity)
+        }
+        activity.findViewById<View>(R.id.music_prev).setOnClickListener { skip(-1, KeyEvent.KEYCODE_MEDIA_PREVIOUS) }
         // The home buttons follow the source in use, radio or music.
         activity.findViewById<View>(R.id.home_prev).setOnClickListener { homeStep(-1, KeyEvent.KEYCODE_MEDIA_PREVIOUS) }
         activity.findViewById<View>(R.id.home_next).setOnClickListener { homeStep(1, KeyEvent.KEYCODE_MEDIA_NEXT) }
@@ -80,41 +118,65 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
             play.postDelayed({ update() }, 300)
         }
         play.setOnClickListener {
-            // With nothing to control yet, open the player the driver picked.
+            // With nothing to control yet, start the first song, else the player the driver picked.
             val chosen = chosenPlayer()
-            if (controller() == null && !audio.isMusicActive && chosen != null) launch(chosen)
+            val first = LocalPlayer.list(activity).firstOrNull()
+            if (LocalPlayer.last) LocalPlayer.toggle()
+            else if (controller() == null && !audio.isMusicActive && first != null) LocalPlayer.play(activity, first)
+            else if (controller() == null && !audio.isMusicActive && chosen != null) launch(chosen)
             else key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
+            this.play.postDelayed({ update() }, 300)
         }
-        activity.findViewById<View>(R.id.music_next).setOnClickListener { key(KeyEvent.KEYCODE_MEDIA_NEXT) }
-        activity.findViewById<View>(R.id.song).setOnClickListener {
-            if (allowed) {
-                choosePlayer()
-            } else {
-                try {
-                    activity.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
-                } catch (e: Exception) {
-                    // Some head units do not ship this settings screen.
-                }
-            }
+        activity.findViewById<View>(R.id.music_next).setOnClickListener { skip(1, KeyEvent.KEYCODE_MEDIA_NEXT) }
+    }
+
+    private fun skip(direction: Int, code: Int) {
+        if (LocalPlayer.last) LocalPlayer.step(activity, direction) else key(code)
+    }
+
+    private fun systemPlayer() {
+        try {
+            val intent = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_MUSIC)
+            activity.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            // It takes over from here.
+            LocalPlayer.leave()
+        } catch (e: Exception) {
+            choosePlayer()
         }
     }
 
     fun start() {
         play.removeCallbacks(tick)
+        LocalPlayer.onChange = { update() }
+        if (!listening) {
+            listening = true
+            activity.registerReceiver(sticks, IntentFilter().apply {
+                addAction(Intent.ACTION_MEDIA_MOUNTED)
+                addAction(Intent.ACTION_MEDIA_SCANNER_FINISHED)
+                addAction(Intent.ACTION_MEDIA_UNMOUNTED)
+                addDataScheme("file")
+            })
+        }
+        LocalPlayer.load(activity)
         tick.run()
     }
 
     fun stop() {
         play.removeCallbacks(tick)
-        disc.playing = false
-        dial?.playing = false
+        LocalPlayer.onChange = {}
+        LocalPlayer.save()
+        if (listening) {
+            listening = false
+            activity.unregisterReceiver(sticks)
+        }
+        dial.playing = false
     }
 
     private fun homeStep(direction: Int, code: Int) {
         if (RadioPlayer.on || RadioPlayer.last) {
             RadioPlayer.step(activity, direction)
             play.postDelayed({ update() }, 300)
-        } else key(code)
+        } else skip(direction, code)
     }
 
     private fun prefs() = activity.getSharedPreferences(SettingsActivity.PREFS, Context.MODE_PRIVATE)
@@ -154,6 +216,7 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
 
     private fun key(code: Int) {
         RadioPlayer.last = false
+        LocalPlayer.leave()
         Autoplay.music(activity)
         audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code))
         audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code))
@@ -163,7 +226,8 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
     private fun controller(): MediaController? = try {
         val list = sessions.getActiveSessions(ComponentName(activity, MediaAccessService::class.java))
         allowed = true
-        list.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PLAYING } ?: list.firstOrNull()
+        val others = list.filter { it.packageName != activity.packageName }
+        others.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PLAYING } ?: others.firstOrNull()
     } catch (e: SecurityException) {
         allowed = false
         null
@@ -205,7 +269,70 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         showTime(position)
     }
 
+    private fun showList() {
+        val list = LocalPlayer.list(activity)
+        val filter = LocalPlayer.filter(activity)
+        filters.forEachIndexed { index, pill ->
+            val on = index == filter
+            pill.background = Accent.shape(activity, if (on) Accent.color(activity) else activity.getColor(R.color.raised), 20f)
+            pill.setTextColor(activity.getColor(if (on) R.color.background else R.color.muted))
+        }
+        val empty = activity.getString(when {
+            !LocalPlayer.allowed(activity) -> R.string.allow_music
+            LocalPlayer.loading -> R.string.loading_songs
+            else -> R.string.no_songs
+        })
+        songs.show(list.map { it.title }, list.indexOfFirst { it.path == LocalPlayer.current?.path }, empty)
+        val place = listOf(R.string.filter_all, R.string.filter_usb, R.string.filter_device)[filter]
+        count.text = activity.getString(R.string.songs_count, activity.getString(place), list.size)
+        count.setTextColor(Accent.color(activity))
+    }
+
+    private fun showCover(art: Bitmap?) {
+        dial.art = art
+        if (art != null && art !== colored) {
+            colored = art
+            if (Accent.fromArt(activity, art)) recolor()
+        }
+    }
+
+    private fun showHome(playing: Boolean, song: String?) {
+        play.setImageResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play)
+        homePlay.setImageResource(
+            if (RadioPlayer.on || (!RadioPlayer.last && playing)) R.drawable.ic_pause else R.drawable.ic_play
+        )
+        // What the home buttons control: the radio's song or station, else the music.
+        val radio = RadioPlayer.on || RadioPlayer.last
+        val now = if (radio) RadioPlayer.title ?: RadioPlayer.station?.name else song
+        homeSong.text = now.orEmpty()
+        homeSong.visibility = if (now.isNullOrEmpty()) View.INVISIBLE else View.VISIBLE
+        dial.playing = playing
+    }
+
+    private fun showOwn(track: Track) {
+        title.text = track.title
+        artist.text = track.artist
+        showCover(LocalPlayer.cover ?: Covers.find(activity, track.title, track.artist))
+        duration = LocalPlayer.duration
+        progress.visibility = if (duration > 0) View.VISIBLE else View.INVISIBLE
+        player.text = ""
+        seek.isEnabled = true
+        if (!dragging && duration > 0) {
+            val position = LocalPlayer.position.coerceIn(0L, duration)
+            seek.progress = (position * seek.max / duration).toInt()
+            showTime(position)
+        }
+        showHome(LocalPlayer.playing, listOf(track.title, track.artist).filter { it.isNotEmpty() }.joinToString(" · "))
+    }
+
     private fun update() {
+        showList()
+        val own = LocalPlayer.current
+        if (own != null && LocalPlayer.last) {
+            // Another app that was started meanwhile takes over.
+            val other = controller()?.playbackState?.state == PlaybackState.STATE_PLAYING
+            if (!LocalPlayer.playing && other) LocalPlayer.leave() else return showOwn(own)
+        }
         val controller = controller()
         val data = controller?.metadata
         val song = data?.getString(MediaMetadata.METADATA_KEY_TITLE)
@@ -215,36 +342,21 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
             song != null -> data.getString(MediaMetadata.METADATA_KEY_ARTIST) ?: ""
             else -> activity.getString(R.string.music_sources)
         }
-        disc.art = data?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
+        showCover(data?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
             ?: data?.getBitmap(MediaMetadata.METADATA_KEY_ART)
-            ?: song?.let { Covers.find(activity, it, data.getString(MediaMetadata.METADATA_KEY_ARTIST).orEmpty()) }
-        disc.art?.let { art ->
-            if (art !== colored) {
-                colored = art
-                if (Accent.fromArt(activity, art)) recolor()
-            }
-        }
+            ?: song?.let { Covers.find(activity, it, data.getString(MediaMetadata.METADATA_KEY_ARTIST).orEmpty()) })
         showProgress(controller)
         val playing = controller?.playbackState?.state == PlaybackState.STATE_PLAYING || audio.isMusicActive
-        val icon = if (playing) R.drawable.ic_pause else R.drawable.ic_play
-        play.setImageResource(icon)
         // A music app that starts playing takes over the home buttons.
         if (!RadioPlayer.on && controller?.playbackState?.state == PlaybackState.STATE_PLAYING) {
             RadioPlayer.last = false
+            LocalPlayer.last = false
             Autoplay.music(activity)
         }
-        homePlay.setImageResource(
-            if (RadioPlayer.on || (!RadioPlayer.last && playing)) R.drawable.ic_pause else R.drawable.ic_play
-        )
-        // What the home buttons control: the radio's song or station, else the music.
-        val radio = RadioPlayer.on || RadioPlayer.last
-        val now = if (radio) RadioPlayer.title ?: RadioPlayer.station?.name
-        else song?.let { listOf(it, artist.text.toString()).filter { part -> part.isNotEmpty() }.joinToString(" · ") }
-        homeSong.text = now.orEmpty()
-        homeSong.visibility = if (now.isNullOrEmpty()) View.INVISIBLE else View.VISIBLE
-        if (disc.playing != playing) {
-            disc.playing = playing
-            dial?.playing = playing
-        }
+        showHome(playing, song?.let { listOf(it, artist.text.toString()).filter { part -> part.isNotEmpty() }.joinToString(" · ") })
+    }
+
+    companion object {
+        const val PERMISSION = 5
     }
 }

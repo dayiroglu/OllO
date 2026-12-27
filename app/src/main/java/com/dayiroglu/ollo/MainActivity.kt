@@ -261,6 +261,7 @@ class MainActivity : Activity() {
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         trip.start()
         TripService.sync(this)
+        if (requestCode == MusicPage.PERMISSION) LocalPlayer.load(this)
         if (requestCode == 2) phone.load()
     }
 

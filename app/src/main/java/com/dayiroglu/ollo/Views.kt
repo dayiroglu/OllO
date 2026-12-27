@@ -5,7 +5,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapShader
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Shader
@@ -132,20 +131,28 @@ class DiscView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     // The bars move with a pattern, not the real audio: that would need microphone permission.
     private fun drawDial(canvas: Canvas) {
         drawGrooves(canvas, 125f, 52f, 8f)
-        drawNote(canvas, Accent.mix(context, Color.parseColor("#111215"), 0.18f))
+        if (shader != null) {
+            paint.style = Paint.Style.FILL
+            paint.shader = shader
+            paint.color = Color.WHITE
+            canvas.drawCircle(151f, 151f, 89f, paint)
+            paint.shader = null
+        } else {
+            drawNote(canvas, Accent.color(context))
+        }
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = 4.5f
         paint.strokeCap = Paint.Cap.ROUND
         paint.color = Accent.color(context)
         val time = android.os.SystemClock.uptimeMillis() / 1000.0
-        for (i in 0..54) {
+        for (i in 0..71) {
             val length = if (playing) {
                 9f + 13f * abs(sin(time * 1.8 + i * 0.7) * sin(time * 0.8 + i * 0.31)).toFloat()
             } else {
                 16f + 5f * sin(i * 1.7f)
             }
             canvas.save()
-            canvas.rotate(135f + i * 5f, 151f, 151f)
+            canvas.rotate(i * 5f, 151f, 151f)
             canvas.drawLine(299f - length, 151f, 299f, 151f, paint)
             canvas.restore()
         }
@@ -153,7 +160,7 @@ class DiscView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     }
 }
 
-/** Sound wave from the accent colour to blue; it moves slowly while the radio plays. */
+/** Sound wave in the accent colour; it moves slowly while the radio plays. */
 class WaveView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     var playing = false
         set(value) {
@@ -163,9 +170,7 @@ class WaveView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
     override fun onDraw(canvas: Canvas) {
-        paint.shader = LinearGradient(
-            width * 0.15f, 0f, width * 0.85f, 0f, Accent.color(context), Color.parseColor("#2F7BF5"), Shader.TileMode.CLAMP
-        )
+        paint.color = Accent.color(context)
         val bars = 61
         val step = width / bars.toFloat()
         val time = android.os.SystemClock.uptimeMillis() / 450.0
@@ -195,31 +200,25 @@ class TunerView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         // Drawn on a 400 x 400 grid.
         canvas.scale(width / 400f, height / 400f)
         val accent = Accent.color(context)
-        val blue = Color.parseColor("#4C8DF5")
         val muted = context.getColor(R.color.muted)
 
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = 2f
         for (i in 0..45) {
             val angle = 135f + i * 6f
-            paint.color = when {
-                i % 9 != 0 -> context.getColor(R.color.dot_off)
-                angle < 270f -> accent
-                else -> blue
-            }
+            paint.color = if (i % 9 == 0) accent else context.getColor(R.color.dot_off)
             canvas.save()
             canvas.rotate(angle, 200f, 200f)
             canvas.drawLine(if (i % 9 == 0) 346f else 350f, 200f, 362f, 200f, paint)
             canvas.restore()
         }
 
-        paint.shader = LinearGradient(63f, 0f, 337f, 0f, accent, blue, Shader.TileMode.CLAMP)
+        paint.color = accent
         for ((stroke, alpha) in listOf(18f to 30, 10f to 60, 4f to 255)) {
             paint.strokeWidth = stroke
             paint.alpha = alpha
             canvas.drawCircle(200f, 200f, 137f, paint)
         }
-        paint.shader = null
         paint.alpha = 255
 
         paint.style = Paint.Style.FILL
@@ -244,9 +243,6 @@ class TunerView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         paint.color = context.getColor(R.color.text)
         paint.typeface = Typeface.DEFAULT_BOLD
         canvas.drawText(frequency ?: "--.-", 200f, 208f, paint.apply { textSize = 68f })
-        paint.textSize = 24f
-        // Above the needle only a real frequency; no placeholder dashes there.
-        frequency?.let { canvas.drawText(it, 200f, 30f, paint) }
     }
 }
 

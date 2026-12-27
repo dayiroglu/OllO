@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.dayiroglu.ollo.CircleFrame xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="987dp" android:layout_height="354dp">
     <View android:id="@+id/music_middle" android:layout_width="300dp" android:layout_height="match_parent" android:layout_gravity="center_horizontal" android:clickable="true" android:focusable="true"/>
-    <com.dayiroglu.ollo.DiscView android:layout_width="302dp" android:layout_height="302dp" android:id="@+id/disc" android:layout_gravity="start|center_vertical" android:layout_marginStart="26dp" android:tag="left"/>
+    <LinearLayout android:layout_width="330dp" android:layout_height="276dp" android:tag="list" android:orientation="vertical">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginBottom="8dp">
+            <TextView android:id="@+id/filter_all" android:layout_width="64dp" android:layout_height="26dp" android:gravity="center" android:text="@string/filter_all" android:textSize="11sp" android:textColor="@color/muted" android:includeFontPadding="false" android:clickable="true" android:focusable="true"/>
+            <TextView android:id="@+id/filter_usb" android:layout_width="64dp" android:layout_height="26dp" android:gravity="center" android:text="@string/filter_usb" android:textSize="11sp" android:textColor="@color/muted" android:includeFontPadding="false" android:clickable="true" android:focusable="true" android:layout_marginStart="8dp"/>
+            <TextView android:id="@+id/filter_device" android:layout_width="64dp" android:layout_height="26dp" android:gravity="center" android:text="@string/filter_device" android:textSize="11sp" android:textColor="@color/muted" android:includeFontPadding="false" android:clickable="true" android:focusable="true" android:layout_marginStart="8dp"/>
+        </LinearLayout>
+        <com.dayiroglu.ollo.ArcListView android:id="@+id/songs" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    </LinearLayout>
     <com.dayiroglu.ollo.DiscView android:layout_width="302dp" android:layout_height="302dp" android:id="@+id/dial" android:layout_gravity="end|center_vertical" android:layout_marginEnd="26dp" android:tag="right"/>
     <FrameLayout android:layout_width="290dp" android:layout_height="354dp" android:layout_gravity="center" android:tag="center">
-        <LinearLayout android:id="@+id/song" android:layout_width="250dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_gravity="center_horizontal" android:layout_marginTop="82dp">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="19sp" android:textColor="@color/text" android:includeFontPadding="false" android:id="@+id/song_title" android:textStyle="bold" android:gravity="center" android:maxLines="1" android:ellipsize="end"/>
+        <TextView android:id="@+id/music_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginTop="30dp" android:textSize="11sp" android:includeFontPadding="false"/>
+        <LinearLayout android:id="@+id/song" android:layout_width="250dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_gravity="center_horizontal" android:layout_marginTop="60dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="19sp" android:textColor="@color/text" android:includeFontPadding="false" android:id="@+id/song_title" android:textStyle="bold" android:gravity="center" android:maxLines="2" android:ellipsize="end"/>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/muted" android:includeFontPadding="false" android:id="@+id/song_artist" android:layout_marginTop="6dp" android:gravity="center" android:maxLines="1" android:ellipsize="end"/>
         </LinearLayout>
         <LinearLayout android:layout_width="290dp" android:layout_height="wrap_content" android:id="@+id/progress_box" android:layout_gravity="center_horizontal" android:layout_marginTop="158dp" android:gravity="center_horizontal" android:orientation="vertical" android:visibility="invisible">

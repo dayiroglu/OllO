@@ -85,6 +85,7 @@ object RadioPlayer {
 
     @Suppress("DEPRECATION")
     fun play(context: Context, target: Station) {
+        LocalPlayer.leave()
         release()
         app = context.applicationContext
         service(true)

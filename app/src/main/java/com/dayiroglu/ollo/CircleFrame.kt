@@ -21,6 +21,10 @@ class CircleFrame(context: Context, attrs: AttributeSet?) : FrameLayout(context,
         for (i in 0 until childCount) {
             val child = getChildAt(i)
             if (child.tag == "left" || child.tag == "right") child.measure(side, side)
+            if (child.tag == "list") child.measure(
+                MeasureSpec.makeMeasureSpec((measuredWidth * 0.335f).toInt(), MeasureSpec.EXACTLY),
+                MeasureSpec.makeMeasureSpec((measuredHeight * 0.78f).toInt(), MeasureSpec.EXACTLY)
+            )
         }
     }
 
@@ -41,14 +45,26 @@ class CircleFrame(context: Context, attrs: AttributeSet?) : FrameLayout(context,
             }
             child.layout(x, inset, x + size, inset + size)
         }
+        // A list takes the left end; the middle block moves between it and the circle.
+        var listEnd = 0
+        for (i in 0 until childCount) {
+            val child = getChildAt(i)
+            if (child.tag != "list") continue
+            val x = (width * 0.022f).toInt()
+            val y = (height * 0.12f).toInt()
+            child.layout(x, y, x + child.measuredWidth, y + child.measuredHeight)
+            listEnd = x + child.measuredWidth
+        }
         // The middle block shrinks to the room left between the two circles.
-        val room = width - 2 * (side + size) - 8 * resources.displayMetrics.density
+        val start = if (listEnd > 0) listEnd else side + size
+        val room = width - side - size - start - 8 * resources.displayMetrics.density
         for (i in 0 until childCount) {
             val child = getChildAt(i)
             if (child.tag != "center" || child.width == 0) continue
             val scale = min(1f, room / child.width)
             child.scaleX = scale
             child.scaleY = scale
+            child.translationX = if (listEnd > 0) (start + width - side - size) / 2f - (child.left + child.width / 2f) else 0f
         }
     }
 }

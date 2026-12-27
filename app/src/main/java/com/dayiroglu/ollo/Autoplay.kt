@@ -23,6 +23,8 @@ object Autoplay {
         }
     }
 
+    fun local(context: Context) = Look.prefs(context).edit().putString(SOURCE, "local").apply()
+
     /** Once per start of the app, not each time the home screen is rebuilt. */
     fun start(from: Context) {
         if (done) return
@@ -42,6 +44,9 @@ object Autoplay {
                     }
                 }, 3000)
             }
+            "local" -> handler.postDelayed({
+                if (!audio.isMusicActive) LocalPlayer.restore(context)
+            }, 3000)
             "music" -> handler.postDelayed({
                 if (!audio.isMusicActive) {
                     audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_PLAY))

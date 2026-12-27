@@ -11,7 +11,8 @@ class RadioService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         try {
-            Ongoing.start(this, 2, "radio", R.string.radio_playing, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+            val title = if (LocalPlayer.playing) R.string.music_playing else R.string.radio_playing
+            Ongoing.start(this, 2, "radio", title, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
         } catch (e: Exception) {
             stopSelf()
         }
