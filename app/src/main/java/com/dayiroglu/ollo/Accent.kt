@@ -105,6 +105,10 @@ object Accent {
             activity.findViewById<T>(id)?.let(action)
         }
         cluster(activity)
+        // The dock is only framed where the layout draws it as a bar.
+        on<View>(R.id.dock) {
+            if (it.background != null) it.background = shape(activity, activity.getColor(R.color.surface), 33f, accent, 1.5f)
+        }
         for (id in intArrayOf(R.id.card_maintenance, R.id.card_weather)) {
             on<View>(id) { it.background = shape(activity, activity.getColor(R.color.glass), 28f, accent, 1.5f) }
         }
