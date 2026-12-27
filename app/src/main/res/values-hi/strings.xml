@@ -268,6 +268,19 @@
     <string name="icon_small">छोटा</string>
     <string name="icon_normal">सामान्य</string>
     <string name="icon_large">बड़ा</string>
+    <string name="offline_map">ऑफ़लाइन नक्शा</string>
+    <string name="map_file">नक्शा फ़ाइल</string>
+    <string name="map_file_hint">डिवाइस या USB पर .map फ़ाइल: नक्शा बिना इंटरनेट के चलता है</string>
+    <string name="map_none">कोई नहीं</string>
+    <string name="map_download">नक्शा डाउनलोड करें</string>
+    <string name="map_download_hint">अपना देश चुनें: बिना इंटरनेट चलने वाले मुफ़्त OpenStreetMap नक्शे (mapsforge)</string>
+    <string name="map_where">नक्शे कहाँ से मिलेंगे?</string>
+    <string name="map_where_hint">देश के अनुसार मुफ़्त OpenStreetMap नक्शे</string>
+    <string name="map_browse">फ़ाइल चुनें…</string>
+    <string name="map_bad">यह नक्शा फ़ाइल नहीं खुल सकी</string>
+    <string name="map_download_failed">नक्शा डाउनलोड नहीं हो सका</string>
+    <string name="map_cancel">डाउनलोड रद्द करें?</string>
+    <string name="map_loading">सूची लोड हो रही है…</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>

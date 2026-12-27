@@ -268,6 +268,19 @@
     <string name="icon_small">Small</string>
     <string name="icon_normal">Normal</string>
     <string name="icon_large">Large</string>
+    <string name="offline_map">Offline map</string>
+    <string name="map_file">Map file</string>
+    <string name="map_file_hint">A .map file on the device or a USB stick: the map then works without internet</string>
+    <string name="map_none">None</string>
+    <string name="map_download">Download map</string>
+    <string name="map_download_hint">Pick your country: free OpenStreetMap maps (mapsforge) that work offline</string>
+    <string name="map_where">Where can I get maps?</string>
+    <string name="map_where_hint">Free OpenStreetMap maps by country</string>
+    <string name="map_browse">Choose a file…</string>
+    <string name="map_bad">This map file could not be opened</string>
+    <string name="map_download_failed">The map could not be downloaded</string>
+    <string name="map_cancel">Cancel the download?</string>
+    <string name="map_loading">Loading the list…</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

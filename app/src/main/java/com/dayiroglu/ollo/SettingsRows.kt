@@ -92,8 +92,12 @@ class SettingsRows(private val activity: Activity, private val page: LinearLayou
     }
 
     /** A row that shows a value, and an arrow if it can be tapped. */
-    fun value(title: Int, hint: Int, value: String, click: (() -> Unit)?) =
-        card(title, hint, label(if (click == null) value else "$value  ›", 14f, R.color.text).apply { setTextColor(Accent.color(activity)) }, click)
+    fun value(title: Int, hint: Int, value: String, click: (() -> Unit)?): TextView {
+        val end = label(if (click == null) value else "$value  ›", 14f, R.color.text)
+        end.setTextColor(Accent.color(activity))
+        card(title, hint, end, click)
+        return end
+    }
 
     fun toggle(title: Int, hint: Int, on: Boolean, change: (Boolean) -> Unit) {
         val switch = Switch(activity).apply {

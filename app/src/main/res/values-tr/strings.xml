@@ -268,6 +268,19 @@
     <string name="icon_small">Küçük</string>
     <string name="icon_normal">Normal</string>
     <string name="icon_large">Büyük</string>
+    <string name="offline_map">Çevrimdışı harita</string>
+    <string name="map_file">Harita dosyası</string>
+    <string name="map_file_hint">Cihazda veya USB’de bir .map dosyası: harita internetsiz çalışır</string>
+    <string name="map_none">Hiçbiri</string>
+    <string name="map_download">Harita indir</string>
+    <string name="map_download_hint">Ülkeni seç: internetsiz çalışan ücretsiz OpenStreetMap haritaları (mapsforge)</string>
+    <string name="map_where">Haritayı nereden alabilirim?</string>
+    <string name="map_where_hint">Ülkeye göre ücretsiz OpenStreetMap haritaları</string>
+    <string name="map_browse">Dosya seç…</string>
+    <string name="map_bad">Bu harita dosyası açılamadı</string>
+    <string name="map_download_failed">Harita indirilemedi</string>
+    <string name="map_cancel">İndirme iptal edilsin mi?</string>
+    <string name="map_loading">Liste yükleniyor…</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>

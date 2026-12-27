@@ -34,3 +34,9 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
 }
+
+// Offline maps (.map files); LGPL, compatible with the app's GPL.
+dependencies {
+    implementation("org.mapsforge:mapsforge-map-android:0.27.0")
+    implementation("org.mapsforge:mapsforge-themes:0.27.0")
+}

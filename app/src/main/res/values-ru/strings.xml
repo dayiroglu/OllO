@@ -268,6 +268,19 @@
     <string name="icon_small">Мелкие</string>
     <string name="icon_normal">Обычные</string>
     <string name="icon_large">Крупные</string>
+    <string name="offline_map">Офлайн-карта</string>
+    <string name="map_file">Файл карты</string>
+    <string name="map_file_hint">Файл .map на устройстве или USB: карта работает без интернета</string>
+    <string name="map_none">Нет</string>
+    <string name="map_download">Скачать карту</string>
+    <string name="map_download_hint">Выберите страну: бесплатные офлайн-карты OpenStreetMap (mapsforge)</string>
+    <string name="map_where">Где взять карты?</string>
+    <string name="map_where_hint">Бесплатные карты OpenStreetMap по странам</string>
+    <string name="map_browse">Выбрать файл…</string>
+    <string name="map_bad">Не удалось открыть файл карты</string>
+    <string name="map_download_failed">Не удалось скачать карту</string>
+    <string name="map_cancel">Отменить загрузку?</string>
+    <string name="map_loading">Загрузка списка…</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>
