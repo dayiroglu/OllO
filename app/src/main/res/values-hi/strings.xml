@@ -50,8 +50,8 @@
     <string name="oil_title">ऑयल बदलने की याद</string>
     <string name="oil_hint">समय या दूरी, जो पहले हो</string>
     <string name="every_months">कितने महीने में</string>
-    <string name="every_km">कितने किमी में (वैकल्पिक)</string>
-    <string name="km_left">बाकी किमी</string>
+    <string name="every_km">कितने %s में (वैकल्पिक)</string>
+    <string name="km_left">बाकी %s</string>
     <string name="projection">Android Auto / CarPlay</string>
     <string name="projection_hint">डॉक का ऊपरी बटन यह ऐप खोलता है</string>
     <string name="choose_app">ऐप चुनें</string>
@@ -101,7 +101,7 @@
     <string name="since_fill">पिछली रीफ़िल के बाद</string>
     <string name="fill_title">ईंधन भरना जोड़ें</string>
     <string name="fill_litres">लीटर</string>
-    <string name="fill_odometer">ओडोमीटर (किमी)</string>
+    <string name="fill_odometer">ओडोमीटर (%s)</string>
     <string name="tank_size">टंकी लीटर (रेंज हेतु)</string>
     <string name="fill_missing">लीटर और km भरें</string>
     <string name="news">समाचार</string>
@@ -281,6 +281,26 @@
     <string name="map_download_failed">नक्शा डाउनलोड नहीं हो सका</string>
     <string name="map_cancel">डाउनलोड रद्द करें?</string>
     <string name="map_loading">सूची लोड हो रही है…</string>
+    <string name="tab_vehicle">वाहन</string>
+    <string name="section_info">जानकारी</string>
+    <string name="section_units">इकाइयाँ</string>
+    <string name="your_name">आपका नाम</string>
+    <string name="your_name_hint">होम स्क्रीन के अभिवादन में दिखता है</string>
+    <string name="car_name">कार का नाम</string>
+    <string name="car_tag">लेबल</string>
+    <string name="car_tag_hint">ट्रिम या नंबर प्लेट। छिपाने के लिए खाली छोड़ें</string>
+    <string name="unit_speed">गति</string>
+    <string name="unit_speed_hint">स्वचालित: अमेरिका और ब्रिटेन में mph</string>
+    <string name="unit_care">रखरखाव</string>
+    <string name="unit_care_hint">आपके डैशबोर्ड की इकाई, तेल और सर्विस के लिए</string>
+    <string name="same_as_speed">गति जैसी</string>
+    <string name="speed_fix">स्पीडोमीटर सुधार</string>
+    <string name="speed_fix_hint">डैशबोर्ड से मिलाने के लिए GPS गति में जोड़ें या घटाएँ</string>
+    <string name="speed_warn">गति चेतावनी</string>
+    <string name="speed_warn_hint">इस गति पर OllO स्क्रीन पर लाल चेतावनी</string>
+    <string name="warn_off">बंद</string>
+    <string name="greeting">नमस्ते, %s</string>
+    <string name="speed_over">गति चेतावनी: %s</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>

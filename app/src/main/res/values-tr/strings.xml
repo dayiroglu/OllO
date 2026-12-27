@@ -50,8 +50,8 @@
     <string name="oil_title">Yağ değişimi hatırlatıcısı</string>
     <string name="oil_hint">Süre veya km, hangisi önce gelirse uyarır</string>
     <string name="every_months">Kaç ayda bir</string>
-    <string name="every_km">Kaç km’de bir (isteğe bağlı)</string>
-    <string name="km_left">Kalan km</string>
+    <string name="every_km">Kaç %s’de bir (isteğe bağlı)</string>
+    <string name="km_left">Kalan %s</string>
     <string name="projection">Android Auto / CarPlay</string>
     <string name="projection_hint">Dock’taki üst düğmenin açtığı uygulama</string>
     <string name="choose_app">Uygulama seç</string>
@@ -101,7 +101,7 @@
     <string name="since_fill">son dolumdan bu yana</string>
     <string name="fill_title">Dolum ekle</string>
     <string name="fill_litres">Litre</string>
-    <string name="fill_odometer">Kilometre</string>
+    <string name="fill_odometer">Kilometre (%s)</string>
     <string name="tank_size">Depo hacmi, litre (menzil için)</string>
     <string name="fill_missing">Litre ve km girin</string>
     <string name="news">Haber</string>
@@ -281,6 +281,26 @@
     <string name="map_download_failed">Harita indirilemedi</string>
     <string name="map_cancel">İndirme iptal edilsin mi?</string>
     <string name="map_loading">Liste yükleniyor…</string>
+    <string name="tab_vehicle">Araç</string>
+    <string name="section_info">Bilgiler</string>
+    <string name="section_units">Birimler</string>
+    <string name="your_name">Adınız</string>
+    <string name="your_name_hint">Ana ekrandaki karşılamada görünür</string>
+    <string name="car_name">Araç adı</string>
+    <string name="car_tag">Etiket</string>
+    <string name="car_tag_hint">Donanım veya plaka. Gizlemek için boş bırakın</string>
+    <string name="unit_speed">Hız</string>
+    <string name="unit_speed_hint">Otomatik: ABD ve Birleşik Krallık’ta mph</string>
+    <string name="unit_care">Bakımlar</string>
+    <string name="unit_care_hint">Göstergenizin birimi, yağ ve bakımlar için</string>
+    <string name="same_as_speed">Hızla aynı</string>
+    <string name="speed_fix">Hız göstergesi düzeltmesi</string>
+    <string name="speed_fix_hint">GPS hızına ekleme veya çıkarma yaparak göstergeyle eşler</string>
+    <string name="speed_warn">Hız uyarısı</string>
+    <string name="speed_warn_hint">Bu hıza ulaşınca OllO ekranında kırmızı uyarı</string>
+    <string name="warn_off">Kapalı</string>
+    <string name="greeting">Merhaba, %s</string>
+    <string name="speed_over">Hız uyarısı: %s</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>

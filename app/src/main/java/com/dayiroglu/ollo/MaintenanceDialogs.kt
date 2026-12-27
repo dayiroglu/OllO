@@ -100,6 +100,8 @@ object MaintenanceDialogs {
         val everyKm = form.findViewById<EditText>(R.id.every_km)
         val kmLeft = form.findViewById<EditText>(R.id.km_left)
         val dateButton = form.findViewById<TextView>(R.id.date)
+        form.findViewById<TextView>(R.id.every_km_label).text = activity.getString(R.string.every_km, Units.care(activity))
+        form.findViewById<TextView>(R.id.km_left_label).text = activity.getString(R.string.km_left, Units.care(activity))
 
         months.setText((old?.months ?: defaultMonths(type)).toString())
         old?.periodKm?.takeIf { it > 0 }?.let { everyKm.setText(it.toString()) }

@@ -13,7 +13,17 @@ class TripComputer(
     private val label: TextView
 ) {
     var onFix: (Location) -> Unit = {}
-    private val signalLost = Runnable { gauge.speed = null }
+    /** Called with the speed while it is at or over the warning limit, else with null. */
+    var onSpeeding: (Int?) -> Unit = {}
+    private val signalLost = Runnable { speed(null) }
+
+    private fun speed(value: Int?) {
+        gauge.speed = value
+        val limit = Units.limit(context)
+        val over = value?.takeIf { limit > 0 && it >= limit }
+        gauge.warning = over != null
+        onSpeeding(over)
+    }
 
     fun hasPermission() = Tracker.allowed(context)
 
@@ -27,18 +37,19 @@ class TripComputer(
         Tracker.onUpdate = null
         if (!TripService.running) Tracker.stop()
         gauge.removeCallbacks(signalLost)
-        gauge.speed = null
+        speed(null)
     }
 
     private fun update(location: Location?) {
         gauge.removeCallbacks(signalLost)
         if (location == null) {
-            gauge.speed = null
+            speed(null)
             return
         }
         onFix(location)
-        val speed = if (location.hasSpeed()) location.speed else 0f
-        gauge.speed = if (speed > 1.2f) (speed * 3.6f).roundToInt() else 0
+        val raw = if (location.hasSpeed()) location.speed else 0f
+        val shown = (Units.trip(context, raw * 3.6f).roundToInt() + Units.offset(context)).coerceAtLeast(0)
+        speed(if (raw > 1.2f) shown else 0)
         gauge.postDelayed(signalLost, 5000)
         show()
     }
@@ -48,8 +59,8 @@ class TripComputer(
         val store = Tracker.store(context)
         val minutes = store.getLong("millis", 0L) / 60_000
         label.text = String.format(
-            Locale.getDefault(), "%.1f km · %d:%02d",
-            store.getFloat("meters", 0f) / 1000, minutes / 60, minutes % 60
+            Locale.getDefault(), "%.1f %s · %d:%02d",
+            Units.trip(context, store.getFloat("meters", 0f) / 1000), Units.distance(context), minutes / 60, minutes % 60
         )
     }
 }

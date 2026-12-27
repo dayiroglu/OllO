@@ -60,7 +60,7 @@ data class Maintenance(
         val days = daysLeft
         val km = kmLeft(context)
         if (km != null && km < 0) return context.getString(R.string.overdue)
-        if (kmFirst(context)) return "$km km"
+        if (kmFirst(context)) return "$km ${Units.care(context)}"
         return when {
             days < 0 -> context.getString(R.string.overdue)
             days < 45 -> context.getString(R.string.days, days)

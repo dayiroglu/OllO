@@ -146,7 +146,7 @@ class SettingsRows(private val activity: Activity, private val page: LinearLayou
     }
 
     /** A row with a small switch between a few words at its end. */
-    fun segmented(title: Int, options: List<String>, selected: Int, pick: (Int) -> Unit) {
+    fun segmented(title: Int, options: List<String>, selected: Int, hint: Int = 0, pick: (Int) -> Unit) {
         val bar = LinearLayout(activity).apply {
             setBackgroundResource(R.drawable.tab_bar)
             setPadding(dp(3), dp(3), dp(3), dp(3))
@@ -154,13 +154,15 @@ class SettingsRows(private val activity: Activity, private val page: LinearLayou
         options.forEachIndexed { index, option ->
             val item = label(option, 14f, R.color.text).apply {
                 gravity = Gravity.CENTER
+                minWidth = dp(48)
+                setPadding(dp(10), 0, dp(10), 0)
                 background = tab(activity)
                 isSelected = index == selected
                 setOnClickListener { pick(index) }
             }
-            bar.addView(item, LinearLayout.LayoutParams(dp(48), dp(36)))
+            bar.addView(item, LinearLayout.LayoutParams(-2, dp(36)))
         }
-        card(title, 0, bar, null)
+        card(title, hint, bar, null)
     }
 
     /** Round colour samples; the last one stands for the album art. */

@@ -32,10 +32,11 @@ object Accent {
 
     /** Set while a warning turns the cockpit border red. */
     var alarm = false
+    var speeding = false
 
     fun cluster(activity: Activity) {
         val portrait = activity.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
-        val stroke = if (alarm) LOW_RED else color(activity)
+        val stroke = if (alarm || speeding) LOW_RED else color(activity)
         activity.findViewById<View>(R.id.cluster)?.background =
             shape(activity, activity.getColor(R.color.surface), if (portrait) 180f else 999f, stroke, 2f)
     }

@@ -50,8 +50,8 @@
     <string name="oil_title">Oil change reminder</string>
     <string name="oil_hint">Warns by time or distance, whichever comes first</string>
     <string name="every_months">Interval in months</string>
-    <string name="every_km">Interval in km (optional)</string>
-    <string name="km_left">Km left until due</string>
+    <string name="every_km">Interval in %s (optional)</string>
+    <string name="km_left">%s left until due</string>
     <string name="projection">Android Auto / CarPlay</string>
     <string name="projection_hint">App opened by the top dock button</string>
     <string name="choose_app">Choose app</string>
@@ -101,7 +101,7 @@
     <string name="since_fill">since the last fill</string>
     <string name="fill_title">Add fill</string>
     <string name="fill_litres">Litres</string>
-    <string name="fill_odometer">Odometer (km)</string>
+    <string name="fill_odometer">Odometer (%s)</string>
     <string name="tank_size">Tank size in litres (for range)</string>
     <string name="fill_missing">Enter litres and km</string>
     <string name="news">News</string>
@@ -281,6 +281,26 @@
     <string name="map_download_failed">The map could not be downloaded</string>
     <string name="map_cancel">Cancel the download?</string>
     <string name="map_loading">Loading the list…</string>
+    <string name="tab_vehicle">Vehicle</string>
+    <string name="section_info">Details</string>
+    <string name="section_units">Units</string>
+    <string name="your_name">Your name</string>
+    <string name="your_name_hint">Shown in the greeting on the home screen</string>
+    <string name="car_name">Car name</string>
+    <string name="car_tag">Label</string>
+    <string name="car_tag_hint">Trim or plate. Leave empty to hide</string>
+    <string name="unit_speed">Speed</string>
+    <string name="unit_speed_hint">Automatic: mph in the US and United Kingdom</string>
+    <string name="unit_care">Upkeep</string>
+    <string name="unit_care_hint">The unit of your dashboard, for oil and maintenance</string>
+    <string name="same_as_speed">Same as speed</string>
+    <string name="speed_fix">Speedometer correction</string>
+    <string name="speed_fix_hint">Adds to or takes from the GPS speed to match your dashboard</string>
+    <string name="speed_warn">Speed warning</string>
+    <string name="speed_warn_hint">A red warning on the OllO screen from this speed on</string>
+    <string name="warn_off">Off</string>
+    <string name="greeting">Hello, %s</string>
+    <string name="speed_over">Speed warning: %s</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

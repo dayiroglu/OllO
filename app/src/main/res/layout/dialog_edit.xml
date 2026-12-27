@@ -6,9 +6,9 @@
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/muted" android:text="@string/every_months" android:layout_marginTop="8dp"/>
     <EditText android:id="@+id/months" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="7" android:importantForAutofill="no" />
     <LinearLayout android:id="@+id/km_fields" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/muted" android:text="@string/every_km" android:layout_marginTop="8dp"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/muted" android:id="@+id/every_km_label" android:layout_marginTop="8dp"/>
     <EditText android:id="@+id/every_km" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="7" android:importantForAutofill="no" />
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/muted" android:text="@string/km_left" android:layout_marginTop="8dp"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/muted" android:id="@+id/km_left_label" android:layout_marginTop="8dp"/>
     <EditText android:id="@+id/km_left" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="7" android:importantForAutofill="no" />
     </LinearLayout>
   </LinearLayout>

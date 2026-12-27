@@ -14,6 +14,10 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.MotionEvent
 import android.view.View
+import android.widget.TextView
+import android.widget.LinearLayout
+import android.widget.FrameLayout
+import android.view.Gravity
 import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
@@ -112,6 +116,8 @@ class MainActivity : Activity() {
         }
         trip = TripComputer(this, findViewById(R.id.gauge), findViewById(R.id.trip))
         trip.onFix = { map.move(it) }
+        trip.onSpeeding = { warnSpeed(it) }
+        showNames()
         if (!trip.hasPermission()) {
             requestPermissions(
                 arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 1
@@ -152,6 +158,52 @@ class MainActivity : Activity() {
         findViewById<View>(R.id.btn_wifi).visibility = icons
         findViewById<View>(R.id.btn_bluetooth).visibility = icons
         Accent.paint(this)
+    }
+
+    /** The greeting and the car above the date of the home page. */
+    private fun showNames() {
+        val column = findViewById<View>(R.id.sunrise).parent.parent as LinearLayout
+        fun add(index: Int, value: String, size: Float, color: Int) = column.addView(TextView(this).apply {
+            text = value
+            textSize = size
+            maxLines = 1
+            includeFontPadding = false
+            setTextColor(getColor(color))
+            setPadding(0, 0, 0, (6 * resources.displayMetrics.density).toInt())
+        }, index, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+        var index = 0
+        val driver = Units.text(this, Units.DRIVER)
+        if (driver.isNotEmpty()) add(index++, getString(R.string.greeting, driver), 15f, R.color.text)
+        val car = listOf(Units.text(this, Units.CAR), Units.text(this, Units.TAG)).filter { it.isNotEmpty() }
+        if (car.isNotEmpty()) add(index, car.joinToString("  ·  "), 11f, R.color.muted)
+    }
+
+    private var speedBanner: TextView? = null
+
+    /** A red notice over every page and a red cockpit border while over the limit. */
+    private fun warnSpeed(speed: Int?) {
+        if (speed == null) {
+            speedBanner?.visibility = View.GONE
+        } else {
+            val banner = speedBanner ?: TextView(this).apply {
+                val dp = resources.displayMetrics.density
+                textSize = 18f
+                setTextColor(-1)
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+                background = Accent.shape(this@MainActivity, LOW_RED, 30f)
+                setPadding((22 * dp).toInt(), (8 * dp).toInt(), (22 * dp).toInt(), (8 * dp).toInt())
+                val place = FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.CENTER_HORIZONTAL)
+                place.topMargin = (12 * dp).toInt()
+                addContentView(this, place)
+                speedBanner = this
+            }
+            banner.text = getString(R.string.speed_over, Units.speed(this, speed.toString()))
+            banner.visibility = View.VISIBLE
+        }
+        if (Accent.speeding != (speed != null)) {
+            Accent.speeding = speed != null
+            Accent.cluster(this)
+        }
     }
 
     private fun showMaintenance() =

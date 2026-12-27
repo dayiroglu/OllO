@@ -64,14 +64,16 @@ class FuelPage(private val activity: Activity) {
         }))
         // Instant consumption needs data from the engine, which a launcher cannot read.
         text(R.id.instant_value, "-- L/100 km")
-        text(R.id.page_range, range?.let { "$it km" } ?: "-- km")
-        text(R.id.fuel_range, range?.let { "$it km" } ?: "--")
-        text(R.id.since_value, since?.let { "${it.roundToInt()} km" } ?: "— km")
+        val unit = Units.distance(activity)
+        val reach = range?.let { "${Units.trip(activity, it.toFloat()).roundToInt()} $unit" }
+        text(R.id.page_range, reach ?: "-- $unit")
+        text(R.id.fuel_range, reach ?: "--")
+        text(R.id.since_value, since?.let { "${Units.trip(activity, it).roundToInt()} $unit" } ?: "— $unit")
         val minutes = (millis / 60_000).coerceAtLeast(0)
         text(R.id.since_time, activity.getString(R.string.duration_value,
             String.format(Locale.US, "%02d:%02d", minutes / 60, minutes % 60)))
-        val speed = if (since != null && millis >= 60_000) (since / (millis / 3_600_000f)).roundToInt().toString() else "--"
-        text(R.id.avg_speed, activity.getString(R.string.speed_value, speed))
+        val speed = if (since != null && millis >= 60_000) Units.trip(activity, since / (millis / 3_600_000f)).roundToInt().toString() else "--"
+        text(R.id.avg_speed, Units.speed(activity, speed))
         text(R.id.fuel_percent, level?.let { "%" + (it * 100).roundToInt() } ?: "--")
         text(R.id.fuel_level_label, activity.getString(if (low) R.string.fuel_low else R.string.fuel_level))
         text(R.id.tank_value, (left?.let { "${it.roundToInt()} L" } ?: "--") + " / ${tank.roundToInt()} L")
@@ -137,6 +139,7 @@ class FuelPage(private val activity: Activity) {
         val litres = dialog.findViewById<EditText>(R.id.fill_litres)
         val price = dialog.findViewById<EditText>(R.id.fill_price)
         val odometer = dialog.findViewById<EditText>(R.id.fill_km)
+        odometer.hint = activity.getString(R.string.fill_odometer, Units.care(activity))
         Car.odometer(activity)?.let { odometer.setText(it.toString()) }
         dialog.findViewById<View>(R.id.cancel).setOnClickListener { dialog.dismiss() }
         dialog.findViewById<View>(R.id.save).apply {
@@ -164,7 +167,8 @@ class FuelPage(private val activity: Activity) {
         val pending = store.getFloat("pending", 0f) + litres
         val edit = store.edit()
         if (full) {
-            val driven = km - previous
+            // Consumption stays in litres per 100 km whatever the odometer shows.
+            val driven = (km - previous) * if (Units.careMiles(activity)) Units.MILE else 1f
             if (previous > 0 && driven > 0) edit.putFloat("consumption", pending * 100 / driven)
             edit.putInt("full_km", km).putFloat("pending", 0f).putFloat("after", tank)
         } else {

@@ -171,7 +171,7 @@ object Weather {
         text(R.id.big_condition, activity.getString(condition(code)))
         text(R.id.big_details, activity.getString(R.string.feels) + " " + degrees(activity, current.getDouble("apparent_temperature")) +
             " · " + activity.getString(R.string.humidity) + " " + current.getInt("relative_humidity_2m") + "% · " +
-            activity.getString(R.string.wind) + " " + current.getDouble("wind_speed_10m").roundToInt() + " km/h")
+            activity.getString(R.string.wind) + " " + Units.speed(activity, Units.trip(activity, current.getDouble("wind_speed_10m").toFloat()).roundToInt().toString()))
 
         val inflater = LayoutInflater.from(activity)
         val hourly = data.getJSONObject("hourly")

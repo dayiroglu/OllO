@@ -50,8 +50,8 @@
     <string name="oil_title">Напоминание о замене масла</string>
     <string name="oil_hint">По времени или пробегу, что наступит раньше</string>
     <string name="every_months">Интервал в месяцах</string>
-    <string name="every_km">Интервал в км (необязательно)</string>
-    <string name="km_left">Осталось км</string>
+    <string name="every_km">Интервал в %s (необязательно)</string>
+    <string name="km_left">Осталось %s</string>
     <string name="projection">Android Auto / CarPlay</string>
     <string name="projection_hint">Приложение для верхней кнопки панели</string>
     <string name="choose_app">Выбрать приложение</string>
@@ -101,7 +101,7 @@
     <string name="since_fill">с последней заправки</string>
     <string name="fill_title">Добавить заправку</string>
     <string name="fill_litres">Литры</string>
-    <string name="fill_odometer">Пробег (км)</string>
+    <string name="fill_odometer">Пробег (%s)</string>
     <string name="tank_size">Объём бака, л (запас хода)</string>
     <string name="fill_missing">Введите литры и км</string>
     <string name="news">Новости</string>
@@ -281,6 +281,26 @@
     <string name="map_download_failed">Не удалось скачать карту</string>
     <string name="map_cancel">Отменить загрузку?</string>
     <string name="map_loading">Загрузка списка…</string>
+    <string name="tab_vehicle">Автомобиль</string>
+    <string name="section_info">Сведения</string>
+    <string name="section_units">Единицы</string>
+    <string name="your_name">Ваше имя</string>
+    <string name="your_name_hint">Показывается в приветствии на главном экране</string>
+    <string name="car_name">Название авто</string>
+    <string name="car_tag">Метка</string>
+    <string name="car_tag_hint">Комплектация или номер. Оставьте пустым, чтобы скрыть</string>
+    <string name="unit_speed">Скорость</string>
+    <string name="unit_speed_hint">Авто: mph в США и Великобритании</string>
+    <string name="unit_care">Обслуживание</string>
+    <string name="unit_care_hint">Единицы вашей приборной панели, для масла и ТО</string>
+    <string name="same_as_speed">Как скорость</string>
+    <string name="speed_fix">Поправка спидометра</string>
+    <string name="speed_fix_hint">Прибавляет или вычитает из скорости GPS, чтобы совпадало с панелью</string>
+    <string name="speed_warn">Предупреждение о скорости</string>
+    <string name="speed_warn_hint">Красное предупреждение на экране OllO с этой скорости</string>
+    <string name="warn_off">Выкл.</string>
+    <string name="greeting">Привет, %s</string>
+    <string name="speed_over">Превышение: %s</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>

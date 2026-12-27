@@ -31,7 +31,7 @@ object Car {
         prefs(context).edit().putLong("total_mm", travelled(context) + (metres * 1000).toLong()).apply()
         val current = prefs(context).getLong("odometer_mm", -1L)
         if (current >= 0) {
-            prefs(context).edit().putLong("odometer_mm", current + (metres * 1000).toLong()).apply()
+            prefs(context).edit().putLong("odometer_mm", current + (metres * 1000 / if (Units.careMiles(context)) Units.MILE else 1f).toLong()).apply()
         }
     }
 }

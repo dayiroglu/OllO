@@ -27,8 +27,8 @@ class SettingsActivity : Activity() {
         R.id.tab_look to R.id.page_look,
         R.id.tab_dock to R.id.page_dock,
         R.id.tab_music to R.id.page_drive,
+        R.id.tab_vehicle to R.id.page_vehicle,
         R.id.tab_care to R.id.page_care,
-        R.id.tab_system to R.id.page_system,
         R.id.tab_about to R.id.page_about
     )
 
@@ -83,7 +83,7 @@ class SettingsActivity : Activity() {
         findViewById<View>(R.id.dock_bottom).isSelected = bottom
 
         findViewById<TextView>(R.id.odometer_value).text =
-            Car.odometer(this)?.let { "$it km" } ?: getString(R.string.not_set)
+            Car.odometer(this)?.let { "$it ${Units.care(this)}" } ?: getString(R.string.not_set)
         findViewById<TextView>(R.id.projection_value).text =
             Projection.label(this) ?: getString(R.string.not_set)
 
@@ -97,7 +97,7 @@ class SettingsActivity : Activity() {
         showMusic()
         showWeather()
         showMap()
-        showSystem()
+        showVehicle()
         showAbout()
     }
 
@@ -185,8 +185,56 @@ class SettingsActivity : Activity() {
         findViewById<TextView>(R.id.add).setTextColor(accent)
     }
 
-    private fun showSystem() {
-        val rows = rows(R.id.page_background)
+    private fun showVehicle() {
+        val rows = rows(R.id.page_vehicle)
+        fun put(key: String, value: Int) {
+            prefs.edit().putInt(key, value).apply()
+            refresh()
+        }
+        fun name(title: Int, hint: Int, key: String) {
+            val current = Units.text(this, key)
+            rows.value(title, hint, current) {
+                val input = android.widget.EditText(this).apply {
+                    isSingleLine = true
+                    filters = arrayOf(android.text.InputFilter.LengthFilter(24))
+                    setText(current)
+                }
+                AlertDialog.Builder(this)
+                    .setTitle(title)
+                    .setView(input)
+                    .setPositiveButton(R.string.save) { _, _ ->
+                        prefs.edit().putString(key, input.text.toString().trim()).apply()
+                        refresh()
+                    }
+                    .setNegativeButton(R.string.cancel, null)
+                    .show()
+            }
+        }
+        rows.heading(R.string.section_info)
+        rows.startGroup()
+        name(R.string.your_name, R.string.your_name_hint, Units.DRIVER)
+        name(R.string.car_name, 0, Units.CAR)
+        name(R.string.car_tag, R.string.car_tag_hint, Units.TAG)
+        rows.endGroup()
+
+        rows.heading(R.string.section_units)
+        rows.startGroup()
+        rows.segmented(R.string.unit_speed, listOf(getString(R.string.auto), "km/h", "mph"),
+            prefs.getInt(Units.SPEED, 0), R.string.unit_speed_hint) { put(Units.SPEED, it) }
+        rows.segmented(R.string.unit_care, listOf(getString(R.string.same_as_speed), "km", "mi"),
+            prefs.getInt(Units.CARE, 0), R.string.unit_care_hint) { put(Units.CARE, it) }
+        fun signed(value: Int) = if (value == 0) getString(R.string.map_none) else if (value > 0) "+$value" else "$value"
+        val offsets = (-10..10).toList()
+        rows.value(R.string.speed_fix, R.string.speed_fix_hint, signed(Units.offset(this))) {
+            ListDialog.show(this, R.string.speed_fix, offsets.map { signed(it) }) { put(Units.OFFSET, offsets[it]) }
+        }
+        val limits = listOf(0) + (30..180 step 10)
+        fun limit(value: Int) = if (value == 0) getString(R.string.warn_off) else Units.speed(this, "$value")
+        rows.value(R.string.speed_warn, R.string.speed_warn_hint, limit(Units.limit(this))) {
+            ListDialog.show(this, R.string.speed_warn, limits.map { limit(it) }) { put(Units.LIMIT, limits[it]) }
+        }
+        rows.endGroup()
+
         rows.toggle(R.string.background_km, R.string.background_km_hint, prefs.getBoolean(TripService.KEY, true)) {
             prefs.edit().putBoolean(TripService.KEY, it).apply()
             TripService.sync(this)
@@ -194,7 +242,7 @@ class SettingsActivity : Activity() {
     }
 
     private fun showAbout() {
-        val rows = rows(R.id.page_about)
+        val rows = rows(R.id.page_about_rows)
         val project = "https://github.com/dayiroglu/OllO"
         rows.startGroup()
         rows.header(R.drawable.ic_launcher, R.string.app_name, R.string.app_tagline)

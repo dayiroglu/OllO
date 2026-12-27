@@ -50,8 +50,8 @@
     <string name="oil_title">Aviso de cambio de aceite</string>
     <string name="oil_hint">Avisa por tiempo o distancia, lo que llegue antes</string>
     <string name="every_months">Intervalo en meses</string>
-    <string name="every_km">Intervalo en km (opcional)</string>
-    <string name="km_left">Km restantes</string>
+    <string name="every_km">Intervalo en %s (opcional)</string>
+    <string name="km_left">%s restantes</string>
     <string name="projection">Android Auto / CarPlay</string>
     <string name="projection_hint">Aplicación que abre el botón superior</string>
     <string name="choose_app">Elegir aplicación</string>
@@ -101,7 +101,7 @@
     <string name="since_fill">desde el último repostaje</string>
     <string name="fill_title">Añadir repostaje</string>
     <string name="fill_litres">Litros</string>
-    <string name="fill_odometer">Kilometraje</string>
+    <string name="fill_odometer">Kilometraje (%s)</string>
     <string name="tank_size">Depósito en litros (autonomía)</string>
     <string name="fill_missing">Introduce litros y km</string>
     <string name="news">Noticias</string>
@@ -281,6 +281,26 @@
     <string name="map_download_failed">No se pudo descargar el mapa</string>
     <string name="map_cancel">¿Cancelar la descarga?</string>
     <string name="map_loading">Cargando la lista…</string>
+    <string name="tab_vehicle">Vehículo</string>
+    <string name="section_info">Datos</string>
+    <string name="section_units">Unidades</string>
+    <string name="your_name">Tu nombre</string>
+    <string name="your_name_hint">Aparece en el saludo de la pantalla principal</string>
+    <string name="car_name">Nombre del coche</string>
+    <string name="car_tag">Etiqueta</string>
+    <string name="car_tag_hint">Acabado o matrícula. Déjalo vacío para ocultarlo</string>
+    <string name="unit_speed">Velocidad</string>
+    <string name="unit_speed_hint">Automático: mph en EE. UU. y Reino Unido</string>
+    <string name="unit_care">Mantenimiento</string>
+    <string name="unit_care_hint">La unidad de tu cuadro, para aceite y revisiones</string>
+    <string name="same_as_speed">Igual que velocidad</string>
+    <string name="speed_fix">Corrección del velocímetro</string>
+    <string name="speed_fix_hint">Suma o resta a la velocidad GPS para igualar tu cuadro</string>
+    <string name="speed_warn">Aviso de velocidad</string>
+    <string name="speed_warn_hint">Aviso rojo en la pantalla de OllO a partir de esta velocidad</string>
+    <string name="warn_off">Desactivado</string>
+    <string name="greeting">Hola, %s</string>
+    <string name="speed_over">Aviso de velocidad: %s</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

@@ -8,8 +8,14 @@ import android.util.AttributeSet
 import android.view.View
 
 class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
-    /** Speed in km/h, or null while unknown. */
+    /** Speed in the chosen unit, or null while unknown. */
     var speed: Int? = null
+        set(value) {
+            field = value
+            invalidate()
+        }
+
+    var warning = false
         set(value) {
             field = value
             invalidate()
@@ -22,7 +28,7 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         canvas.scale(width / 290f, height / 290f)
         paint.style = Paint.Style.STROKE
         paint.strokeCap = Paint.Cap.ROUND
-        paint.color = context.getColor(R.color.track)
+        paint.color = if (warning) LOW_RED else context.getColor(R.color.track)
         paint.strokeWidth = 18f
         canvas.drawArc(11f, 11f, 279f, 279f, 135f, 270f, false, paint)
 
@@ -37,11 +43,11 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         }
 
         paint.style = Paint.Style.FILL
-        paint.color = context.getColor(R.color.text)
+        paint.color = if (warning) LOW_RED else context.getColor(R.color.text)
         paint.textSize = 62f
         canvas.drawText(speed?.toString() ?: "--", 145f, 158f, paint)
         paint.color = context.getColor(R.color.muted)
         paint.textSize = 24f
-        canvas.drawText("KM/H", 145f, 203f, paint)
+        canvas.drawText(if (Units.mph(context)) "MPH" else "KM/H", 145f, 203f, paint)
     }
 }
