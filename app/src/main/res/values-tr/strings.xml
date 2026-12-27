@@ -329,6 +329,12 @@
     <string name="loading_songs">Şarkılar aranıyor…</string>
     <string name="no_songs">Şarkı bulunamadı</string>
     <string name="music_playing">Müzik çalıyor</string>
+    <string name="align_right">Sağa hizala</string>
+    <string name="align_top">Yukarı hizala</string>
+    <string name="music_card">Karttaki müzik</string>
+    <string name="music_card_hint">Kokpit kartında ortaya uzun basınca da değişir</string>
+    <string name="card_records">Müzik kartı</string>
+    <string name="card_player">OllO çalar</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>

@@ -1,5 +1,6 @@
 package com.dayiroglu.ollo
 
+import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -12,6 +13,7 @@ import android.view.View
 import android.view.ViewConfiguration
 import kotlin.math.abs
 import kotlin.math.floor
+import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 /**
@@ -25,13 +27,18 @@ class ArcListView(context: Context, attrs: AttributeSet?) : View(context, attrs)
     private var note = ""
     var onPick: (Int) -> Unit = {}
     var onNote: () -> Unit = {}
-    var onHold: () -> Unit = {}
+    /** A long press, with the row it was on or -1. */
+    var onHold: (Int) -> Unit = {}
+    /** The chosen row only moves to the top once it has left the list. */
+    var follow = false
+    private var details = emptyList<String>()
+    private var moving: ValueAnimator? = null
 
     private var held = false
     private val hold = Runnable {
         held = true
         performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
-        onHold()
+        onHold(rowAt(downY))
     }
 
     private var first = 0f
@@ -43,14 +50,51 @@ class ArcListView(context: Context, attrs: AttributeSet?) : View(context, attrs)
     private val box = RectF()
     private val dp = resources.displayMetrics.density
     private val row = 40 * dp
-    private val rows get() = (height / row).toInt()
+    private val rows get() = (height / row + 0.05f).toInt()
 
-    fun show(names: List<String>, selected: Int, empty: String) {
+    private fun rowAt(y: Float): Int {
+        if (items.isEmpty()) return -1
+        val shown = floor(y / row + first - floor(first)).toInt()
+        if (items.size <= rows && shown >= items.size) return -1
+        return Math.floorMod(floor(first + y / row).toInt(), items.size)
+    }
+
+    /** Turns the list the short way round until row [index] is at the top. */
+    private fun bring(index: Int) {
+        val size = items.size
+        var way = Math.floorMod(index - first.roundToInt(), size)
+        if (way > size / 2) way -= size
+        moving?.cancel()
+        moving = ValueAnimator.ofFloat(first, first.roundToInt() + way.toFloat()).apply {
+            duration = 280
+            addUpdateListener {
+                first = it.animatedValue as Float
+                invalidate()
+            }
+            start()
+        }
+    }
+
+    fun show(names: List<String>, selected: Int, empty: String, extra: List<String> = emptyList()) {
         val moved = selected != chosen || names != items
+        val replaced = names != items
         items = names
+        details = extra
         chosen = selected
         note = empty
-        if (moved) first = selected.coerceAtLeast(0).toFloat()
+        if (moved) when {
+            !follow -> first = selected.coerceAtLeast(0).toFloat()
+            // Wait for the size before judging what can be seen.
+            height == 0 -> post { place() }
+            replaced && items.size <= rows -> first = 0f
+            else -> place()
+        }
+        invalidate()
+    }
+
+    private fun place() {
+        if (items.size <= rows) first = 0f
+        else if (chosen >= 0 && Math.floorMod(chosen - first.roundToInt(), items.size) >= rows) bring(chosen)
         invalidate()
     }
 
@@ -104,14 +148,22 @@ class ArcListView(context: Context, attrs: AttributeSet?) : View(context, attrs)
             text.textAlign = Paint.Align.CENTER
             canvas.drawText(items[index].take(1).uppercase(), box.left + 17 * dp, middle, text)
             text.textAlign = Paint.Align.LEFT
-            val line = TextUtils.ellipsize(items[index], text, box.width() - 46 * dp, TextUtils.TruncateAt.END)
+            val room = box.width() - 46 * dp
+            val line = TextUtils.ellipsize(items[index], text, room, TextUtils.TruncateAt.END)
             canvas.drawText(line, 0, line.length, box.left + 36 * dp, middle, text)
+            val extra = details.getOrNull(index).orEmpty()
+            val used = text.measureText(line, 0, line.length)
+            if (extra.isNotEmpty() && used + text.measureText(extra) <= room) {
+                text.color = context.getColor(R.color.muted)
+                canvas.drawText(extra, box.left + 36 * dp + used, middle, text)
+            }
         }
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
+                moving?.cancel()
                 downY = event.y
                 lastY = event.y
                 dragging = false
@@ -133,11 +185,8 @@ class ArcListView(context: Context, attrs: AttributeSet?) : View(context, attrs)
             MotionEvent.ACTION_CANCEL -> removeCallbacks(hold)
             MotionEvent.ACTION_UP -> if (!dragging && !held) {
                 removeCallbacks(hold)
-                if (items.isEmpty()) onNote() else {
-                    val at = floor(first + event.y / row).toInt()
-                    val shown = floor(event.y / row + first - floor(first)).toInt()
-                    if (items.size > rows || shown < items.size) onPick(Math.floorMod(at, items.size))
-                }
+                val at = rowAt(event.y)
+                if (items.isEmpty()) onNote() else if (at >= 0) onPick(at)
                 performClick()
             } else removeCallbacks(hold)
         }

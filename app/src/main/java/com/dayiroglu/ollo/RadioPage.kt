@@ -4,17 +4,11 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.res.ColorStateList
 import android.text.InputType
-import android.text.SpannableStringBuilder
-import android.text.Spanned
-import android.text.style.ForegroundColorSpan
-import android.view.LayoutInflater
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import org.json.JSONArray
@@ -22,15 +16,18 @@ import java.net.URLEncoder
 
 /** Internet radio: favourites, and search in the radio-browser.info directory. */
 class RadioPage(private val activity: Activity) {
-    private val list = activity.findViewById<LinearLayout>(R.id.stations)
+    private val list = activity.findViewById<ArcListView>(R.id.stations)
     private val name = activity.findViewById<TextView>(R.id.station)
     private val play = activity.findViewById<ImageButton>(R.id.radio_play)
     private val wave = activity.findViewById<WaveView>(R.id.wave)
     private val tuner = activity.findViewById<TunerView>(R.id.tuner)
-    private val scroll = activity.findViewById<ScrollView>(R.id.station_scroll)
-    private var shown: String? = null
 
     init {
+        list.follow = true
+        list.onPick = { index ->
+            RadioPlayer.favorites(activity).getOrNull(index)?.let { RadioPlayer.play(activity, it) }
+        }
+        list.onHold = { index -> RadioPlayer.favorites(activity).getOrNull(index)?.let { menu(it) } }
         activity.findViewById<View>(R.id.add_radio).setOnClickListener { askName() }
         activity.findViewById<View>(R.id.radio_prev).setOnClickListener { step(-1) }
         activity.findViewById<View>(R.id.radio_next).setOnClickListener { step(1) }
@@ -92,44 +89,11 @@ class RadioPage(private val activity: Activity) {
         wave.playing = state == RadioPlayer.State.PLAYING
         wave.invalidate()
 
-        list.removeAllViews()
-        RadioPlayer.favorites(activity).forEach { favorite ->
-            val row = LayoutInflater.from(activity).inflate(R.layout.row_station, list, false)
-            val selected = favorite.url == station?.url
-            val letter = row.findViewById<TextView>(R.id.letter)
-            letter.text = favorite.name.take(1).uppercase()
-            if (selected) letter.background = Accent.shape(activity, accent, 99f)
-            val label = SpannableStringBuilder(favorite.name)
-            frequency(favorite)?.let {
-                val from = label.length
-                label.append("  •  $it MHz")
-                label.setSpan(ForegroundColorSpan(activity.getColor(R.color.muted)), from, label.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            }
-            row.findViewById<TextView>(R.id.name).text = label
-            row.background = Accent.row(activity)
-            row.isSelected = selected
-            row.setOnClickListener { RadioPlayer.play(activity, favorite) }
-            row.setOnLongClickListener {
-                menu(favorite)
-                true
-            }
-            list.addView(row)
-        }
-        if (station?.url != shown) {
-            shown = station?.url
-            reveal()
-        }
-    }
-
-    /** A station that moved past the edge of the list comes to the top of it. */
-    private fun reveal() {
-        list.post {
-            val row = (0 until list.childCount).map { list.getChildAt(it) }.firstOrNull { it.isSelected } ?: return@post
-            if (row.top >= scroll.scrollY && row.bottom <= scroll.scrollY + scroll.height) return@post
-            // Room below the last rows, so any of them can reach the top.
-            list.setPadding(0, 0, 0, (scroll.height - row.height).coerceAtLeast(0))
-            list.post { scroll.smoothScrollTo(0, row.top) }
-        }
+        val favorites = RadioPlayer.favorites(activity)
+        list.show(
+            favorites.map { it.name }, favorites.indexOfFirst { it.url == station?.url }, "",
+            favorites.map { favorite -> frequency(favorite)?.let { "  •  $it MHz" }.orEmpty() }
+        )
     }
 
     private fun text(id: Int, value: String) {

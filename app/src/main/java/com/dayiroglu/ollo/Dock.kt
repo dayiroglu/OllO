@@ -97,7 +97,8 @@ object Dock {
     fun build(activity: Activity, bar: LinearLayout, open: (Function) -> Unit, changed: () -> Unit) {
         val landscape = activity.resources.configuration.orientation ==
             android.content.res.Configuration.ORIENTATION_LANDSCAPE
-        val bottom = landscape && prefs(activity).getBoolean(SettingsActivity.DOCK_BOTTOM, false)
+        // Along the top and along the bottom it is the same wide bar.
+        val bottom = landscape && SettingsActivity.dockSide(activity) in setOf("top", "bottom")
         val side = landscape && !bottom
         val count = count(activity)
         val size = when {

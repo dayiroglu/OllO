@@ -64,9 +64,12 @@ class MainActivity : Activity() {
         Autoplay.start(this)
         look = Look.signature(this)
         light = Look.isLight(this)
-        val dockBottom = Look.prefs(this).getBoolean(SettingsActivity.DOCK_BOTTOM, false)
+        val dockSide = SettingsActivity.dockSide(this)
         val landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-        setContentView(if (dockBottom && landscape) R.layout.activity_main_bottom else R.layout.activity_main)
+        val wide = dockSide == "top" || dockSide == "bottom"
+        setContentView(if (wide && landscape) R.layout.activity_main_bottom else R.layout.activity_main)
+        if (landscape && dockSide == "right") moveDockRight()
+        if (landscape && dockSide == "top") moveDockTop()
         findViewById<View>(R.id.card_maintenance).setOnClickListener {
             MaintenanceDialogs.details(this) { showMaintenance() }
         }
@@ -142,6 +145,33 @@ class MainActivity : Activity() {
         }
         // Last, so it lies over everything else.
         Welcome.show(this)
+    }
+
+    /** The side layout with its bar on the other side; the margins are mirrored too. */
+    private fun moveDockRight() {
+        val content = findViewById<View>(R.id.cluster).parent as LinearLayout
+        val root = content.parent as LinearLayout
+        val bar = root.getChildAt(0)
+        root.removeView(bar)
+        root.addView(bar)
+        val cluster = findViewById<View>(R.id.cluster)
+        (cluster.layoutParams as ViewGroup.MarginLayoutParams).apply {
+            marginStart = marginEnd
+            marginEnd = 0
+        }
+        val cards = (findViewById<View>(R.id.card_maintenance).parent as View).parent as View
+        cards.setPaddingRelative(cards.paddingEnd, cards.paddingTop, 0, cards.paddingBottom)
+    }
+
+    /** The bottom layout with its bar above everything else. */
+    private fun moveDockTop() {
+        val bar = findViewById<View>(R.id.dock).parent as View
+        val root = bar.parent as LinearLayout
+        root.removeView(bar)
+        (bar.layoutParams as ViewGroup.MarginLayoutParams).topMargin = 0
+        root.addView(bar, 0)
+        val dp = resources.displayMetrics.density
+        root.setPaddingRelative(root.paddingStart, (8 * dp).toInt(), root.paddingEnd, root.paddingBottom)
     }
 
     private fun applyLook() {

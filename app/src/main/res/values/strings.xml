@@ -329,6 +329,12 @@
     <string name="loading_songs">Looking for songs…</string>
     <string name="no_songs">No songs found</string>
     <string name="music_playing">Music is playing</string>
+    <string name="align_right">Right</string>
+    <string name="align_top">Top</string>
+    <string name="music_card">Music on the card</string>
+    <string name="music_card_hint">A long press in the middle of the cockpit card also switches</string>
+    <string name="card_records">Records</string>
+    <string name="card_player">OllO player</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

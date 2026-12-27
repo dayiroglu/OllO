@@ -40,8 +40,7 @@ class SettingsActivity : Activity() {
 
         click(R.id.back) { finish() }
         for (tab in tabs.keys) click(tab) { page = tab; refresh() }
-        click(R.id.dock_left) { setDockBottom(false) }
-        click(R.id.dock_bottom) { setDockBottom(true) }
+        for ((id, side) in DOCK_TILES) click(id) { setDockSide(side) }
         click(R.id.odometer_card) { MaintenanceDialogs.askOdometer(this) { refresh() } }
         click(R.id.add) { MaintenanceDialogs.add(this) { refresh() } }
         click(R.id.projection_card) { Projection.choose(this) { refresh() } }
@@ -65,8 +64,8 @@ class SettingsActivity : Activity() {
 
     private fun click(id: Int, action: () -> Unit) = findViewById<View>(id).setOnClickListener { action() }
 
-    private fun setDockBottom(bottom: Boolean) {
-        prefs.edit().putBoolean(DOCK_BOTTOM, bottom).apply()
+    private fun setDockSide(side: String) {
+        prefs.edit().putString(DOCK_SIDE, side).apply()
         refresh()
     }
 
@@ -85,10 +84,6 @@ class SettingsActivity : Activity() {
             findViewById<View>(tab).isSelected = tab == page
             findViewById<View>(content).visibility = if (tab == page) View.VISIBLE else View.GONE
         }
-        val bottom = prefs.getBoolean(DOCK_BOTTOM, false)
-        findViewById<View>(R.id.dock_left).isSelected = !bottom
-        findViewById<View>(R.id.dock_bottom).isSelected = bottom
-
         findViewById<TextView>(R.id.odometer_value).text =
             Car.odometer(this)?.let { "$it ${Units.care(this)}" } ?: getString(R.string.not_set)
         findViewById<TextView>(R.id.projection_value).text =
@@ -187,16 +182,17 @@ class SettingsActivity : Activity() {
             isSelected = tab == page
         }
         val fill = getColor(R.color.card_fill)
-        for (id in intArrayOf(R.id.dock_left, R.id.dock_bottom)) findViewById<View>(id).apply {
+        for ((id, side) in DOCK_TILES) findViewById<View>(id).apply {
             background = Accent.selectable(
                 context,
                 Accent.shape(context, fill, 18f, getColor(R.color.line_card), 2f),
                 Accent.shape(context, Accent.mix(context, fill, 0.14f), 18f, accent, 2f)
             )
-            isSelected = (id == R.id.dock_bottom) == prefs.getBoolean(DOCK_BOTTOM, false)
+            isSelected = side == dockSide(context)
         }
-        findViewById<View>(R.id.preview_left).setBackgroundColor(accent)
-        findViewById<View>(R.id.preview_bottom).setBackgroundColor(accent)
+        for (id in intArrayOf(R.id.preview_left, R.id.preview_bottom, R.id.preview_right, R.id.preview_top)) {
+            findViewById<View>(id).setBackgroundColor(accent)
+        }
         findViewById<TextView>(R.id.odometer_value).setTextColor(accent)
         findViewById<TextView>(R.id.projection_value).setTextColor(accent)
         findViewById<TextView>(R.id.add).setTextColor(accent)
@@ -415,6 +411,11 @@ class SettingsActivity : Activity() {
         rows.heading(R.string.tab_music)
         rows.toggle(R.string.resume_play, R.string.resume_play_hint, prefs.getBoolean(Autoplay.KEY, false)) {
             prefs.edit().putBoolean(Autoplay.KEY, it).apply()
+        }
+        rows.choice(R.string.music_card, R.string.music_card_hint, listOf(R.string.card_records, R.string.card_player),
+            if (prefs.getBoolean(MusicPage.OWN_CARD, false)) 1 else 0) {
+            prefs.edit().putBoolean(MusicPage.OWN_CARD, it == 1).apply()
+            refresh()
         }
         val none = getString(R.string.not_set)
         rows.value(R.string.music_app, R.string.music_app_hint, Projection.label(this, "player") ?: none) {
@@ -659,6 +660,13 @@ class SettingsActivity : Activity() {
         const val PAGE = "page"
         const val PREFS = "settings"
         const val UPKEEP = "upkeep"
-        const val DOCK_BOTTOM = "dock_bottom"
+        private const val DOCK_SIDE = "dock_side"
+        private val DOCK_TILES = listOf(
+            R.id.dock_left to "left", R.id.dock_right to "right", R.id.dock_top to "top", R.id.dock_bottom to "bottom"
+        )
+
+        /** Where the app bar sits in landscape; "dock_bottom" is what earlier versions saved. */
+        fun dockSide(context: Context): String = Look.prefs(context).getString(DOCK_SIDE, null)
+            ?: if (Look.prefs(context).getBoolean("dock_bottom", false)) "bottom" else "left"
     }
 }

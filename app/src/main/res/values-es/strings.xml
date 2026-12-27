@@ -329,6 +329,12 @@
     <string name="loading_songs">Buscando canciones…</string>
     <string name="no_songs">No hay canciones</string>
     <string name="music_playing">Sonando música</string>
+    <string name="align_right">Derecha</string>
+    <string name="align_top">Arriba</string>
+    <string name="music_card">Música en la tarjeta</string>
+    <string name="music_card_hint">También cambia al mantener pulsado el centro de la tarjeta</string>
+    <string name="card_records">Discos</string>
+    <string name="card_player">OllO</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

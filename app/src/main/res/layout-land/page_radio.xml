@@ -2,9 +2,7 @@
 <FrameLayout android:layout_width="match_parent" android:layout_height="354dp" android:layout_gravity="center_vertical">
 <com.dayiroglu.ollo.TunerView android:layout_width="306dp" android:layout_height="306dp" android:id="@+id/tuner" android:layout_gravity="end" android:layout_marginEnd="18dp" android:layout_marginTop="24dp" android:clickable="true" android:focusable="true"/>
 <TextView android:layout_width="95dp" android:layout_height="23dp" android:includeFontPadding="false" android:text="@string/add_radio" android:textSize="10sp" android:textColor="@color/orange" android:id="@+id/add_radio" android:gravity="center" android:layout_marginStart="130dp" android:layout_marginTop="42dp" android:clickable="true" android:focusable="true"/>
-<ScrollView android:id="@+id/station_scroll" android:layout_width="218dp" android:layout_height="222dp" android:scrollbars="none" android:layout_marginStart="69dp" android:layout_marginTop="81dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/stations" android:orientation="vertical"/>
-</ScrollView>
+<com.dayiroglu.ollo.ArcListView android:id="@+id/stations" android:layout_width="300dp" android:layout_height="240dp" android:layout_marginStart="34dp" android:layout_marginTop="72dp"/>
 <TextView android:layout_width="300dp" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/pick_radio" android:textSize="20sp" android:textColor="@color/text" android:id="@+id/station" android:gravity="center" android:layout_marginTop="36dp" android:layout_gravity="center_horizontal" android:textStyle="bold" android:maxLines="1" android:ellipsize="end"/>
 <LinearLayout android:layout_width="300dp" android:layout_height="16dp" android:layout_marginTop="65dp" android:gravity="center" android:layout_gravity="center_horizontal">
 <ImageView android:layout_width="13dp" android:layout_height="13dp" android:src="@drawable/ic_broadcast" android:tint="@color/text" android:id="@+id/info_icon" android:layout_marginEnd="5dp"/>

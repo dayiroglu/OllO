@@ -186,6 +186,7 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
 
     fun start() {
         play.removeCallbacks(tick)
+        arrange()
         LocalPlayer.onChange = { update() }
         if (!listening) {
             listening = true
@@ -400,6 +401,6 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
 
     companion object {
         const val PERMISSION = 5
-        private const val OWN_CARD = "music_own_card"
+        const val OWN_CARD = "music_own_card"
     }
 }

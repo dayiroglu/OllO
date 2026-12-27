@@ -329,6 +329,12 @@
     <string name="loading_songs">गाने खोजे जा रहे हैं…</string>
     <string name="no_songs">कोई गाना नहीं मिला</string>
     <string name="music_playing">संगीत चल रहा है</string>
+    <string name="align_right">दाईं ओर</string>
+    <string name="align_top">ऊपर</string>
+    <string name="music_card">कार्ड का संगीत</string>
+    <string name="music_card_hint">कार्ड के बीच में देर तक दबाने से भी बदलता है</string>
+    <string name="card_records">रिकॉर्ड</string>
+    <string name="card_player">OllO प्लेयर</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>
