@@ -48,6 +48,14 @@ class SettingsActivity : Activity() {
         click(R.id.android_card) { startActivity(Intent(Settings.ACTION_SETTINGS)) }
         click(R.id.oil_switch) { toggleOil() }
         refresh()
+        // Coming from the upkeep card: that part is further down the vehicle page.
+        if (savedInstanceState == null && intent.getBooleanExtra(UPKEEP, false)) {
+            val upkeep = findViewById<View>(R.id.odometer_card)
+            upkeep.post {
+                val scroll = findViewById<View>(R.id.page_vehicle).parent.parent as android.widget.ScrollView
+                scroll.scrollTo(0, (upkeep.top - 40 * resources.displayMetrics.density).toInt())
+            }
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -517,6 +525,7 @@ class SettingsActivity : Activity() {
         private const val MAP_FILE = 32
         const val PAGE = "page"
         const val PREFS = "settings"
+        const val UPKEEP = "upkeep"
         const val DOCK_BOTTOM = "dock_bottom"
     }
 }

@@ -32,7 +32,8 @@ object MaintenanceDialogs {
         dialog.findViewById<View>(R.id.settings).setOnClickListener {
             dialog.dismiss()
             activity.startActivity(
-                Intent(activity, SettingsActivity::class.java).putExtra(SettingsActivity.PAGE, R.id.tab_care)
+                Intent(activity, SettingsActivity::class.java).putExtra(SettingsActivity.PAGE, R.id.tab_vehicle)
+                    .putExtra(SettingsActivity.UPKEEP, true)
             )
         }
         dialog.findViewById<View>(R.id.close).background = Accent.shape(activity, Accent.color(activity), 22f)
