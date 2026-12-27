@@ -75,7 +75,7 @@
 </LinearLayout>
 </LinearLayout>
 </LinearLayout>
-<LinearLayout android:layout_width="203dp" android:layout_height="33dp" android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:layout_marginTop="276dp">
+<LinearLayout android:layout_width="203dp" android:layout_height="33dp" android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:layout_marginTop="300dp">
 <LinearLayout android:layout_width="68dp" android:layout_height="33dp" android:id="@+id/call" android:background="@drawable/pill_green" android:gravity="center" android:clickable="true" android:focusable="true">
 <ImageView android:layout_width="13dp" android:layout_height="13dp" android:src="@drawable/ic_phone" android:tint="#FFFFFF" android:layout_marginEnd="4dp"/>
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/call" android:textSize="11sp" android:textColor="#FFFFFF" android:textStyle="bold"/>
@@ -86,11 +86,11 @@
 </LinearLayout>
 <ImageButton android:layout_width="33dp" android:layout_height="33dp" android:id="@+id/mute" android:src="@drawable/ic_mic_off" android:background="@drawable/pill_line" android:padding="8dp" android:layout_marginStart="7.5dp" android:scaleType="fitCenter" android:contentDescription="@string/mute"/>
 </LinearLayout>
-<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginStart="130dp" android:layout_marginTop="330dp">
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginStart="130dp" android:layout_marginTop="348dp">
 <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/ic_history" android:tint="@color/text" android:id="@+id/calls_icon" android:layout_marginEnd="5dp"/>
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/recent_calls" android:textSize="10sp" android:textColor="@color/orange" android:id="@+id/calls_title" android:textStyle="bold"/>
 </LinearLayout>
-<ScrollView android:layout_width="256dp" android:layout_height="270dp" android:scrollbars="none" android:layout_gravity="center_horizontal" android:layout_marginTop="352dp">
+<ScrollView android:layout_width="256dp" android:layout_height="260dp" android:scrollbars="none" android:layout_gravity="center_horizontal" android:layout_marginTop="370dp">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/calls" android:orientation="vertical"/>
 </ScrollView>
 </FrameLayout>

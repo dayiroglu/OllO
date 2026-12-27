@@ -252,6 +252,13 @@
     <string name="dock_function_of">बटन %d का कार्य</string>
     <string name="dock_is_app">ऐप: %s</string>
     <string name="dock_is_function">कार्य: %s</string>
+    <string name="tab_drive">ड्राइव</string>
+    <string name="weather_show">मौसम दिखाएँ</string>
+    <string name="weather_show_hint">कार्ड और होम; इंटरनेट चाहिए</string>
+    <string name="weather_unit">इकाई</string>
+    <string name="weather_city">शहर</string>
+    <string name="weather_city_hint">स्वचालित में GPS चलता है</string>
+    <string name="weather_city_auto">स्वचालित</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>

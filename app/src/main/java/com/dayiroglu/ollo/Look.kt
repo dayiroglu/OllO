@@ -63,7 +63,7 @@ object Look {
     /** Changes when the home screen has to be rebuilt. */
     fun signature(context: Context) = prefs(context).let {
         listOf(mode(context), it.getInt(TEXT, 1), it.getInt(Accent.KEY, 0), it.getInt(CLOCK, 0),
-            it.getBoolean(ICONS, true), it.getBoolean(SettingsActivity.DOCK_BOTTOM, false), cards(context).joinToString(), Dock.signature(context)).joinToString()
+            it.getBoolean(ICONS, true), it.getBoolean(SettingsActivity.DOCK_BOTTOM, false), cards(context).joinToString(), Dock.signature(context), Weather.signature(context)).joinToString()
     }
 
     fun wrap(base: Context): Context {

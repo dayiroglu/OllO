@@ -252,6 +252,13 @@
     <string name="dock_function_of">Función del botón %d</string>
     <string name="dock_is_app">App: %s</string>
     <string name="dock_is_function">Función: %s</string>
+    <string name="tab_drive">Conducción</string>
+    <string name="weather_show">Mostrar el tiempo</string>
+    <string name="weather_show_hint">Tarjeta e inicio; requiere internet</string>
+    <string name="weather_unit">Unidad</string>
+    <string name="weather_city">Ciudad</string>
+    <string name="weather_city_hint">Automático usa el GPS</string>
+    <string name="weather_city_auto">Automático</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

@@ -252,6 +252,13 @@
     <string name="dock_function_of">Function of button %d</string>
     <string name="dock_is_app">App: %s</string>
     <string name="dock_is_function">Function: %s</string>
+    <string name="tab_drive">Drive</string>
+    <string name="weather_show">Show weather</string>
+    <string name="weather_show_hint">Card and home chip; needs internet</string>
+    <string name="weather_unit">Unit</string>
+    <string name="weather_city">City</string>
+    <string name="weather_city_hint">Automatic follows GPS</string>
+    <string name="weather_city_auto">Automatic</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

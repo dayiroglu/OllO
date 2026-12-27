@@ -252,6 +252,13 @@
     <string name="dock_function_of">%d düğmesinin işlevi</string>
     <string name="dock_is_app">Uygulama: %s</string>
     <string name="dock_is_function">İşlev: %s</string>
+    <string name="tab_drive">Sürüş</string>
+    <string name="weather_show">Hava durumunu göster</string>
+    <string name="weather_show_hint">Kart ve ana sayfa (internet gerekir)</string>
+    <string name="weather_unit">Birim</string>
+    <string name="weather_city">Şehir</string>
+    <string name="weather_city_hint">Otomatik seçilirse GPS kullanılır</string>
+    <string name="weather_city_auto">Otomatik</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>

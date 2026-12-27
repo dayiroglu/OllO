@@ -26,6 +26,36 @@ object Weather {
     private const val MAX_AGE = 30 * 60_000L
     @Volatile private var loading = false
     private var lastTry = 0L
+    const val SHOW = "weather_on"
+    const val FAHRENHEIT = "weather_f"
+
+    fun enabled(context: Context) = Look.prefs(context).getBoolean(SHOW, true)
+
+    fun fahrenheit(context: Context) = Look.prefs(context).getBoolean(FAHRENHEIT, false)
+
+    /** The city picked by the driver, or null to follow GPS. */
+    private fun picked(context: Context) = prefs(context).getString("fixed_name", null)
+
+    fun cityLabel(context: Context) = picked(context) ?: context.getString(R.string.weather_city_auto)
+
+    /** Changes when the home screen has to redraw the weather. */
+    fun signature(context: Context) = "${enabled(context)} ${fahrenheit(context)} ${picked(context)}"
+
+    /** Fixes the forecast to a place, or follows GPS again when [name] is null. */
+    fun setCity(context: Context, name: String?, latitude: Double = 0.0, longitude: Double = 0.0) {
+        val edit = prefs(context).edit().remove("data").remove("time").remove("city")
+        if (name == null) edit.remove("fixed_name").remove("fixed_at")
+        else edit.putString("fixed_name", name).putString("fixed_at", "$latitude,$longitude")
+        edit.apply()
+        lastTry = 0L
+    }
+
+    private fun fixed(context: Context): Location? = prefs(context).getString("fixed_at", null)?.let {
+        Location("city").apply {
+            latitude = it.substringBefore(',').toDouble()
+            longitude = it.substringAfter(',').toDouble()
+        }
+    }
 
     private fun prefs(context: Context) = context.getSharedPreferences("weather", Context.MODE_PRIVATE)
 
@@ -39,8 +69,9 @@ object Weather {
     /** Fetches when the cache is old; [done] runs on the main thread after new data. */
     fun refresh(activity: Activity, done: () -> Unit) {
         val now = System.currentTimeMillis()
-        if (loading || now - prefs(activity).getLong("time", 0) < MAX_AGE || now - lastTry < 60_000) return
-        val place = location(activity) ?: return
+        if (!enabled(activity) || loading || now - prefs(activity).getLong("time", 0) < MAX_AGE || now - lastTry < 60_000) return
+        val name = picked(activity)
+        val place = fixed(activity) ?: location(activity) ?: return
         loading = true
         lastTry = now
         val context = activity.applicationContext
@@ -53,7 +84,7 @@ object Weather {
                     "&timezone=auto&forecast_days=5"
                 val data = Http.get(context, url)
                 JSONObject(data).getJSONObject("current")
-                prefs(context).edit().putString("data", data).putString("city", city(context, place))
+                prefs(context).edit().putString("data", data).putString("city", name ?: city(context, place))
                     .putLong("time", System.currentTimeMillis()).apply()
                 activity.runOnUiThread(done)
             } catch (e: Exception) {
@@ -96,7 +127,9 @@ object Weather {
         else -> R.string.w_rain
     }
 
-    private fun degrees(value: Double) = "${value.roundToInt()}°"
+    // The forecast is always fetched in Celsius and converted when shown.
+    private fun degrees(context: Context, value: Double) =
+        "${(if (fahrenheit(context)) value * 9 / 5 + 32 else value).roundToInt()}°"
 
     /** Fills the home card, the chip and the sun times. */
     fun show(activity: Activity) {
@@ -108,11 +141,11 @@ object Weather {
             activity.findViewById<TextView>(id)?.text = value
         }
         text(R.id.city, prefs(activity).getString("city", null) ?: activity.getString(R.string.weather))
-        val temperature = degrees(current.getDouble("temperature_2m"))
+        val temperature = degrees(activity, current.getDouble("temperature_2m"))
         text(R.id.temp, temperature)
         text(R.id.weather_chip, temperature)
-        text(R.id.range, degrees(daily.getJSONArray("temperature_2m_max").getDouble(0)) + " / " +
-            degrees(daily.getJSONArray("temperature_2m_min").getDouble(0)))
+        text(R.id.range, degrees(activity, daily.getJSONArray("temperature_2m_max").getDouble(0)) + " / " +
+            degrees(activity, daily.getJSONArray("temperature_2m_min").getDouble(0)))
         text(R.id.condition, activity.getString(condition(code)))
         text(R.id.details, activity.getString(R.string.humidity) + ": %" + current.getInt("relative_humidity_2m") + "   " +
             activity.getString(R.string.rain) + ": %" + daily.getJSONArray("precipitation_probability_max").optInt(0))
@@ -134,9 +167,9 @@ object Weather {
         val code = current.getInt("weather_code")
         text(R.id.title, prefs(activity).getString("city", null) ?: activity.getString(R.string.weather))
         dialog.findViewById<ImageView>(R.id.big_icon).setImageResource(icon(code))
-        text(R.id.big_temp, degrees(current.getDouble("temperature_2m")) + "C")
+        text(R.id.big_temp, degrees(activity, current.getDouble("temperature_2m")) + if (fahrenheit(activity)) "F" else "C")
         text(R.id.big_condition, activity.getString(condition(code)))
-        text(R.id.big_details, activity.getString(R.string.feels) + " " + degrees(current.getDouble("apparent_temperature")) +
+        text(R.id.big_details, activity.getString(R.string.feels) + " " + degrees(activity, current.getDouble("apparent_temperature")) +
             " · " + activity.getString(R.string.humidity) + " " + current.getInt("relative_humidity_2m") + "% · " +
             activity.getString(R.string.wind) + " " + current.getDouble("wind_speed_10m").roundToInt() + " km/h")
 
@@ -152,7 +185,7 @@ object Weather {
             cell.findViewById<TextView>(R.id.hour).text =
                 if (i == first) activity.getString(R.string.now) else times.getString(i).takeLast(5)
             cell.findViewById<ImageView>(R.id.icon).setImageResource(icon(hourly.getJSONArray("weather_code").getInt(i)))
-            cell.findViewById<TextView>(R.id.degrees).text = degrees(hourly.getJSONArray("temperature_2m").getDouble(i))
+            cell.findViewById<TextView>(R.id.degrees).text = degrees(activity, hourly.getJSONArray("temperature_2m").getDouble(i))
             cell.findViewById<TextView>(R.id.chance).text = "☂ ${hourly.getJSONArray("precipitation_probability").optInt(i)}%"
             hours.addView(cell)
         }
@@ -168,8 +201,8 @@ object Weather {
                 else SimpleDateFormat("EEEE", Locale.getDefault()).format(parser.parse(dates.getString(i))!!)
             row.findViewById<ImageView>(R.id.icon).setImageResource(icon(daily.getJSONArray("weather_code").getInt(i)))
             row.findViewById<TextView>(R.id.chance).text = "☂ ${daily.getJSONArray("precipitation_probability_max").optInt(i)}%"
-            row.findViewById<TextView>(R.id.range).text = degrees(daily.getJSONArray("temperature_2m_max").getDouble(i)) +
-                " / " + degrees(daily.getJSONArray("temperature_2m_min").getDouble(i))
+            row.findViewById<TextView>(R.id.range).text = degrees(activity, daily.getJSONArray("temperature_2m_max").getDouble(i)) +
+                " / " + degrees(activity, daily.getJSONArray("temperature_2m_min").getDouble(i))
             days.addView(row)
         }
         dialog.findViewById<View>(R.id.close).background = Accent.shape(activity, Accent.color(activity), 22f)

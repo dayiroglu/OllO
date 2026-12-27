@@ -26,9 +26,8 @@ class SettingsActivity : Activity() {
     private val tabs = mapOf(
         R.id.tab_look to R.id.page_look,
         R.id.tab_dock to R.id.page_dock,
-        R.id.tab_music to R.id.page_music_settings,
+        R.id.tab_music to R.id.page_drive,
         R.id.tab_care to R.id.page_care,
-        R.id.tab_map to R.id.page_map_settings,
         R.id.tab_system to R.id.page_system,
         R.id.tab_about to R.id.page_about
     )
@@ -95,6 +94,7 @@ class SettingsActivity : Activity() {
         showDock()
         paint()
         showMusic()
+        showWeather()
         showMap()
         showSystem()
         showAbout()
@@ -235,6 +235,7 @@ class SettingsActivity : Activity() {
 
     private fun showMusic() {
         val rows = rows(R.id.page_music_settings)
+        rows.heading(R.string.tab_music)
         val none = getString(R.string.not_set)
         rows.value(R.string.music_app, R.string.music_app_hint, Projection.label(this, "player") ?: none) {
             Projection.choose(this, "player") { refresh() }
@@ -259,6 +260,7 @@ class SettingsActivity : Activity() {
 
     private fun showMap() {
         val rows = rows(R.id.page_map_settings)
+        rows.heading(R.string.tab_map)
         fun put(key: String, value: Int) {
             prefs.edit().putInt(key, value).apply()
             refresh()
@@ -287,6 +289,23 @@ class SettingsActivity : Activity() {
                 }
                 .show()
         }
+    }
+
+    private fun showWeather() {
+        val rows = rows(R.id.page_weather_settings)
+        rows.heading(R.string.weather)
+        rows.startGroup()
+        rows.toggle(R.string.weather_show, R.string.weather_show_hint, Weather.enabled(this)) {
+            prefs.edit().putBoolean(Weather.SHOW, it).apply()
+        }
+        rows.segmented(R.string.weather_unit, listOf("°C", "°F"), if (Weather.fahrenheit(this)) 1 else 0) {
+            prefs.edit().putBoolean(Weather.FAHRENHEIT, it == 1).apply()
+            refresh()
+        }
+        rows.value(R.string.weather_city, R.string.weather_city_hint, Weather.cityLabel(this)) {
+            CityDialog.show(this) { refresh() }
+        }
+        rows.endGroup()
     }
 
     /** Reminder cards in two columns, one on a narrow screen. */

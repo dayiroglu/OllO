@@ -104,7 +104,12 @@ class MainActivity : Activity() {
         applyLook()
         val saved = savedInstanceState?.getInt("page") ?: 0
         pager.show(if (cards.getOrElse(saved) { false }) saved else pager.first(), animate = false)
-        Weather.show(this)
+        if (Weather.enabled(this)) {
+            Weather.show(this)
+        } else {
+            findViewById<View>(R.id.card_weather).visibility = View.GONE
+            (findViewById<View>(R.id.weather_chip).parent as View).visibility = View.GONE
+        }
         trip = TripComputer(this, findViewById(R.id.gauge), findViewById(R.id.trip))
         trip.onFix = { map.move(it) }
         if (!trip.hasPermission()) {
