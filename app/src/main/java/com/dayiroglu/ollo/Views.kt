@@ -131,16 +131,8 @@ class DiscView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     // The bars move with a pattern, not the real audio: that would need microphone permission.
     private fun drawDial(canvas: Canvas) {
         drawGrooves(canvas, 125f, 52f, 8f)
-        // The 3D theme has only the note here, never the cover.
-        if (shader != null && !Theme3D.on) {
-            paint.style = Paint.Style.FILL
-            paint.shader = shader
-            paint.color = Color.WHITE
-            canvas.drawCircle(151f, 151f, 89f, paint)
-            paint.shader = null
-        } else {
-            drawNote(canvas, Accent.color(context))
-        }
+        // Only the note in the middle; the cover is on the record beside it.
+        drawNote(canvas, Accent.color(context))
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = 4.5f
         paint.strokeCap = Paint.Cap.ROUND
@@ -154,7 +146,8 @@ class DiscView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             }
             canvas.save()
             canvas.rotate(i * 5f, 151f, 151f)
-            canvas.drawLine(299f - length, 151f, 299f, 151f, paint)
+            // The inner ends stay put; the bars grow outwards.
+            canvas.drawLine(278f, 151f, 278f + length, 151f, paint)
             canvas.restore()
         }
         paint.strokeCap = Paint.Cap.BUTT
