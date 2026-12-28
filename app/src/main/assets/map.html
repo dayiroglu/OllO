@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
 <style>
-html{--crop:0px}
+html{--low:0px}
 html,body,#map{margin:0;height:100%;background:#323231;font-family:sans-serif;color:#f2f3f5;overflow:hidden}
 .box{position:absolute;background:rgba(23,24,28,.92);border-radius:12px;z-index:2}
-#find{top:calc(10px + var(--crop));left:24%;width:38%;display:flex}
+#find{top:10px;left:24%;width:38%;display:flex}
 #find input{flex:1;background:none;border:0;outline:0;color:#f2f3f5;font-size:13px;padding:9px 14px}
-#results{top:calc(50px + var(--crop));left:24%;width:48%;max-height:52%;overflow:auto;display:none}
+#results{top:50px;left:24%;width:48%;max-height:calc((100% - var(--low)) * .52);overflow:auto;display:none}
 #results div{padding:9px 14px;font-size:12px;border-bottom:1px solid #333}
 button{background:none;border:0;color:#f2f3f5;font-size:22px;width:36px;height:36px}
-#here{top:calc(10px + var(--crop));right:16%}
-#zoom{right:4%;top:38%;display:flex;flex-direction:column}
-#street{left:50%;bottom:calc(17% + var(--crop));transform:translateX(-50%);padding:5px 12px;font-size:13px;font-weight:bold;white-space:nowrap;display:none}
-#trip{left:50%;bottom:calc(36px + var(--crop));transform:translateX(-50%);padding:8px 16px;font-size:13px;white-space:nowrap;display:none;background:var(--accent)}
-#credit{position:absolute;left:18%;bottom:calc(8px + var(--crop));font-size:9px;color:#bbb;z-index:2}
+#here{top:10px;right:16%}
+#zoom{right:4%;top:calc((100% - var(--low)) * .38);display:flex;flex-direction:column}
+#street{left:50%;bottom:calc((100% - var(--low)) * .17 + var(--low));transform:translateX(-50%);padding:5px 12px;font-size:13px;font-weight:bold;white-space:nowrap;display:none}
+#trip{left:50%;bottom:calc(36px + var(--low));transform:translateX(-50%);padding:8px 16px;font-size:13px;white-space:nowrap;display:none;background:var(--accent)}
+#credit{position:absolute;left:18%;bottom:calc(8px + var(--low));font-size:9px;color:#bbb;z-index:2}
 .me{width:38px;height:38px}
 body.light,body.light #map{background:#f7f6ef;color:#17181c}
 body.light .box{background:rgba(255,255,255,.94)}
@@ -112,13 +112,19 @@ function loadStyle() {
     .catch(function () { setTimeout(loadStyle, 5000); });
 }
 loadStyle();
-window.crop = function (pixels) { document.documentElement.style.setProperty('--crop', pixels + 'px'); };
+// The lower part of the map waits behind the cards; everything is laid out above it.
+function hide() {
+  document.documentElement.style.setProperty('--low', (options.hidden || 0) + 'px');
+  map.setPadding({top: 0, bottom: options.hidden || 0, left: 0, right: 0});
+}
+hide();
 map.on('dragstart', function () { follow = false; });
 map.on('idle', street);
 // Camera that follows the car, shaped by the settings.
 function camera(extra) {
   var view = {center: position, bearing: options.heading ? heading : 0, pitch: options.tilt ? 55 : 0,
-    padding: {top: options.low ? map.getContainer().clientHeight * 0.4 : 0, bottom: 0, left: 0, right: 0}, duration: 900};
+    padding: {top: options.low ? (map.getContainer().clientHeight - (options.hidden || 0)) * 0.4 : 0,
+      bottom: options.hidden || 0, left: 0, right: 0}, duration: 900};
   for (var key in extra) view[key] = extra[key];
   map.easeTo(view);
 }
@@ -135,6 +141,7 @@ window.move = function (lon, lat, bearing, speed) {
 };
 window.apply = function (changed) {
   options = changed;
+  hide();
   document.documentElement.style.setProperty('--accent', options.accent);
   if (map.getLayer('route')) map.setPaintProperty('route', 'line-color', options.accent);
   if (position && follow) camera(); else map.easeTo({pitch: options.tilt ? 55 : 0});

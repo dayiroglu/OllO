@@ -24,40 +24,48 @@ class MapPage(private val activity: Activity) {
     private var source: String? = null
     private var last: Location? = null
 
-    /** The height the web view keeps while the cockpit grows or shrinks, or 0. */
-    private var held = 0
+    /**
+     * The part of the map that the lower cards hide, in pixels. The map is always as tall
+     * as the large cockpit, so widening it only draws the curtain back.
+     */
+    private var hidden = 0
+    /** Height of the narrow cockpit. */
+    private var narrow = 0
+
+    /** Answers what the cards take up while the cockpit is narrow, else null. */
+    var room: () -> Int? = { null }
 
     init {
         Web.round(frame)
-        frame.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> follow() }
+        frame.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            keepInPlace()
+            frame.post { fit() }
+        }
     }
 
-    // Redrawing the map at every step of the animation stutters, so it is sized once
-    // for the large cockpit and only slid to stay centred.
-    fun hold(extra: Int) {
+    private fun fit() {
         val view = shown() ?: return
-        held = frame.height + extra
-        view.layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, held)
-        follow()
+        val extra = room() ?: return
+        if (frame.height == 0) return
+        val height = frame.height + extra
+        if (view.layoutParams.height == height && hidden == extra) return
+        narrow = frame.height
+        hidden = extra
+        view.layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, height)
+        offline?.hide(narrow, height)
+        keepInPlace()
+        restyle()
     }
 
-    fun release() {
-        if (held == 0) return
-        held = 0
-        val view = shown() ?: return
-        view.layoutParams = FrameLayout.LayoutParams(
-            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
-        )
-        view.translationY = 0f
-        web?.evaluateJavascript("window.crop&&crop(0)", null)
-    }
-
-    private fun follow() {
-        val view = shown() ?: return
-        if (held == 0) return
-        val hidden = (held - frame.height).coerceAtLeast(0) / 2f
-        view.translationY = -hidden
-        web?.evaluateJavascript("window.crop&&crop(${hidden / activity.resources.displayMetrics.density})", null)
+    /** The native parts over the offline map stay where they were while the cockpit is wider. */
+    private fun keepInPlace() {
+        val overlays = offline?.overlays ?: return
+        if (narrow == 0) return
+        val grown = (frame.height - narrow).coerceAtLeast(0).toFloat()
+        overlays.forEach {
+            val gravity = (it.layoutParams as FrameLayout.LayoutParams).gravity and Gravity.VERTICAL_GRAVITY_MASK
+            it.translationY = if (gravity == Gravity.BOTTOM) -grown else -grown / 2
+        }
     }
 
     private fun shown(): View? = web ?: offline?.view
@@ -75,10 +83,13 @@ class MapPage(private val activity: Activity) {
         .put("zoom", prefs.getInt(ZOOM, 0))
         .put("low", prefs.getInt(LOW, 0) == 1)
         .put("street", prefs.getInt(STREET, 1) == 1)
+        .put("hidden", (hidden / activity.resources.displayMetrics.density).toDouble())
 
     fun open() {
         wanted = true
         if (shown() != null) return
+        hidden = 0
+        frame.post { fit() }
         source = OfflineMaps.chosen(activity)
         if (!live()) {
             frame.removeAllViews()
@@ -157,7 +168,8 @@ class MapPage(private val activity: Activity) {
     }
     fun pause() = web?.onPause()
     fun destroy() {
-        held = 0
+        hidden = 0
+        narrow = 0
         frame.removeAllViews()
         web?.destroy()
         web = null

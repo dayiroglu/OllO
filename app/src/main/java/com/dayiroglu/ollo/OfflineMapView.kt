@@ -28,8 +28,10 @@ class OfflineMapView(private val activity: Activity, private val source: String,
     val overlays = ArrayList<View>()
     private val car: Marker
     private var touched = 0L
+    private var anchor = 0.5f
 
     init {
+        if (prefs.getInt(MapPage.LOW, 0) == 1) anchor = 0.7f
         AndroidGraphicFactory.createInstance(activity.application)
         val stream = OfflineMaps.open(activity, source) ?: throw IllegalStateException()
         map = MapFile(stream)
@@ -60,7 +62,7 @@ class OfflineMapView(private val activity: Activity, private val source: String,
         view.layerManager.layers.add(car)
         view.setCenter(center)
         view.setZoomLevel((if (inside) 16 else 9).toByte())
-        if (prefs.getInt(MapPage.LOW, 0) == 1) view.setMapViewCenterY(0.7f)
+        view.setMapViewCenterY(anchor)
         // After a drag the map stays put for a while before following the car again.
         view.setOnTouchListener { _, _ ->
             touched = SystemClock.uptimeMillis()
@@ -69,6 +71,12 @@ class OfflineMapView(private val activity: Activity, private val source: String,
         overlays.add(credit())
         overlays.add(button("+", -dp(24)) { view.model.mapViewPosition.zoomIn() })
         overlays.add(button("\u2212", dp(24)) { view.model.mapViewPosition.zoomOut() })
+    }
+
+    /** Only the upper [narrow] pixels of the [full] height show; the car is centred in those. */
+    fun hide(narrow: Int, full: Int) {
+        anchor = (if (prefs.getInt(MapPage.LOW, 0) == 1) 0.7f else 0.5f) * narrow / full
+        view.setMapViewCenterY(anchor)
     }
 
     private fun dp(value: Int) = (value * activity.resources.displayMetrics.density).toInt()
@@ -115,9 +123,9 @@ class OfflineMapView(private val activity: Activity, private val source: String,
             if (zoom == 1 || (zoom == 0 && speed > 10)) view.setZoomLevel(auto.toByte())
             val turn = prefs.getInt(MapPage.HEADING, 1) == 1
             if (!turn) {
-                view.rotate(Rotation(0f, view.width * 0.5f, view.height * 0.5f))
+                view.rotate(Rotation(0f, view.width * 0.5f, view.height * anchor))
             } else if (location.hasBearing() && location.speed > 1.5f) {
-                view.rotate(Rotation(-location.bearing, view.width * 0.5f, view.height * 0.5f))
+                view.rotate(Rotation(-location.bearing, view.width * 0.5f, view.height * anchor))
             }
         }
         view.layerManager.redrawLayers()

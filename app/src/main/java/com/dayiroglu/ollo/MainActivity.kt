@@ -93,6 +93,11 @@ class MainActivity : Activity() {
         fuel = FuelPage(this)
         browser = BrowserPage(this)
         map = MapPage(this)
+        map.room = {
+            val cards = lowerCards()
+            if (!landscape || expanded || sliding?.isStarted == true || cards.height == 0) null
+            else cards.height + (cards.layoutParams as ViewGroup.MarginLayoutParams).bottomMargin
+        }
         pager.onPage = {
             dots.selected = cards.take(it).count { on -> on }
             // The map and the browser have the pull button where the dots are.
@@ -324,11 +329,13 @@ class MainActivity : Activity() {
         button.setOnClickListener { expand(!expanded) }
     }
 
+    private fun lowerCards() = (findViewById<View>(R.id.card_maintenance).parent as View).parent as View
+
     /** Slides the cards away (or back) and flips the arrows. */
     private fun expand(value: Boolean, animate: Boolean = true) {
         if (value == expanded) return
         expanded = value
-        val cards = (findViewById<View>(R.id.card_maintenance).parent as View).parent as View
+        val cards = lowerCards()
         val params = cards.layoutParams as ViewGroup.MarginLayoutParams
         sliding?.cancel()
         if (fullHeight == 0) {
@@ -347,7 +354,6 @@ class MainActivity : Activity() {
         }
         fun finish() {
             cards.post {
-                map.release()
                 browser.release()
             }
             set(1f)
@@ -360,7 +366,8 @@ class MainActivity : Activity() {
         val from = if (cards.visibility == View.VISIBLE) params.height.takeIf { it >= 0 } ?: fullHeight else 0
         // The most the cockpit still has to gain, or has gained.
         val extra = if (cards.visibility == View.VISIBLE) cards.height + params.bottomMargin else 0
-        if (pager.page == MAP) map.hold(extra) else browser.hold(extra)
+        // The map is already as large as it will get and must not be touched.
+        if (pager.page != MAP) browser.hold(extra)
         cards.visibility = View.VISIBLE
         sliding = ValueAnimator.ofFloat(from.toFloat() / fullHeight, if (value) 0f else 1f).apply {
             this.duration = duration
