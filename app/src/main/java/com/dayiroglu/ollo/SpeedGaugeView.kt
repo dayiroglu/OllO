@@ -6,7 +6,9 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.View
+import java.util.Locale
 import kotlin.math.abs
+import kotlin.math.roundToInt
 
 class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     /** Speed in the chosen unit, or null while unknown. */
@@ -26,6 +28,69 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
 
     /** The part of the ring that is filled; it glides towards the speed. */
     private var filled = 0f
+
+    /** The 3D gauge turns into today's trip for a while when tapped. */
+    private var trip = false
+    private val back = Runnable { showTrip(false) }
+
+    init {
+        setOnClickListener { if (Theme3D.on) showTrip(!trip) }
+    }
+
+    private fun showTrip(value: Boolean) {
+        trip = value
+        removeCallbacks(back)
+        if (value) postDelayed(back, 8_000)
+        invalidate()
+    }
+
+    override fun onDetachedFromWindow() {
+        removeCallbacks(back)
+        trip = false
+        super.onDetachedFromWindow()
+    }
+
+    private fun drawTrip(canvas: Canvas) {
+        val accent = Accent.color(context)
+        val text = context.getColor(R.color.text)
+        val muted = context.getColor(R.color.muted)
+        ThreeDraw.dial(context, canvas, 145f, 143f, 12f)
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = 3f
+        paint.color = Theme3D.BLUE
+        canvas.drawArc(27f, 27f, 263f, 263f, 135f, 135f, false, paint)
+        paint.color = accent
+        canvas.drawArc(27f, 27f, 263f, 263f, 270f, 135f, false, paint)
+
+        Tracker.rollOver(context)
+        val store = Tracker.store(context)
+        val km = store.getFloat("meters", 0f) / 1000
+        val millis = store.getLong("millis", 0L)
+        val minutes = millis / 60_000
+        val average = if (millis > 0) Units.trip(context, km * 3_600_000f / millis).roundToInt() else 0
+        val locale = Locale.getDefault()
+
+        paint.style = Paint.Style.FILL
+        paint.isFakeBoldText = true
+        paint.color = accent
+        paint.textSize = 19f
+        canvas.drawText("TRIP", 145f, 76f, paint)
+        paint.color = text
+        paint.textSize = 62f
+        canvas.drawText(String.format(locale, "%.1f", Units.trip(context, km)), 145f, 140f, paint)
+        paint.color = muted
+        paint.textSize = 18f
+        canvas.drawText(Units.distance(context), 145f, 162f, paint)
+        paint.color = text
+        paint.textSize = 21f
+        canvas.drawText(String.format(locale, "%d:%02d", minutes / 60, minutes % 60), 98f, 200f, paint)
+        canvas.drawText("$average ${if (Units.mph(context)) "mph" else "km/h"}", 188f, 200f, paint)
+        paint.isFakeBoldText = false
+        paint.color = muted
+        paint.textSize = 16f
+        val odometer = Car.odometer(context)?.let { String.format(locale, "%,d", it) } ?: "--"
+        canvas.drawText("ODO $odometer ${Units.care(context)}", 145f, 232f, paint)
+    }
 
     private fun drawThree(canvas: Canvas) {
         val accent = Accent.color(context)
@@ -87,7 +152,7 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
     override fun onDraw(canvas: Canvas) {
         // Drawn on a 290 x 290 grid.
         canvas.scale(width / 290f, height / 290f)
-        if (Theme3D.on) return drawThree(canvas)
+        if (Theme3D.on) return if (trip) drawTrip(canvas) else drawThree(canvas)
         paint.style = Paint.Style.STROKE
         paint.strokeCap = Paint.Cap.ROUND
         paint.color = context.getColor(R.color.track)

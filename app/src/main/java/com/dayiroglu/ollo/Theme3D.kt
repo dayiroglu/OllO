@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.res.ColorStateList
 import android.content.res.Configuration
+import android.view.Gravity
 import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.View
@@ -61,12 +62,9 @@ object Theme3D {
 
     private fun dp(context: Context, value: Float) = value * context.resources.displayMetrics.density
 
-    private fun panel(
-        context: Context, radius: Float, from: Int, to: Int, border: Float = 1.1f, glow: Boolean = false, ring: Float = 0f
-    ) = PanelDrawable(
-        dp(context, radius), from, to, context.getColor(R.color.three_top), context.getColor(R.color.three_bottom),
-        dp(context, border), glow, dp(context, ring)
-    )
+    /** A frame without a fill, for the cards, the dock and the round buttons. */
+    private fun frame(context: Context, radius: Float, from: Int, to: Int, border: Float) =
+        PanelDrawable(dp(context, radius), from, to, 0, 0, dp(context, border), solid = false)
 
     private fun key(context: Context, radius: Float, stroke: Int) = GradientDrawable(
         GradientDrawable.Orientation.TOP_BOTTOM,
@@ -95,10 +93,10 @@ object Theme3D {
         view(R.id.cluster_ring)?.background = null
         activity.findViewById<ViewGroup>(android.R.id.content).getChildAt(0)
             ?.setBackgroundColor(activity.getColor(R.color.three_background))
-        view(R.id.dock)?.background = panel(activity, 33f, BLUE, accent, 1.4f)
-        for (id in intArrayOf(R.id.btn_nav, R.id.btn_theme)) view(id)?.background = panel(activity, 999f, BLUE, accent, 1.7f)
-        view(R.id.card_maintenance)?.background = panel(activity, 28f, BLUE, middle)
-        view(R.id.card_weather)?.background = panel(activity, 28f, middle, accent)
+        view(R.id.dock)?.background = frame(activity, 33f, BLUE, accent, 1.4f)
+        for (id in intArrayOf(R.id.btn_nav, R.id.btn_theme)) view(id)?.background = frame(activity, 999f, BLUE, accent, 1.7f)
+        view(R.id.card_maintenance)?.background = frame(activity, 28f, BLUE, middle, 1.1f)
+        view(R.id.card_weather)?.background = frame(activity, 28f, middle, accent, 1.1f)
         for (id in intArrayOf(R.id.btn_wifi, R.id.btn_bluetooth, R.id.btn_voice, R.id.btn_settings)) {
             view(id)?.background = key(activity, 999f, 0x14FFFFFF)
         }
@@ -109,21 +107,42 @@ object Theme3D {
         dock(activity)
     }
 
-    /** Wide buttons under the song, together in a see-through pill like the date. */
+    /**
+     * The date, the song and the track buttons are see-through pills of one length. The column is
+     * narrow enough not to be shrunk much, and the buttons are sized to fit inside it.
+     */
     fun shape(activity: Activity) {
         fun size(value: Float) = dp(activity, value).toInt()
         for ((id, width, height) in listOf(
-            Triple(R.id.home_prev, 80f, 46f), Triple(R.id.home_next, 80f, 46f), Triple(R.id.home_play, 104f, 54f)
+            Triple(R.id.home_prev, 74f, 46f), Triple(R.id.home_next, 74f, 46f), Triple(R.id.home_play, 96f, 54f)
         )) {
             val button = activity.findViewById<View>(id) ?: continue
-            button.layoutParams = button.layoutParams.also {
+            button.layoutParams = (button.layoutParams as LinearLayout.LayoutParams).also {
                 it.width = size(width)
                 it.height = size(height)
+                if (id == R.id.home_play) {
+                    it.marginStart = size(12f)
+                    it.marginEnd = size(12f)
+                }
             }
         }
-        val row = activity.findViewById<View>(R.id.home_play)?.parent as? View ?: return
+        val row = activity.findViewById<View>(R.id.home_play)?.parent as? LinearLayout ?: return
+        val column = row.parent as? ViewGroup ?: return
+        fun wide(view: View) {
+            view.layoutParams = view.layoutParams.also { it.width = ViewGroup.LayoutParams.MATCH_PARENT }
+        }
+        column.layoutParams = column.layoutParams.also { it.width = size(304f) }
+        row.gravity = Gravity.CENTER
         row.setBackgroundResource(R.drawable.song_pill)
-        row.setPadding(size(20f), size(11f), size(20f), size(11f))
+        row.setPadding(size(12f), size(10f), size(12f), size(10f))
+        wide(row)
+        (column.getChildAt(0) as? TextView)?.let {
+            it.maxLines = 1
+            it.textSize = 20f
+            it.setPadding(size(8f), size(8f), size(8f), size(8f))
+            wide(it)
+        }
+        activity.findViewById<View>(R.id.home_song)?.let { wide(it) }
     }
 
     /** Coloured icons on raised keys; the key of the page on screen is framed. */

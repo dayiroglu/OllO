@@ -4,13 +4,104 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.SweepGradient
+import android.location.Location
 import android.util.AttributeSet
 import android.view.View
 import java.util.Calendar
+import kotlin.math.cos
+import kotlin.math.roundToInt
+import kotlin.math.sin
 
 class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
     private val white = context.getColor(R.color.text)
+
+    /** A tap turns the 3D clock into a compass until it is tapped again. */
+    private var compass = false
+
+    /** Where the car is heading, in degrees from north; known only after it has moved. */
+    private var heading: Float? = null
+
+    init {
+        setOnClickListener {
+            if (Theme3D.on) {
+                compass = !compass
+                invalidate()
+            }
+        }
+    }
+
+    /** GPS gives no useful direction while standing, so the last one stays. */
+    fun fix(location: Location) {
+        if (!location.hasBearing() || !location.hasSpeed() || location.speed < 1.5f) return
+        heading = location.bearing
+        if (compass) invalidate()
+    }
+
+    private fun drawCompass(canvas: Canvas) {
+        val accent = Accent.color(context)
+        val muted = context.getColor(R.color.muted)
+        val turn = heading ?: 0f
+        ThreeDraw.dial(context, canvas, 151f, 149f, 14f)
+
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = 4f
+        paint.shader = SweepGradient(151f, 151f, intArrayOf(Theme3D.BLUE, accent, Theme3D.BLUE), null)
+        canvas.drawCircle(151f, 151f, 128f, paint)
+        paint.shader = null
+
+        paint.strokeCap = Paint.Cap.BUTT
+        for (i in 0 until 36) {
+            val major = i % 9 == 0
+            paint.color = if (major) white else context.getColor(R.color.dial_tick)
+            paint.strokeWidth = if (major) 2.5f else 1.2f
+            hand(canvas, i * 10f - turn, if (major) -110f else -115f, 122f)
+        }
+
+        paint.style = Paint.Style.FILL
+        paint.isFakeBoldText = true
+        val letters = resources.getStringArray(R.array.compass_short)
+        for (i in letters.indices) {
+            val angle = Math.toRadians((i * 45f - turn).toDouble())
+            val main = i % 2 == 0
+            paint.textSize = if (main) 23f else 14f
+            paint.color = if (i == 0) accent else if (main) white else muted
+            canvas.drawText(
+                letters[i],
+                151f + 93f * sin(angle).toFloat(),
+                151f - 93f * cos(angle).toFloat() + paint.textSize * 0.36f,
+                paint
+            )
+        }
+
+        // The mark at the top and the arrow in the middle stay still; the dial turns.
+        paint.color = accent
+        canvas.drawPath(Path().apply {
+            moveTo(151f, 38f)
+            lineTo(141f, 17f)
+            lineTo(161f, 17f)
+            close()
+        }, paint)
+        paint.color = Theme3D.BLUE
+        canvas.drawPath(Path().apply {
+            moveTo(151f, 92f)
+            lineTo(175f, 152f)
+            lineTo(151f, 139f)
+            lineTo(127f, 152f)
+            close()
+        }, paint)
+
+        val names = resources.getStringArray(R.array.compass_long)
+        paint.color = white
+        paint.textSize = 20f
+        canvas.drawText(heading?.let { names[((it + 22.5f) / 45).toInt() % 8] } ?: "--", 151f, 183f, paint)
+        paint.isFakeBoldText = false
+        paint.color = muted
+        paint.textSize = 17f
+        canvas.drawText(heading?.let { "${it.roundToInt() % 360}°" } ?: "", 151f, 207f, paint)
+    }
 
     private val tick = object : Runnable {
         override fun run() {
@@ -35,6 +126,7 @@ class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, at
         val orange = Accent.color(context)
         // Drawn on a 302 x 302 grid, centre 151.
         canvas.scale(width / 302f, height / 302f)
+        if (Theme3D.on && compass) return drawCompass(canvas)
         if (Theme3D.on) {
             // Plain chrome, straight onto the face.
             ThreeDraw.dial(context, canvas, 151f, 149f, 14f)

@@ -135,7 +135,11 @@ class MainActivity : Activity() {
             (findViewById<View>(R.id.weather_chip).parent as View).visibility = View.GONE
         }
         trip = TripComputer(this, findViewById(R.id.gauge), findViewById(R.id.trip))
-        trip.onFix = { map.move(it) }
+        val clock = findViewById<AnalogClockView?>(R.id.clock)
+        trip.onFix = {
+            map.move(it)
+            clock?.fix(it)
+        }
         trip.onSpeeding = { warnSpeed(it) }
         showNames()
         if (!trip.hasPermission()) {
