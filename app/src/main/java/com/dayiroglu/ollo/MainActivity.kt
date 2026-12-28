@@ -368,11 +368,14 @@ class MainActivity : Activity() {
         val extra = if (cards.visibility == View.VISIBLE) cards.height + params.bottomMargin else 0
         // The map is already as large as it will get and must not be touched.
         if (pager.page != MAP) browser.hold(extra)
+        val start = from.toFloat() / fullHeight
+        // Coming back, the cards must not be seen at full size before they begin to rise.
+        if (pager.page == MAP) set(start)
         cards.visibility = View.VISIBLE
-        sliding = ValueAnimator.ofFloat(from.toFloat() / fullHeight, if (value) 0f else 1f).apply {
+        sliding = ValueAnimator.ofFloat(start, if (value) 0f else 1f).apply {
             this.duration = duration
-            // The web page draws its new size before anything moves.
-            startDelay = 90
+            // The web page draws its new size before anything moves; the map has nothing to redraw.
+            startDelay = if (pager.page == MAP) 0L else 90L
             interpolator = DecelerateInterpolator()
             addUpdateListener { set(it.animatedValue as Float) }
             addListener(object : AnimatorListenerAdapter() {
