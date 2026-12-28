@@ -335,6 +335,7 @@
     <string name="music_card_hint">Kokpit kartında ortaya uzun basınca da değişir</string>
     <string name="card_records">Müzik kartı</string>
     <string name="card_player">OllO çalar</string>
+    <string name="icon_pick">Simge seç</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>

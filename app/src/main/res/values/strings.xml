@@ -335,6 +335,7 @@
     <string name="music_card_hint">A long press in the middle of the cockpit card also switches</string>
     <string name="card_records">Records</string>
     <string name="card_player">OllO player</string>
+    <string name="icon_pick">Choose icon</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

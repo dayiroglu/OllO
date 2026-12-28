@@ -335,6 +335,7 @@
     <string name="music_card_hint">Также меняется долгим нажатием в центре карточки</string>
     <string name="card_records">Пластинки</string>
     <string name="card_player">Плеер OllO</string>
+    <string name="icon_pick">Выбрать значок</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>

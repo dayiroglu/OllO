@@ -335,6 +335,7 @@
     <string name="music_card_hint">कार्ड के बीच में देर तक दबाने से भी बदलता है</string>
     <string name="card_records">रिकॉर्ड</string>
     <string name="card_player">OllO प्लेयर</string>
+    <string name="icon_pick">आइकन चुनें</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>

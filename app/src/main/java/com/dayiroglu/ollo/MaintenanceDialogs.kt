@@ -11,7 +11,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import android.widget.EditText
+import android.widget.GridLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import java.text.DateFormat
 import java.util.Calendar
@@ -43,10 +46,45 @@ object MaintenanceDialogs {
 
     fun add(activity: Activity, onChange: () -> Unit) {
         val types = activity.resources.getStringArray(R.array.maintenance_types).toList()
-        ListDialog.show(activity, R.string.add, types) { type ->
-            if (type == Maintenance.OTHER) askName(activity) { edit(activity, type, it, null, onChange) }
-            else edit(activity, type, "", null, onChange)
+        val icons = types.indices.map { glyph(activity, Maintenance.icon(it)) }
+        ListDialog.show(activity, activity.getString(R.string.add), types, icons) { type ->
+            if (type == Maintenance.OTHER) askName(activity) { name ->
+                pickIcon(activity) { edit(activity, type, name, null, onChange, it) }
+            } else edit(activity, type, "", null, onChange)
         }
+    }
+
+    private fun glyph(activity: Activity, icon: Int) =
+        activity.getDrawable(icon)!!.mutate().apply { setTint(activity.getColor(R.color.text)) }
+
+    /** Grid of all icons for a custom reminder. */
+    private fun pickIcon(activity: Activity, done: (String) -> Unit) {
+        val dp = activity.resources.displayMetrics.density
+        val grid = GridLayout(activity).apply { columnCount = 5 }
+        val dialog = AlertDialog.Builder(activity)
+            .setTitle(R.string.icon_pick)
+            .setView(ScrollView(activity).apply {
+                setPadding((16 * dp).toInt(), (12 * dp).toInt(), (16 * dp).toInt(), 0)
+                addView(grid)
+            })
+            .setNegativeButton(R.string.cancel, null)
+            .create()
+        for ((symbol, icon) in Maintenance.SYMBOLS) {
+            grid.addView(ImageView(activity).apply {
+                setImageDrawable(glyph(activity, icon))
+                contentDescription = symbol
+                val pad = (12 * dp).toInt()
+                setPadding(pad, pad, pad, pad)
+                setOnClickListener {
+                    dialog.dismiss()
+                    done(symbol)
+                }
+            }, GridLayout.LayoutParams().apply {
+                width = (52 * dp).toInt()
+                height = (52 * dp).toInt()
+            })
+        }
+        dialog.show()
     }
 
     fun edit(activity: Activity, item: Maintenance, onChange: () -> Unit) =
@@ -95,9 +133,29 @@ object MaintenanceDialogs {
     }
 
     /** One form for a new and an existing reminder. */
-    private fun edit(activity: Activity, type: Int, name: String, old: Maintenance?, onChange: () -> Unit) {
+    private fun edit(
+        activity: Activity, type: Int, name: String, old: Maintenance?, onChange: () -> Unit,
+        picked: String = old?.symbol ?: ""
+    ) {
         val form = LayoutInflater.from(activity).inflate(R.layout.dialog_edit, null)
         val months = form.findViewById<EditText>(R.id.months)
+        var symbol = picked
+        if (type == Maintenance.OTHER) {
+            val row = form.findViewById<TextView>(R.id.symbol)
+            row.visibility = View.VISIBLE
+            fun showSymbol() {
+                val side = (26 * activity.resources.displayMetrics.density).toInt()
+                val drawable = glyph(activity, Maintenance.icon(type, symbol)).apply { setBounds(0, 0, side, side) }
+                row.setCompoundDrawablesRelative(drawable, null, null, null)
+            }
+            showSymbol()
+            row.setOnClickListener {
+                pickIcon(activity) {
+                    symbol = it
+                    showSymbol()
+                }
+            }
+        }
         val everyKm = form.findViewById<EditText>(R.id.every_km)
         val kmLeft = form.findViewById<EditText>(R.id.km_left)
         val dateButton = form.findViewById<TextView>(R.id.date)
@@ -135,7 +193,7 @@ object MaintenanceDialogs {
                 // Without an odometer the distance fields are hidden, so keep what was there.
                 val dueKm = if (odometer == null) old?.dueKm ?: 0 else if (left > 0) odometer + left else 0
                 val periodKm = if (odometer == null) old?.periodKm ?: 0 else maxOf(interval, left)
-                val item = Maintenance(type, name, date.timeInMillis, period * 365 / 12, dueKm, periodKm)
+                val item = Maintenance(type, name, date.timeInMillis, period * 365 / 12, dueKm, periodKm, symbol)
                 val items = Maintenance.load(activity)
                 Maintenance.save(activity, (if (old != null) items - old else items) + item)
             }

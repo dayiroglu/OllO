@@ -23,7 +23,9 @@ data class Maintenance(
     val period: Int,
     /** Odometer reading at which it is due, or 0 when only the date counts. */
     val dueKm: Int = 0,
-    val periodKm: Int = 0
+    val periodKm: Int = 0,
+    /** Icon chosen for a custom reminder, a key of [SYMBOLS]; empty means the icon of the type. */
+    val symbol: String = ""
 ) {
     fun kmLeft(context: Context): Int? = Car.odometer(context)?.takeIf { dueKm > 0 }?.let { dueKm - it }
 
@@ -80,18 +82,47 @@ data class Maintenance(
         )
     }
 
-    val icon: Int
-        get() = when (type) {
-            INSURANCE -> R.drawable.ic_shield
-            INSPECTION -> R.drawable.ic_check
-            else -> R.drawable.ic_wrench
-        }
+    val icon: Int get() = icon(type, symbol)
 
     companion object {
         const val OIL = 0
         const val INSURANCE = 15
         const val INSPECTION = 16
         const val OTHER = 18
+
+        /** The first entries follow R.array.maintenance_types; the rest are extras for custom reminders. */
+        val SYMBOLS = linkedMapOf(
+            "oil" to R.drawable.ic_m_oil,
+            "oil_filter" to R.drawable.ic_m_oil_filter,
+            "air_filter" to R.drawable.ic_m_air_filter,
+            "fuel_filter" to R.drawable.ic_m_fuel_filter,
+            "cabin_filter" to R.drawable.ic_m_cabin_filter,
+            "spark" to R.drawable.ic_m_spark,
+            "brake_pad" to R.drawable.ic_m_brake_pad,
+            "brake_fluid" to R.drawable.ic_m_brake_fluid,
+            "antifreeze" to R.drawable.ic_m_antifreeze,
+            "belt" to R.drawable.ic_m_belt,
+            "tyre" to R.drawable.ic_m_tyre,
+            "rotation" to R.drawable.ic_m_rotation,
+            "alignment" to R.drawable.ic_m_alignment,
+            "battery" to R.drawable.ic_m_battery,
+            "ac" to R.drawable.ic_m_ac,
+            "insurance" to R.drawable.ic_m_insurance,
+            "inspection" to R.drawable.ic_m_inspection,
+            "wash" to R.drawable.ic_m_wash,
+            "other" to R.drawable.ic_m_other,
+            "car" to R.drawable.ic_m_car,
+            "bulb" to R.drawable.ic_m_bulb,
+            "wiper" to R.drawable.ic_m_wiper,
+            "key" to R.drawable.ic_m_key,
+            "gear" to R.drawable.ic_m_gear,
+            "calendar" to R.drawable.ic_m_calendar,
+            "card" to R.drawable.ic_m_card,
+            "star" to R.drawable.ic_m_star
+        )
+
+        fun icon(type: Int, symbol: String = ""): Int =
+            SYMBOLS[symbol] ?: SYMBOLS.values.elementAtOrElse(type) { R.drawable.ic_m_other }
 
         /** Sorted by due date, nearest first. */
         fun load(context: Context): List<Maintenance> {
@@ -101,7 +132,7 @@ data class Maintenance(
             return (0 until array.length()).map {
                 val item = array.getJSONObject(it)
                 Maintenance(item.getInt("type"), item.getString("name"), item.getLong("due"), item.getInt("period"),
-                    item.optInt("dueKm"), item.optInt("periodKm"))
+                    item.optInt("dueKm"), item.optInt("periodKm"), item.optString("symbol"))
             }.sortedBy { it.due }
         }
 
@@ -110,7 +141,7 @@ data class Maintenance(
             items.forEach {
                 array.put(
                     JSONObject().put("type", it.type).put("name", it.name).put("due", it.due).put("period", it.period)
-                        .put("dueKm", it.dueKm).put("periodKm", it.periodKm)
+                        .put("dueKm", it.dueKm).put("periodKm", it.periodKm).put("symbol", it.symbol)
                 )
             }
             context.getSharedPreferences("maintenance", Context.MODE_PRIVATE)
