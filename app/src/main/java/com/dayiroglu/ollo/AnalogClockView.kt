@@ -3,13 +3,15 @@ package com.dayiroglu.ollo
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.SweepGradient
+import android.graphics.Shader
 import android.location.Location
 import android.util.AttributeSet
 import android.view.View
 import java.util.Calendar
+import java.util.Locale
 import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
@@ -44,21 +46,43 @@ class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, at
         val accent = Accent.color(context)
         val muted = context.getColor(R.color.muted)
         val turn = heading ?: 0f
-        ThreeDraw.dial(context, canvas, 151f, 149f, 14f)
+        ThreeDraw.face(context, canvas, 151f, 148f)
 
-        paint.style = Paint.Style.STROKE
-        paint.strokeWidth = 4f
-        paint.shader = SweepGradient(151f, 151f, intArrayOf(Theme3D.BLUE, accent, Theme3D.BLUE), null)
-        canvas.drawCircle(151f, 151f, 128f, paint)
-        paint.shader = null
+        // The same coloured frame as round the cockpit: a soft glow, the line and a faint one inside.
+        fun rim(alpha: Int, width: Float, radius: Float) {
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = width
+            paint.color = -1
+            paint.shader = LinearGradient(
+                3f, 0f, 299f, 0f,
+                (Theme3D.BLUE and 0x00FFFFFF) or (alpha shl 24), (accent and 0x00FFFFFF) or (alpha shl 24),
+                Shader.TileMode.CLAMP
+            )
+            canvas.drawCircle(151f, 151f, radius, paint)
+            paint.shader = null
+        }
+        rim(40, 7f, 147f)
+        rim(255, 3f, 147f)
+        rim(70, 1f, 142f)
 
+        // Ticks every ten degrees, long ones every thirty; north has the accent colour.
         paint.strokeCap = Paint.Cap.BUTT
         for (i in 0 until 36) {
-            val major = i % 9 == 0
-            paint.color = if (major) white else context.getColor(R.color.dial_tick)
-            paint.strokeWidth = if (major) 2.5f else 1.2f
-            hand(canvas, i * 10f - turn, if (major) -110f else -115f, 122f)
+            val major = i % 3 == 0
+            paint.color = if (i == 0) accent else if (major) white else muted
+            paint.strokeWidth = if (major) 3.5f else 1.8f
+            hand(canvas, i * 10f - turn, if (major) -123f else -129f, 140f)
         }
+
+        // The inner ring with its cross.
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = 1.2f
+        paint.color = white
+        paint.alpha = 45
+        canvas.drawCircle(151f, 151f, 78f, paint)
+        canvas.drawLine(73f, 151f, 229f, 151f, paint)
+        canvas.drawLine(151f, 73f, 151f, 229f, paint)
+        paint.alpha = 255
 
         paint.style = Paint.Style.FILL
         paint.isFakeBoldText = true
@@ -66,12 +90,12 @@ class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, at
         for (i in letters.indices) {
             val angle = Math.toRadians((i * 45f - turn).toDouble())
             val main = i % 2 == 0
-            paint.textSize = if (main) 23f else 14f
+            paint.textSize = if (main) 30f else 15f
             paint.color = if (i == 0) accent else if (main) white else muted
             canvas.drawText(
                 letters[i],
-                151f + 93f * sin(angle).toFloat(),
-                151f - 93f * cos(angle).toFloat() + paint.textSize * 0.36f,
+                151f + 103f * sin(angle).toFloat(),
+                151f - 103f * cos(angle).toFloat() + paint.textSize * 0.36f,
                 paint
             )
         }
@@ -79,28 +103,30 @@ class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, at
         // The mark at the top and the arrow in the middle stay still; the dial turns.
         paint.color = accent
         canvas.drawPath(Path().apply {
-            moveTo(151f, 38f)
-            lineTo(141f, 17f)
-            lineTo(161f, 17f)
+            moveTo(151f, 18f)
+            lineTo(142f, 3f)
+            lineTo(160f, 3f)
             close()
         }, paint)
-        paint.color = Theme3D.BLUE
+        paint.color = -1
+        paint.shader = LinearGradient(0f, 115f, 0f, 177f, 0xFF6FC4FF.toInt(), 0xFF2A6FD6.toInt(), Shader.TileMode.CLAMP)
         canvas.drawPath(Path().apply {
-            moveTo(151f, 92f)
-            lineTo(175f, 152f)
-            lineTo(151f, 139f)
-            lineTo(127f, 152f)
+            moveTo(151f, 114f)
+            lineTo(173f, 177f)
+            lineTo(151f, 162f)
+            lineTo(129f, 177f)
             close()
         }, paint)
+        paint.shader = null
 
         val names = resources.getStringArray(R.array.compass_long)
+        val name = heading?.let { names[((it + 22.5f) / 45).toInt() % 8].uppercase(Locale.getDefault()) } ?: "--"
         paint.color = white
-        paint.textSize = 20f
-        canvas.drawText(heading?.let { names[((it + 22.5f) / 45).toInt() % 8] } ?: "--", 151f, 183f, paint)
+        paint.textSize = 19f
+        canvas.drawText(name, 151f, 106f, paint)
+        paint.textSize = 18f
+        canvas.drawText(heading?.let { "${it.roundToInt() % 360}°" } ?: "--°", 151f, 211f, paint)
         paint.isFakeBoldText = false
-        paint.color = muted
-        paint.textSize = 17f
-        canvas.drawText(heading?.let { "${it.roundToInt() % 360}°" } ?: "", 151f, 207f, paint)
     }
 
     private val tick = object : Runnable {

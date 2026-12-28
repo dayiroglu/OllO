@@ -55,12 +55,26 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         val text = context.getColor(R.color.text)
         val muted = context.getColor(R.color.muted)
         ThreeDraw.dial(context, canvas, 145f, 143f, 12f)
+
+        // The same ring of bars as the speed gauge, all dim, and the thin ring inside it.
         paint.style = Paint.Style.STROKE
-        paint.strokeWidth = 3f
-        paint.color = Theme3D.BLUE
-        canvas.drawArc(27f, 27f, 263f, 263f, 135f, 135f, false, paint)
-        paint.color = accent
-        canvas.drawArc(27f, 27f, 263f, 263f, 270f, 135f, false, paint)
+        paint.strokeCap = Paint.Cap.BUTT
+        paint.strokeWidth = 6f
+        val count = 50
+        for (i in 0 until count) {
+            val share = i / (count - 1f)
+            paint.color = Theme3D.mix(Theme3D.BLUE, accent, share)
+            paint.alpha = 65
+            canvas.save()
+            canvas.rotate(135f + share * 270f, 145f, 145f)
+            canvas.drawLine(245f, 145f, 268f, 145f, paint)
+            canvas.restore()
+        }
+        paint.strokeWidth = 1.5f
+        paint.color = text
+        paint.alpha = 55
+        canvas.drawArc(55f, 55f, 235f, 235f, 135f, 270f, false, paint)
+        paint.alpha = 255
 
         Tracker.rollOver(context)
         val store = Tracker.store(context)
@@ -71,25 +85,27 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         val locale = Locale.getDefault()
 
         paint.style = Paint.Style.FILL
-        paint.isFakeBoldText = true
-        paint.color = accent
-        paint.textSize = 19f
-        canvas.drawText("TRIP", 145f, 76f, paint)
-        paint.color = text
-        paint.textSize = 62f
-        canvas.drawText(String.format(locale, "%.1f", Units.trip(context, km)), 145f, 140f, paint)
         paint.color = muted
         paint.textSize = 18f
-        canvas.drawText(Units.distance(context), 145f, 162f, paint)
+        canvas.drawText("TRIP", 145f, 94f, paint)
+        paint.isFakeBoldText = true
         paint.color = text
-        paint.textSize = 21f
-        canvas.drawText(String.format(locale, "%d:%02d", minutes / 60, minutes % 60), 98f, 200f, paint)
-        canvas.drawText("$average ${if (Units.mph(context)) "mph" else "km/h"}", 188f, 200f, paint)
+        paint.textSize = 60f
+        canvas.drawText(String.format(locale, "%.1f", Units.trip(context, km)), 145f, 154f, paint)
+        paint.isFakeBoldText = false
+        paint.color = accent
+        paint.textSize = 19f
+        canvas.drawText(Units.distance(context), 145f, 177f, paint)
+        paint.isFakeBoldText = true
+        paint.color = text
+        paint.textSize = 18f
+        canvas.drawText(String.format(locale, "%d:%02d", minutes / 60, minutes % 60), 107f, 206f, paint)
+        canvas.drawText("$average ${if (Units.mph(context)) "mph" else "km/h"}", 180f, 206f, paint)
         paint.isFakeBoldText = false
         paint.color = muted
-        paint.textSize = 16f
+        paint.textSize = 14f
         val odometer = Car.odometer(context)?.let { String.format(locale, "%,d", it) } ?: "--"
-        canvas.drawText("ODO $odometer ${Units.care(context)}", 145f, 232f, paint)
+        canvas.drawText("ODO $odometer ${Units.care(context)}", 145f, 229f, paint)
     }
 
     private fun drawThree(canvas: Canvas) {
