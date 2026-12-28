@@ -128,10 +128,30 @@ class DiscView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         canvas.drawCircle(151f, 151f, 8f, paint)
     }
 
+    /** The 3D theme shows sound bars where the classic dial has the cover. */
+    private fun drawEqualizer(canvas: Canvas) {
+        ThreeDraw.face(context, canvas, 151f, 92f)
+        val accent = Accent.color(context)
+        val time = android.os.SystemClock.uptimeMillis() / 1000.0
+        val bars = 11
+        paint.style = Paint.Style.FILL
+        for (i in 0 until bars) {
+            val envelope = 0.45f + 0.55f * sin(Math.PI * (i + 0.5) / bars).toFloat()
+            val wave = if (playing) abs(sin(time * 3.1 + i * 0.9) * sin(time * 1.3 + i * 0.47))
+            else abs(sin(i * 1.3) * 0.5)
+            val half = 6f + 50f * envelope * wave.toFloat()
+            val x = 151f + (i - bars / 2) * 13f
+            paint.color = Theme3D.mix(Theme3D.BLUE, accent, i / (bars - 1f))
+            canvas.drawRoundRect(x - 4f, 151f - half, x + 4f, 151f + half, 4f, 4f, paint)
+        }
+    }
+
     // The bars move with a pattern, not the real audio: that would need microphone permission.
     private fun drawDial(canvas: Canvas) {
         drawGrooves(canvas, 125f, 52f, 8f)
-        if (shader != null) {
+        if (Theme3D.on) {
+            drawEqualizer(canvas)
+        } else if (shader != null) {
             paint.style = Paint.Style.FILL
             paint.shader = shader
             paint.color = Color.WHITE
