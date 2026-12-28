@@ -56,6 +56,16 @@ class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, at
             hand(canvas, i * 6f, if (major) -118f else -126f, 134f)
         }
 
+        if (Theme3D.on) {
+            // The thin inner ring.
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 1.5f
+            paint.color = white
+            paint.alpha = 50
+            canvas.drawCircle(151f, 151f, 78f, paint)
+            paint.alpha = 255
+        }
+
         paint.style = Paint.Style.FILL
         paint.color = white
         paint.textSize = 23f

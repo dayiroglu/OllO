@@ -41,4 +41,6 @@
     <color name="three_key_bottom">#171B25</color>
     <color name="three_face">#262D3D</color>
     <color name="three_face_edge">#080A0F</color>
+    <color name="three_core_top">#1D2538</color>
+    <color name="three_core_bottom">#111520</color>
 </resources>

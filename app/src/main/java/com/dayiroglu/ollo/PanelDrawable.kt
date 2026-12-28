@@ -21,7 +21,11 @@ class PanelDrawable(
     private val bottom: Int,
     private val border: Float,
     private val glow: Boolean = false,
-    private val ring: Float = 0f
+    private val ring: Float = 0f,
+    /** A second, filled panel inside, [core] in from the border. */
+    private val core: Float = 0f,
+    private val coreTop: Int = 0,
+    private val coreBottom: Int = 0
 ) : Drawable() {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val box = RectF()
@@ -61,6 +65,13 @@ class PanelDrawable(
             box.inset(ring, ring)
             val inner = minOf(maxOf(0f, round - ring), box.height() / 2)
             canvas.drawRoundRect(box, inner, inner, paint)
+        }
+        if (core > 0) {
+            box.inset(core - ring, core - ring)
+            val inside = minOf(maxOf(0f, round - core), box.height() / 2)
+            paint.style = Paint.Style.FILL
+            paint.shader = LinearGradient(0f, box.top, 0f, box.bottom, coreTop, coreBottom, Shader.TileMode.CLAMP)
+            canvas.drawRoundRect(box, inside, inside, paint)
         }
         paint.shader = null
     }

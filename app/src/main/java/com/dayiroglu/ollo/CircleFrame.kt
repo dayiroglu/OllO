@@ -13,7 +13,11 @@ class CircleFrame(context: Context, attrs: AttributeSet?) : FrameLayout(context,
     // The records of the music page stay large on squarer screens too.
     private val records get() = (0 until childCount).any { getChildAt(it) is DiscView }
 
-    private fun size(width: Int, height: Int) = min(height * 0.84f, width * if (records) 0.32f else 0.30f).toInt()
+    // The 3D dials of the home page are larger, mostly felt on squarer head units.
+    private val dials get() = Theme3D.on && (0 until childCount).any { getChildAt(it) is SpeedGaugeView }
+
+    private fun size(width: Int, height: Int) =
+        min(height * 0.84f, width * if (dials) 0.33f else if (records) 0.32f else 0.30f).toInt()
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
@@ -35,7 +39,7 @@ class CircleFrame(context: Context, attrs: AttributeSet?) : FrameLayout(context,
         val size = size(width, height)
         val inset = (height - size) / 2
         // A record smaller than the cockpit end may sit closer to the side than its centre.
-        val side = if (records) min(inset, (height * 0.085f).toInt()) else inset
+        val side = if (records || dials) min(inset, (height * 0.085f).toInt()) else inset
         for (i in 0 until childCount) {
             val child = getChildAt(i)
             val x = when (child.tag) {

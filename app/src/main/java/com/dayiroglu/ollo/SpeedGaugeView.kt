@@ -3,9 +3,7 @@ package com.dayiroglu.ollo
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.LinearGradient
 import android.graphics.Paint
-import android.graphics.Shader
 import android.util.AttributeSet
 import android.view.View
 import kotlin.math.abs
@@ -54,37 +52,35 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         }
         paint.alpha = 255
 
-        ThreeDraw.face(context, canvas, 145f, 87f)
+        // A thin ring, open at the bottom for the gear pill.
         paint.style = Paint.Style.STROKE
-        paint.strokeWidth = 2f
-        paint.color = -1
-        paint.shader = LinearGradient(
-            58f, 0f, 232f, 0f, Theme3D.BLUE, if (warning) LOW_RED else accent, Shader.TileMode.CLAMP
-        )
-        canvas.drawCircle(145f, 145f, 87f, paint)
-        paint.shader = null
+        paint.strokeWidth = 1.5f
+        paint.color = text
+        paint.alpha = 55
+        canvas.drawArc(55f, 55f, 235f, 235f, 135f, 270f, false, paint)
+        paint.alpha = 255
 
         paint.style = Paint.Style.FILL
         paint.isFakeBoldText = true
         paint.color = if (warning) LOW_RED else text
-        paint.textSize = 66f
-        canvas.drawText(speed?.toString() ?: "--", 145f, 152f, paint)
+        paint.textSize = 70f
+        canvas.drawText(speed?.toString() ?: "--", 145f, 159f, paint)
         paint.color = if (warning) LOW_RED else accent
-        paint.textSize = 18f
-        canvas.drawText(if (Units.mph(context)) "mph" else "km/h", 145f, 176f, paint)
+        paint.textSize = 19f
+        canvas.drawText(if (Units.mph(context)) "mph" else "km/h", 145f, 188f, paint)
 
-        // N while standing, D while moving; it stays inside the inner circle.
+        // N while standing, D while moving.
         val moving = (speed ?: 0) > 0
         paint.color = context.getColor(R.color.three_face_edge)
-        canvas.drawRoundRect(111f, 186f, 179f, 208f, 11f, 11f, paint)
+        canvas.drawRoundRect(105f, 203f, 185f, 233f, 15f, 15f, paint)
         paint.color = context.getColor(R.color.three_key_top)
-        val left = if (moving) 146f else 113f
-        canvas.drawRoundRect(left, 188f, left + 31f, 206f, 9f, 9f, paint)
-        paint.textSize = 13f
+        val left = if (moving) 146f else 108f
+        canvas.drawRoundRect(left, 206f, left + 36f, 230f, 12f, 12f, paint)
+        paint.textSize = 17f
         paint.color = if (moving) context.getColor(R.color.muted) else accent
-        canvas.drawText("N", 128.5f, 202f, paint)
+        canvas.drawText("N", 126f, 224f, paint)
         paint.color = if (moving) accent else context.getColor(R.color.muted)
-        canvas.drawText("D", 161.5f, 202f, paint)
+        canvas.drawText("D", 164f, 224f, paint)
         paint.isFakeBoldText = false
     }
 

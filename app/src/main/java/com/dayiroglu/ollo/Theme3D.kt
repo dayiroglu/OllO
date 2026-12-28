@@ -77,8 +77,11 @@ object Theme3D {
     }
 
     fun cluster(activity: Activity, warning: Int?) {
-        activity.findViewById<View>(R.id.cluster)?.background = panel(
-            activity, 999f, warning ?: BLUE, warning ?: Accent.color(activity), 3f, glow = true, ring = 12f
+        activity.findViewById<View>(R.id.cluster)?.background = PanelDrawable(
+            dp(activity, 999f), warning ?: BLUE, warning ?: Accent.color(activity),
+            activity.getColor(R.color.three_top), activity.getColor(R.color.three_bottom),
+            dp(activity, 3f), true, dp(activity, 7f),
+            dp(activity, 14f), activity.getColor(R.color.three_core_top), activity.getColor(R.color.three_core_bottom)
         )
         activity.findViewById<View>(R.id.cluster_ring)?.background = null
     }
@@ -90,8 +93,8 @@ object Theme3D {
         fun view(id: Int) = activity.findViewById<View>(id)
         activity.findViewById<ViewGroup>(android.R.id.content).getChildAt(0)
             ?.setBackgroundColor(activity.getColor(R.color.three_background))
-        view(R.id.dock)?.background = panel(activity, 33f, BLUE, mix(BLUE, accent, 0.15f))
-        for (id in intArrayOf(R.id.btn_nav, R.id.btn_theme)) view(id)?.background = panel(activity, 999f, BLUE, BLUE, 2.5f)
+        view(R.id.dock)?.background = panel(activity, 33f, BLUE, accent, 2f)
+        for (id in intArrayOf(R.id.btn_nav, R.id.btn_theme)) view(id)?.background = panel(activity, 999f, BLUE, accent, 2.5f)
         view(R.id.card_maintenance)?.background = panel(activity, 28f, BLUE, middle)
         view(R.id.card_weather)?.background = panel(activity, 28f, middle, accent)
         for (id in intArrayOf(R.id.btn_wifi, R.id.btn_bluetooth, R.id.btn_voice, R.id.btn_settings)) {
@@ -153,10 +156,7 @@ object Theme3D {
             val row = LayoutInflater.from(context).inflate(R.layout.row_maintenance_3d, parent, false)
             row.findViewById<ImageView>(R.id.icon).apply {
                 setImageResource(item.icon)
-                imageTintList = ColorStateList.valueOf(-1)
-                background = GradientDrawable(
-                    GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(mix(color, -1, 0.4f), color, mix(color, 0, 0.25f))
-                ).apply { cornerRadius = dp(context, 9f) }
+                imageTintList = ColorStateList.valueOf(color)
             }
             row.findViewById<TextView>(R.id.title).text = item.title(context)
             row.findViewById<TextView>(R.id.left).text = item.left(context)
