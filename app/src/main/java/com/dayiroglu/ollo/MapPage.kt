@@ -68,6 +68,20 @@ class MapPage(private val activity: Activity) {
         }
     }
 
+    /**
+     * The drawn map grows very slightly while the cockpit opens and draws back while it closes;
+     * [share] is how much of the lower cards shows. Nothing is drawn again for this.
+     */
+    fun stretch(share: Float) {
+        val view = shown() ?: return
+        // Around the middle of the narrow cockpit, so the car stays where it is.
+        view.pivotX = view.width / 2f
+        view.pivotY = narrow / 2f
+        val scale = 1f + STRETCH * (1f - share.coerceIn(0f, 1f))
+        view.scaleX = scale
+        view.scaleY = scale
+    }
+
     private fun shown(): View? = web ?: offline?.view
 
     private val prefs = activity.getSharedPreferences(SettingsActivity.PREFS, Activity.MODE_PRIVATE)
@@ -178,6 +192,7 @@ class MapPage(private val activity: Activity) {
     }
 
     companion object {
+        private const val STRETCH = 0.025f
         const val HEADING = "map_heading"
         const val TILT = "map_tilt"
         const val ZOOM = "map_zoom"

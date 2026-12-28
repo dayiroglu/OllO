@@ -351,12 +351,14 @@ class MainActivity : Activity() {
             params.bottomMargin = (fullMargin * share).toInt()
             cards.alpha = share
             cards.layoutParams = params
+            map.stretch(share)
         }
         fun finish() {
             cards.post {
                 browser.release()
             }
             set(1f)
+            map.stretch(if (expanded) 0f else 1f)
             params.height = ViewGroup.LayoutParams.WRAP_CONTENT
             cards.alpha = 1f
             cards.visibility = if (expanded) View.GONE else View.VISIBLE
