@@ -35,13 +35,19 @@ class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, at
         val orange = Accent.color(context)
         // Drawn on a 302 x 302 grid, centre 151.
         canvas.scale(width / 302f, height / 302f)
-        paint.style = Paint.Style.FILL
-        paint.color = context.getColor(R.color.dial_face)
-        canvas.drawCircle(151f, 151f, 150f, paint)
-        paint.style = Paint.Style.STROKE
-        paint.strokeWidth = 2f
-        paint.color = orange
-        canvas.drawCircle(151f, 151f, 149f, paint)
+        if (Theme3D.on) {
+            // Plain chrome, straight onto the face.
+            ThreeDraw.dial(context, canvas, 151f, 149f, 14f)
+            paint.style = Paint.Style.STROKE
+        } else {
+            paint.style = Paint.Style.FILL
+            paint.color = context.getColor(R.color.dial_face)
+            canvas.drawCircle(151f, 151f, 150f, paint)
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 2f
+            paint.color = orange
+            canvas.drawCircle(151f, 151f, 149f, paint)
+        }
 
         for (i in 0 until 60) {
             val major = i % 5 == 0
@@ -65,6 +71,7 @@ class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, at
         val second = now.get(Calendar.SECOND)
         paint.strokeCap = Paint.Cap.ROUND
         paint.color = white
+        if (Theme3D.on) paint.setShadowLayer(3f, 0f, 3f, 0x60000000)
         paint.strokeWidth = 7f
         hand(canvas, (now.get(Calendar.HOUR) + minute / 60f) * 30f, 20f, 70f)
         paint.strokeWidth = 4.5f
@@ -73,6 +80,7 @@ class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, at
         paint.strokeWidth = 2f
         hand(canvas, second * 6f, 28f, 118f)
         paint.strokeCap = Paint.Cap.BUTT
+        paint.clearShadowLayer()
 
         canvas.drawCircle(151f, 151f, 8f, paint)
         paint.color = context.getColor(R.color.dial_face)

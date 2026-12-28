@@ -68,6 +68,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         Autoplay.start(this)
         look = Look.signature(this)
+        Theme3D.start(this)
         light = Look.isLight(this)
         val dockSide = SettingsActivity.dockSide(this)
         val landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -75,6 +76,10 @@ class MainActivity : Activity() {
         setContentView(if (wide && landscape) R.layout.activity_main_bottom else R.layout.activity_main)
         if (landscape && dockSide == "right") moveDockRight()
         if (landscape && dockSide == "top") moveDockTop()
+        if (Theme3D.on) {
+            Theme3D.weatherCard(this)
+            Theme3D.shape(this)
+        }
         findViewById<View>(R.id.card_maintenance).setOnClickListener {
             MaintenanceDialogs.details(this) { showMaintenance() }
         }
@@ -107,6 +112,7 @@ class MainActivity : Activity() {
             dots.selected = cards.take(it).count { on -> on }
             // The map and the browser have the pull button where the dots are.
             dots.visibility = if (it >= BROWSER) View.INVISIBLE else View.VISIBLE
+            Theme3D.page(this, it)
             expand(false, animate = false)
             fuel.active = it == FUEL
             fuel.show()
@@ -142,6 +148,10 @@ class MainActivity : Activity() {
         Dock.build(this, findViewById(R.id.dock), { function ->
             if (function.page >= 0) pager.show(function.page) else Dock.run(this, function)
         }) { recreate() }
+        if (Theme3D.on) {
+            Theme3D.paint(this)
+            Theme3D.page(this, pager.page)
+        }
         open(R.id.btn_wifi, Intent(Settings.ACTION_WIFI_SETTINGS))
         open(R.id.btn_bluetooth, Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
         findViewById<View>(R.id.btn_voice)?.apply {
@@ -256,8 +266,11 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun showMaintenance() =
-        Maintenance.show(findViewById(R.id.maintenance_rows), Maintenance.load(this).take(2), false)
+    private fun showMaintenance() {
+        val rows = findViewById<LinearLayout>(R.id.maintenance_rows)
+        val items = Maintenance.load(this).take(2)
+        if (Theme3D.on) Theme3D.maintenance(rows, items) else Maintenance.show(rows, items, false)
+    }
 
     override fun onResume() {
         super.onResume()

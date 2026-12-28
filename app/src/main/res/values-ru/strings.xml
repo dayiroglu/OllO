@@ -348,6 +348,25 @@
     <string name="voice_volume_up">Громче</string>
     <string name="voice_volume_down">Тише</string>
     <string name="voice_mute">Без звука</string>
+    <string name="theme">Тема</string>
+    <string name="theme_hint">3D работает в альбомной ориентации; в портретной остаётся классика</string>
+    <string name="theme_classic">Классика</string>
+    <string name="theme_three">3D</string>
+    <string name="theme_free">Бесплатно</string>
+    <string name="theme_selected">✓ Выбрана</string>
+    <string name="theme_locked">🔒 Закрыта</string>
+    <string name="theme_unlocked">Открыта</string>
+    <string name="theme_donate">♥ Пожертвовать и открыть</string>
+    <string name="unlock_title">Открыть 3D-тему</string>
+    <string name="unlock_text">Сделайте разовое пожертвование, отправьте разработчику этот код устройства и введите полученный ключ. Ключ работает только на этом устройстве.</string>
+    <string name="unlock_iban">IBAN: скоро</string>
+    <string name="unlock_code">Код устройства (нажмите, чтобы скопировать)</string>
+    <string name="unlock_key_hint">Вставьте ключ</string>
+    <string name="unlock_file">Из файла</string>
+    <string name="unlock_open">Открыть</string>
+    <string name="unlock_bad">Этот ключ не для этого устройства</string>
+    <string name="unlock_done">3D-тема открыта, спасибо!</string>
+    <string name="copied">Скопировано</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>

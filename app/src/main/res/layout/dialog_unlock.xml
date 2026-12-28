@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="380dp" android:layout_height="wrap_content">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="@string/unlock_title" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/text" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/unlock_text" android:textSize="13sp" android:textColor="@color/muted" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/unlock_iban" android:textSize="14sp" android:textColor="@color/text" android:textIsSelectable="true" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/unlock_code" android:textSize="12sp" android:textColor="@color/muted" />
+    <TextView android:id="@+id/unlock_code" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="4dp" android:gravity="center" android:background="@drawable/button" android:clickable="true" android:focusable="true" android:typeface="monospace" android:textSize="20sp" android:textColor="@color/text" />
+    <EditText android:id="@+id/unlock_key" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="@string/unlock_key_hint" android:inputType="textNoSuggestions|textVisiblePassword" android:imeOptions="flagNoExtractUi" android:singleLine="true" android:textSize="13sp" android:textColor="@color/text" android:textColorHint="@color/muted" android:importantForAutofill="no" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="10dp">
+      <TextView android:id="@+id/unlock_file" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="10dp" android:gravity="center" android:background="@drawable/button" android:clickable="true" android:focusable="true" android:text="@string/unlock_file" android:textColor="@color/text" />
+      <TextView android:id="@+id/unlock_open" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:clickable="true" android:focusable="true" android:text="@string/unlock_open" android:textStyle="bold" android:textColor="#FFFFFF" />
+    </LinearLayout>
+  </LinearLayout>
+</ScrollView>

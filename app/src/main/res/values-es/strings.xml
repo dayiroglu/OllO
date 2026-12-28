@@ -348,6 +348,25 @@
     <string name="voice_volume_up">Subiendo volumen</string>
     <string name="voice_volume_down">Bajando volumen</string>
     <string name="voice_mute">Silenciado</string>
+    <string name="theme">Tema</string>
+    <string name="theme_hint">3D se usa en pantallas horizontales; en vertical se mantiene el clásico</string>
+    <string name="theme_classic">Clásico</string>
+    <string name="theme_three">3D</string>
+    <string name="theme_free">Gratis</string>
+    <string name="theme_selected">✓ Elegido</string>
+    <string name="theme_locked">🔒 Bloqueado</string>
+    <string name="theme_unlocked">Desbloqueado</string>
+    <string name="theme_donate">♥ Dona para desbloquear</string>
+    <string name="unlock_title">Desbloquear el tema 3D</string>
+    <string name="unlock_text">Haz una donación única, envía este código de dispositivo al desarrollador e introduce la clave que recibas. Solo funciona en este dispositivo.</string>
+    <string name="unlock_iban">IBAN: próximamente</string>
+    <string name="unlock_code">Código del dispositivo (toca para copiar)</string>
+    <string name="unlock_key_hint">Pega la clave</string>
+    <string name="unlock_file">De un archivo</string>
+    <string name="unlock_open">Desbloquear</string>
+    <string name="unlock_bad">Esta clave no es de este dispositivo</string>
+    <string name="unlock_done">Tema 3D desbloqueado, ¡gracias!</string>
+    <string name="copied">Copiado</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

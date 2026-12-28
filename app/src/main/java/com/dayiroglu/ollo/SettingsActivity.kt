@@ -105,6 +105,7 @@ class SettingsActivity : Activity() {
     }
 
     private fun showLook() {
+        ThemePicker.show(this)
         val rows = rows(R.id.page_look_more)
         fun put(key: String, value: Int) {
             prefs.edit().putInt(key, value).apply()
@@ -570,6 +571,10 @@ class SettingsActivity : Activity() {
     }
 
     override fun onActivityResult(request: Int, result: Int, data: Intent?) {
+        if (request == ThemePicker.PICK_KEY) {
+            if (result == RESULT_OK) data?.data?.let { ThemePicker.picked(this, it) }
+            return
+        }
         val uri = data?.data
         if (result == RESULT_OK && uri != null && request == BACKUP_SAVE) {
             try {

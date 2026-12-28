@@ -37,6 +37,7 @@ object Accent {
     fun cluster(activity: Activity) {
         val portrait = activity.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
         val stroke = if (alarm || speeding) LOW_RED else color(activity)
+        if (Theme3D.on) return Theme3D.cluster(activity, if (alarm || speeding) LOW_RED else null)
         activity.findViewById<View>(R.id.cluster)?.background =
             shape(activity, activity.getColor(R.color.surface), if (portrait) 180f else 999f, stroke, 2f)
     }
@@ -126,6 +127,7 @@ object Accent {
             it.background = shape(activity, mix(activity, well, 0.16f), 999f)
             it.setTextColor(accent)
         }
+        if (Theme3D.on) Theme3D.paint(activity)
         redraw(activity.window.decorView)
     }
 

@@ -121,6 +121,7 @@ object Dock {
                     setPadding(pad, pad, pad, pad)
                 } else {
                     setImageResource(function(activity, slot).icon)
+                    tag = function(activity, slot)
                     imageTintList = ColorStateList.valueOf(activity.getColor(R.color.text))
                     val pad = dp(size * 27 / 100)
                     setPadding(pad, pad, pad, pad)

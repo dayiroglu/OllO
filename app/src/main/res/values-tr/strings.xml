@@ -348,6 +348,25 @@
     <string name="voice_volume_up">Ses açılıyor</string>
     <string name="voice_volume_down">Ses kısılıyor</string>
     <string name="voice_mute">Sessiz</string>
+    <string name="theme">Tema</string>
+    <string name="theme_hint">3D yatay ekranda görünür; dikey ekran klasik kalır</string>
+    <string name="theme_classic">Klasik</string>
+    <string name="theme_three">3D</string>
+    <string name="theme_free">Ücretsiz</string>
+    <string name="theme_selected">✓ Seçili</string>
+    <string name="theme_locked">🔒 Kilitli</string>
+    <string name="theme_unlocked">Açık</string>
+    <string name="theme_donate">♥ Bağış yap, aç</string>
+    <string name="unlock_title">3D temayı aç</string>
+    <string name="unlock_text">Bir kez bağış yapın, bu cihaz kodunu geliştiriciye gönderin ve size verilen anahtarı girin. Anahtar yalnız bu cihazda çalışır.</string>
+    <string name="unlock_iban">IBAN: yakında</string>
+    <string name="unlock_code">Cihaz kodu (kopyalamak için dokunun)</string>
+    <string name="unlock_key_hint">Anahtarı yapıştırın</string>
+    <string name="unlock_file">Dosyadan</string>
+    <string name="unlock_open">Aç</string>
+    <string name="unlock_bad">Bu anahtar bu cihaza ait değil</string>
+    <string name="unlock_done">3D tema açıldı, teşekkürler!</string>
+    <string name="copied">Kopyalandı</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>

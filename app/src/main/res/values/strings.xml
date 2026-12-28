@@ -348,6 +348,25 @@
     <string name="voice_volume_up">Volume up</string>
     <string name="voice_volume_down">Volume down</string>
     <string name="voice_mute">Muted</string>
+    <string name="theme">Theme</string>
+    <string name="theme_hint">3D is used on landscape screens; portrait stays classic</string>
+    <string name="theme_classic">Classic</string>
+    <string name="theme_three">3D</string>
+    <string name="theme_free">Free</string>
+    <string name="theme_selected">✓ Selected</string>
+    <string name="theme_locked">🔒 Locked</string>
+    <string name="theme_unlocked">Unlocked</string>
+    <string name="theme_donate">♥ Donate to unlock</string>
+    <string name="unlock_title">Unlock the 3D theme</string>
+    <string name="unlock_text">Donate once, send this device code to the developer and enter the key you get back. The key only works on this device.</string>
+    <string name="unlock_iban">IBAN: coming soon</string>
+    <string name="unlock_code">Device code (tap to copy)</string>
+    <string name="unlock_key_hint">Paste the key</string>
+    <string name="unlock_file">From file</string>
+    <string name="unlock_open">Unlock</string>
+    <string name="unlock_bad">This key is not for this device</string>
+    <string name="unlock_done">3D theme unlocked, thank you!</string>
+    <string name="copied">Copied</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

@@ -348,6 +348,25 @@
     <string name="voice_volume_up">आवाज़ बढ़ाई</string>
     <string name="voice_volume_down">आवाज़ घटाई</string>
     <string name="voice_mute">म्यूट</string>
+    <string name="theme">थीम</string>
+    <string name="theme_hint">3D आड़ी स्क्रीन पर दिखता है; खड़ी स्क्रीन क्लासिक रहती है</string>
+    <string name="theme_classic">क्लासिक</string>
+    <string name="theme_three">3D</string>
+    <string name="theme_free">मुफ़्त</string>
+    <string name="theme_selected">✓ चुनी हुई</string>
+    <string name="theme_locked">🔒 बंद</string>
+    <string name="theme_unlocked">खुली</string>
+    <string name="theme_donate">♥ दान करें और खोलें</string>
+    <string name="unlock_title">3D थीम खोलें</string>
+    <string name="unlock_text">एक बार दान करें, यह डिवाइस कोड डेवलपर को भेजें और मिली हुई कुंजी डालें। कुंजी केवल इसी डिवाइस पर चलती है।</string>
+    <string name="unlock_iban">IBAN: जल्द</string>
+    <string name="unlock_code">डिवाइस कोड (कॉपी करने के लिए छुएँ)</string>
+    <string name="unlock_key_hint">कुंजी चिपकाएँ</string>
+    <string name="unlock_file">फ़ाइल से</string>
+    <string name="unlock_open">खोलें</string>
+    <string name="unlock_bad">यह कुंजी इस डिवाइस की नहीं है</string>
+    <string name="unlock_done">3D थीम खुल गई, धन्यवाद!</string>
+    <string name="copied">कॉपी हो गया</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>

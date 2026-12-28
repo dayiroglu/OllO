@@ -20,6 +20,7 @@
     <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="20dp">
             <LinearLayout android:id="@+id/page_look" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="16dp">
+                <include layout="@layout/theme_picker" />
                 <LinearLayout android:id="@+id/page_look_more" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
             </LinearLayout>
             <LinearLayout android:id="@+id/page_dock" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="16dp">

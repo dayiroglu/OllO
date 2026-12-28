@@ -32,4 +32,11 @@
     <color name="seek_track">#B7BBC4</color>
     <color name="song_pill">#14000000</color>
     <color name="song_pill_line">#24000000</color>
+    <color name="three_background">#EEF0F4</color>
+    <color name="three_top">#FFFFFF</color>
+    <color name="three_bottom">#E8EBF1</color>
+    <color name="three_key_top">#FFFFFF</color>
+    <color name="three_key_bottom">#DCE1EA</color>
+    <color name="three_face">#FFFFFF</color>
+    <color name="three_face_edge">#DDE2EB</color>
 </resources>
