@@ -336,6 +336,18 @@
     <string name="card_records">Discos</string>
     <string name="card_player">OllO</string>
     <string name="icon_pick">Elegir icono</string>
+    <string name="voice_language">es-ES</string>
+    <string name="voice_listening">Escuchando…</string>
+    <string name="voice_examples">“abre el mapa”, “siguiente canción”, “baja el volumen”</string>
+    <string name="voice_unknown">No lo he entendido</string>
+    <string name="voice_missing">Sin reconocimiento de voz</string>
+    <string name="voice_missing_hint">Este dispositivo no reconoce la voz. Mantén pulsado el botón para el asistente del sistema.</string>
+    <string name="voice_again">Reintentar</string>
+    <string name="voice_card_off">Esta tarjeta está desactivada</string>
+    <string name="voice_done">Hecho</string>
+    <string name="voice_volume_up">Subiendo volumen</string>
+    <string name="voice_volume_down">Bajando volumen</string>
+    <string name="voice_mute">Silenciado</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

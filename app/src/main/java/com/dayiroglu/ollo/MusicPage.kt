@@ -144,6 +144,20 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         activity.findViewById<View>(R.id.music_next).setOnClickListener { skip(1, KeyEvent.KEYCODE_MEDIA_NEXT) }
     }
 
+    /** For the voice commands. */
+    fun next(direction: Int) =
+        skip(direction, if (direction > 0) KeyEvent.KEYCODE_MEDIA_NEXT else KeyEvent.KEYCODE_MEDIA_PREVIOUS)
+
+    fun resume() {
+        if (LocalPlayer.last) LocalPlayer.resume()
+        else if (!audio.isMusicActive) play.performClick()
+    }
+
+    fun pause() {
+        if (LocalPlayer.playing) LocalPlayer.pause()
+        else if (audio.isMusicActive) key(KeyEvent.KEYCODE_MEDIA_PAUSE)
+    }
+
     private fun skip(direction: Int, code: Int) {
         if (LocalPlayer.last) LocalPlayer.step(activity, direction) else key(code)
     }

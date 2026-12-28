@@ -9,6 +9,8 @@ import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.media.AudioManager
 import android.content.res.Configuration
 import android.os.Bundle
 import android.provider.Settings
@@ -27,6 +29,9 @@ import android.widget.Toast
 
 class MainActivity : Activity() {
     private companion object {
+        const val HOME = 0
+        const val MUSIC = 1
+        const val RADIO = 2
         const val PHONE = 3
         const val FUEL = 4
         const val BROWSER = 5
@@ -139,7 +144,14 @@ class MainActivity : Activity() {
         }) { recreate() }
         open(R.id.btn_wifi, Intent(Settings.ACTION_WIFI_SETTINGS))
         open(R.id.btn_bluetooth, Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
-        open(R.id.btn_voice, Intent(Intent.ACTION_VOICE_COMMAND))
+        findViewById<View>(R.id.btn_voice)?.apply {
+            setOnClickListener { listen() }
+            // The phone's own assistant stays one long press away.
+            setOnLongClickListener {
+                Dock.assistant(this@MainActivity)
+                true
+            }
+        }
         open(R.id.btn_settings, Intent(this, SettingsActivity::class.java))
 
         val theme = findViewById<ImageButton>(R.id.btn_theme)
@@ -259,6 +271,7 @@ class MainActivity : Activity() {
         music.start()
         radio.start()
         fuel.show()
+        if (LocalPlayer.tracks.isEmpty() && LocalPlayer.allowed(this)) LocalPlayer.load(this)
         if (pager.page == PHONE) phone.load()
         browser.resume()
         map.resume()
@@ -298,6 +311,7 @@ class MainActivity : Activity() {
         TripService.sync(this)
         if (requestCode == MusicPage.PERMISSION) LocalPlayer.load(this)
         if (requestCode == 2) phone.load()
+        if (requestCode == VoiceDialog.PERMISSION && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) listen()
     }
 
     override fun onDestroy() {
@@ -390,6 +404,85 @@ class MainActivity : Activity() {
                 }
             })
             start()
+        }
+    }
+
+    fun listen() = VoiceDialog(this) { understand(it) }.show()
+
+    /** The action a sentence asks for, or null when it means nothing here. */
+    private fun understand(spoken: String): VoiceDialog.Outcome? {
+        val language = getString(R.string.voice_language).substringBefore('-')
+        val stations = RadioPlayer.favorites(this)
+        val radio = RadioPlayer.on || RadioPlayer.last
+        val command = VoiceParser.parse(spoken, language, stations.map { it.name }, radio) ?: return null
+        fun done(label: Int, action: () -> Unit) = VoiceDialog.Outcome(getString(label), action)
+        fun card(index: Int) = VoiceDialog.Outcome(getString(Look.CARDS[index])) {
+            if (Look.cards(this)[index]) pager.show(index) else toast(R.string.voice_card_off)
+        }
+        fun openCard(index: Int) {
+            if (Look.cards(this)[index]) pager.show(index)
+        }
+        fun station(index: Int) = VoiceDialog.Outcome(stations[index].name) {
+            openCard(RADIO)
+            RadioPlayer.play(this, stations[index])
+        }
+        fun tune(direction: Int) = done(R.string.card_radio) {
+            openCard(RADIO)
+            RadioPlayer.step(this, direction)
+        }
+        fun volume(change: Int, label: Int) = done(label) {
+            val audio = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+            if (change == AudioManager.ADJUST_RAISE) audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_UNMUTE, 0)
+            val times = if (change == AudioManager.ADJUST_MUTE) 1 else 2
+            repeat(times) { audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, change, AudioManager.FLAG_SHOW_UI) }
+        }
+        fun look(mode: Int) = done(R.string.voice_done) {
+            Look.prefs(this).edit().putInt(Look.MODE, mode).apply()
+            recreate()
+        }
+        return when (command.action) {
+            VoiceParser.Action.HOME -> card(HOME)
+            VoiceParser.Action.MUSIC -> card(MUSIC)
+            VoiceParser.Action.RADIO -> card(RADIO)
+            VoiceParser.Action.PHONE -> card(PHONE)
+            VoiceParser.Action.FUEL -> card(FUEL)
+            VoiceParser.Action.BROWSER -> card(BROWSER)
+            VoiceParser.Action.MAP -> card(MAP)
+            VoiceParser.Action.SETTINGS -> done(R.string.btn_settings) { startActivity(Intent(this, SettingsActivity::class.java)) }
+            VoiceParser.Action.APPS -> done(R.string.btn_apps) { startActivity(Intent(this, AppsActivity::class.java)) }
+            VoiceParser.Action.RADIO_PLAY -> done(R.string.card_radio) {
+                openCard(RADIO)
+                val last = RadioPlayer.station ?: stations.firstOrNull()
+                if (last != null && !RadioPlayer.on) RadioPlayer.play(this, last)
+            }
+            VoiceParser.Action.RADIO_STOP -> done(R.string.voice_done) { RadioPlayer.stop() }
+            VoiceParser.Action.STATION -> station(command.value.toInt())
+            VoiceParser.Action.RADIO_NEXT -> tune(1)
+            VoiceParser.Action.RADIO_PREVIOUS -> tune(-1)
+            VoiceParser.Action.NEXT -> if (radio) tune(1) else done(R.string.card_music) { music.next(1) }
+            VoiceParser.Action.PREVIOUS -> if (radio) tune(-1) else done(R.string.card_music) { music.next(-1) }
+            VoiceParser.Action.MUSIC_NEXT -> done(R.string.card_music) { music.next(1) }
+            VoiceParser.Action.MUSIC_PREVIOUS -> done(R.string.card_music) { music.next(-1) }
+            VoiceParser.Action.MUSIC_PLAY -> done(R.string.card_music) {
+                openCard(MUSIC)
+                music.resume()
+            }
+            VoiceParser.Action.MUSIC_STOP -> done(R.string.voice_done) { music.pause() }
+            VoiceParser.Action.STOP -> done(R.string.voice_done) { if (RadioPlayer.on) RadioPlayer.stop() else music.pause() }
+            VoiceParser.Action.VOLUME_UP -> volume(AudioManager.ADJUST_RAISE, R.string.voice_volume_up)
+            VoiceParser.Action.VOLUME_DOWN -> volume(AudioManager.ADJUST_LOWER, R.string.voice_volume_down)
+            VoiceParser.Action.MUTE -> volume(AudioManager.ADJUST_MUTE, R.string.voice_mute)
+            VoiceParser.Action.NIGHT -> look(Look.DARK)
+            VoiceParser.Action.DAY -> look(Look.LIGHT)
+            VoiceParser.Action.SONG -> {
+                val track = LocalPlayer.tracks.firstOrNull {
+                    VoiceParser.normalize(it.title, language).contains(command.value)
+                } ?: return null
+                VoiceDialog.Outcome(track.title) {
+                    openCard(MUSIC)
+                    LocalPlayer.play(this, track)
+                }
+            }
         }
     }
 

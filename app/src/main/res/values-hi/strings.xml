@@ -336,6 +336,18 @@
     <string name="card_records">रिकॉर्ड</string>
     <string name="card_player">OllO प्लेयर</string>
     <string name="icon_pick">आइकन चुनें</string>
+    <string name="voice_language">hi-IN</string>
+    <string name="voice_listening">सुन रहा हूँ…</string>
+    <string name="voice_examples">“मैप खोलो”, “अगला गाना”, “आवाज़ कम करो”</string>
+    <string name="voice_unknown">समझ नहीं आया</string>
+    <string name="voice_missing">वाक् पहचान उपलब्ध नहीं</string>
+    <string name="voice_missing_hint">इस डिवाइस में वाक् पहचान नहीं है। सिस्टम सहायक के लिए बटन दबाकर रखें।</string>
+    <string name="voice_again">फिर कोशिश करें</string>
+    <string name="voice_card_off">यह कार्ड बंद है</string>
+    <string name="voice_done">ठीक है</string>
+    <string name="voice_volume_up">आवाज़ बढ़ाई</string>
+    <string name="voice_volume_down">आवाज़ घटाई</string>
+    <string name="voice_mute">म्यूट</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>

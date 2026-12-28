@@ -153,6 +153,8 @@ object Dock {
         }
     }
 
+    fun assistant(activity: Activity) = start(activity, Intent(Intent.ACTION_VOICE_COMMAND))
+
     /** Runs a function that is not a cockpit page. */
     fun run(activity: Activity, function: Function) {
         when (function.id) {
@@ -167,7 +169,7 @@ object Dock {
             )
             "bluetooth" -> start(activity, Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
             "wifi" -> start(activity, Intent(Settings.ACTION_WIFI_SETTINGS))
-            "voice" -> start(activity, Intent(Intent.ACTION_VOICE_COMMAND))
+            "voice" -> (activity as? MainActivity)?.listen() ?: assistant(activity)
             "settings" -> start(activity, Intent(activity, SettingsActivity::class.java))
             "apps" -> start(activity, Intent(activity, AppsActivity::class.java))
         }

@@ -336,6 +336,18 @@
     <string name="card_records">Müzik kartı</string>
     <string name="card_player">OllO çalar</string>
     <string name="icon_pick">Simge seç</string>
+    <string name="voice_language">tr-TR</string>
+    <string name="voice_listening">Dinliyorum…</string>
+    <string name="voice_examples">“haritayı aç”, “sonraki şarkı”, “sesi kıs”</string>
+    <string name="voice_unknown">Anlayamadım</string>
+    <string name="voice_missing">Konuşma tanıma yok</string>
+    <string name="voice_missing_hint">Bu cihazda konuşma tanıma servisi yok. Sistem asistanı için tuşa uzun basın.</string>
+    <string name="voice_again">Tekrar dene</string>
+    <string name="voice_card_off">Bu kart kapalı</string>
+    <string name="voice_done">Tamam</string>
+    <string name="voice_volume_up">Ses açılıyor</string>
+    <string name="voice_volume_down">Ses kısılıyor</string>
+    <string name="voice_mute">Sessiz</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>

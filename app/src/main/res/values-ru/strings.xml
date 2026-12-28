@@ -336,6 +336,18 @@
     <string name="card_records">Пластинки</string>
     <string name="card_player">Плеер OllO</string>
     <string name="icon_pick">Выбрать значок</string>
+    <string name="voice_language">ru-RU</string>
+    <string name="voice_listening">Слушаю…</string>
+    <string name="voice_examples">«открой карту», «следующая песня», «тише»</string>
+    <string name="voice_unknown">Не удалось распознать</string>
+    <string name="voice_missing">Нет распознавания речи</string>
+    <string name="voice_missing_hint">На этом устройстве нет распознавания речи. Удерживайте кнопку для системного ассистента.</string>
+    <string name="voice_again">Повторить</string>
+    <string name="voice_card_off">Эта карточка выключена</string>
+    <string name="voice_done">Готово</string>
+    <string name="voice_volume_up">Громче</string>
+    <string name="voice_volume_down">Тише</string>
+    <string name="voice_mute">Без звука</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>

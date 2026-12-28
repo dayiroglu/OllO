@@ -336,6 +336,18 @@
     <string name="card_records">Records</string>
     <string name="card_player">OllO player</string>
     <string name="icon_pick">Choose icon</string>
+    <string name="voice_language">en-US</string>
+    <string name="voice_listening">Listening…</string>
+    <string name="voice_examples">“open the map”, “next song”, “volume down”</string>
+    <string name="voice_unknown">I did not catch that</string>
+    <string name="voice_missing">No speech service</string>
+    <string name="voice_missing_hint">This device has no speech recognition. Long press the button for the system assistant.</string>
+    <string name="voice_again">Try again</string>
+    <string name="voice_card_off">This card is turned off</string>
+    <string name="voice_done">Done</string>
+    <string name="voice_volume_up">Volume up</string>
+    <string name="voice_volume_down">Volume down</string>
+    <string name="voice_mute">Muted</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>
