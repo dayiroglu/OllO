@@ -62,7 +62,7 @@ object Theme3D {
     private fun dp(context: Context, value: Float) = value * context.resources.displayMetrics.density
 
     private fun panel(
-        context: Context, radius: Float, from: Int, to: Int, border: Float = 1.5f, glow: Boolean = false, ring: Float = 0f
+        context: Context, radius: Float, from: Int, to: Int, border: Float = 1.1f, glow: Boolean = false, ring: Float = 0f
     ) = PanelDrawable(
         dp(context, radius), from, to, context.getColor(R.color.three_top), context.getColor(R.color.three_bottom),
         dp(context, border), glow, dp(context, ring)
@@ -80,7 +80,7 @@ object Theme3D {
         activity.findViewById<View>(R.id.cluster)?.background = PanelDrawable(
             dp(activity, 999f), warning ?: BLUE, warning ?: Accent.color(activity),
             activity.getColor(R.color.three_top), activity.getColor(R.color.three_bottom),
-            dp(activity, 3f), true, dp(activity, 7f),
+            dp(activity, 2.2f), true, dp(activity, 7f),
             dp(activity, 14f), activity.getColor(R.color.three_core_top), activity.getColor(R.color.three_core_bottom)
         )
         activity.findViewById<View>(R.id.cluster_ring)?.background = null
@@ -91,10 +91,12 @@ object Theme3D {
         val accent = Accent.color(activity)
         val middle = mix(BLUE, accent, 0.5f)
         fun view(id: Int) = activity.findViewById<View>(id)
+        // The classic colours put their dark well here again; it would cover the inner panel.
+        view(R.id.cluster_ring)?.background = null
         activity.findViewById<ViewGroup>(android.R.id.content).getChildAt(0)
             ?.setBackgroundColor(activity.getColor(R.color.three_background))
-        view(R.id.dock)?.background = panel(activity, 33f, BLUE, accent, 2f)
-        for (id in intArrayOf(R.id.btn_nav, R.id.btn_theme)) view(id)?.background = panel(activity, 999f, BLUE, accent, 2.5f)
+        view(R.id.dock)?.background = panel(activity, 33f, BLUE, accent, 1.4f)
+        for (id in intArrayOf(R.id.btn_nav, R.id.btn_theme)) view(id)?.background = panel(activity, 999f, BLUE, accent, 1.7f)
         view(R.id.card_maintenance)?.background = panel(activity, 28f, BLUE, middle)
         view(R.id.card_weather)?.background = panel(activity, 28f, middle, accent)
         for (id in intArrayOf(R.id.btn_wifi, R.id.btn_bluetooth, R.id.btn_voice, R.id.btn_settings)) {
@@ -107,12 +109,21 @@ object Theme3D {
         dock(activity)
     }
 
-    /** Wider buttons under the song, as in the pictures. */
+    /** Wide buttons under the song, together in a see-through pill like the date. */
     fun shape(activity: Activity) {
-        for ((id, width) in listOf(R.id.home_prev to 68f, R.id.home_next to 68f, R.id.home_play to 88f)) {
+        fun size(value: Float) = dp(activity, value).toInt()
+        for ((id, width, height) in listOf(
+            Triple(R.id.home_prev, 80f, 46f), Triple(R.id.home_next, 80f, 46f), Triple(R.id.home_play, 104f, 54f)
+        )) {
             val button = activity.findViewById<View>(id) ?: continue
-            button.layoutParams = button.layoutParams.also { it.width = dp(activity, width).toInt() }
+            button.layoutParams = button.layoutParams.also {
+                it.width = size(width)
+                it.height = size(height)
+            }
         }
+        val row = activity.findViewById<View>(R.id.home_play)?.parent as? View ?: return
+        row.setBackgroundResource(R.drawable.song_pill)
+        row.setPadding(size(20f), size(11f), size(20f), size(11f))
     }
 
     /** Coloured icons on raised keys; the key of the page on screen is framed. */
