@@ -372,7 +372,7 @@ class MainActivity : Activity() {
         if (pager.page != MAP) browser.hold(extra)
         val start = from.toFloat() / fullHeight
         // Coming back, the cards must not be seen at full size before they begin to rise.
-        if (pager.page == MAP) set(start)
+        set(start)
         cards.visibility = View.VISIBLE
         sliding = ValueAnimator.ofFloat(start, if (value) 0f else 1f).apply {
             this.duration = duration

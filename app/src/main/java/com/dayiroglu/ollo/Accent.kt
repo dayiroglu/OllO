@@ -105,9 +105,13 @@ object Accent {
             activity.findViewById<T>(id)?.let(action)
         }
         cluster(activity)
+        // Faint, so the cockpit stays the thing that catches the eye.
+        val faint = (accent and 0x00FFFFFF) or 0x33000000
+        on<View>(R.id.dock) { it.background = shape(activity, surface, 33f, faint, 1.5f) }
+        for (id in intArrayOf(R.id.btn_nav, R.id.btn_theme)) {
+            on<View>(id) { it.background = shape(activity, surface, 999f, faint, 1.5f) }
+        }
         for (id in intArrayOf(R.id.card_maintenance, R.id.card_weather)) {
-            // Faint, so the cockpit stays the thing that catches the eye.
-            val faint = (accent and 0x00FFFFFF) or 0x33000000
             on<View>(id) { it.background = shape(activity, activity.getColor(R.color.glass), 28f, faint, 1.5f) }
         }
         on<View>(R.id.cluster_ring) { it.background = shape(activity, well, 999f, mix(activity, well, 0.3f), 1f) }
