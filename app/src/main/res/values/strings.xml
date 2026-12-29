@@ -432,7 +432,7 @@
     <string name="scene_car">Car</string>
     <string name="scene_time">Time of day</string>
     <string name="scene_plate">Plate</string>
-    <string name="time_auto">By the sun</string>
+    <string name="time_auto">Automatic</string>
     <string name="time_day">Day</string>
     <string name="time_dusk">Sunset</string>
     <string name="time_night">Night</string>

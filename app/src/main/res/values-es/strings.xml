@@ -432,7 +432,7 @@
     <string name="scene_car">Coche</string>
     <string name="scene_time">Momento del día</string>
     <string name="scene_plate">Matrícula</string>
-    <string name="time_auto">Según el sol</string>
+    <string name="time_auto">Automático</string>
     <string name="time_day">Día</string>
     <string name="time_dusk">Atardecer</string>
     <string name="time_night">Noche</string>

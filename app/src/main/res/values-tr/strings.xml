@@ -432,7 +432,7 @@
     <string name="scene_car">Araç</string>
     <string name="scene_time">Zaman</string>
     <string name="scene_plate">Plaka</string>
-    <string name="time_auto">Güneşe göre</string>
+    <string name="time_auto">Otomatik</string>
     <string name="time_day">Gündüz</string>
     <string name="time_dusk">Gün batımı</string>
     <string name="time_night">Gece</string>
