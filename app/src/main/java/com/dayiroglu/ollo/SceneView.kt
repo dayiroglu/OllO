@@ -144,7 +144,7 @@ class SceneView(context: Context) : View(context) {
     private fun shadow(canvas: Canvas) {
         canvas.save()
         canvas.translate(CENTRE, BOTTOM - 8)
-        canvas.scale(1f, 0.14f)
+        canvas.scale(0.82f, 0.115f)
         paint.shader = RadialGradient(
             0f, 0f, 250f, intArrayOf(0xD0000000.toInt(), 0x99000000.toInt(), 0), floatArrayOf(0f, 0.72f, 1f),
             Shader.TileMode.CLAMP
@@ -155,7 +155,7 @@ class SceneView(context: Context) : View(context) {
     }
 
     private fun car(canvas: Canvas, now: Long) {
-        val wide = 440f
+        val wide = 360f
         val high = wide * body.height / body.width
         val left = CENTRE - wide / 2
         val top = BOTTOM - high
