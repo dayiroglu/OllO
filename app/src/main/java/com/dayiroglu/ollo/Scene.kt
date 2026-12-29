@@ -20,6 +20,7 @@ object Scene {
     const val CAR = "scene_car"
     const val TIME = "scene_time"
     const val PLATE = "scene_plate"
+    const val COLOR = "scene_color"
 
     const val DAY = 0
     const val DUSK = 1
@@ -30,8 +31,30 @@ object Scene {
 
     class Point(val x: Float, val y: Float)
 
-    /** Where the plate and the tail lights are, as shares of the car picture. */
-    class Car(val name: Int, val picture: Int, val plate: FloatArray, val lights: List<List<Point>>)
+    /**
+     * A car seen from behind, painted red; [mask] marks its paint. The places of the plate and
+     * the tail lights are shares of the picture.
+     */
+    class Car(
+        val name: Int, val picture: Int, val mask: Int, val plate: FloatArray, val lights: List<List<Point>>
+    )
+
+    /**
+     * A paint. [depth] is how strongly the shading of the picture carries over; the first one
+     * leaves the picture as it is.
+     */
+    class Paint(val name: Int, val color: Int, val depth: Float)
+
+    val PAINTS = listOf(
+        Paint(R.string.color_red, 0, 1f),
+        Paint(R.string.color_blue, 0x1E5CBE, 1f),
+        Paint(R.string.color_green, 0x1C824E, 1f),
+        Paint(R.string.color_yellow, 0xF0BE14, 0.85f),
+        Paint(R.string.color_black, 0x222428, 1.1f),
+        Paint(R.string.color_white, 0xE8EBF0, 0.45f),
+        Paint(R.string.color_silver, 0xA4ACB8, 0.9f),
+        Paint(R.string.color_grey, 0x585D66, 1f)
+    )
 
     val PLACES = listOf(
         Place(R.string.scene_steppe, intArrayOf(
@@ -45,7 +68,7 @@ object Scene {
 
     val CARS = listOf(
         Car(
-            R.string.car_red_hatch, R.drawable.car_hatch, floatArrayOf(0.342f, 0.653f, 0.661f, 0.741f),
+            R.string.car_hatch, R.drawable.car_hatch, R.drawable.car_hatch_paint, floatArrayOf(0.342f, 0.653f, 0.661f, 0.741f),
             listOf(HATCH_LIGHT, HATCH_LIGHT.map { Point(1 - it.x, it.y) })
         )
     )
@@ -65,6 +88,8 @@ object Scene {
     fun place(context: Context) = PLACES[Look.prefs(context).getInt(PLACE, 0).coerceIn(0, PLACES.size - 1)]
 
     fun car(context: Context) = CARS[Look.prefs(context).getInt(CAR, 0).coerceIn(0, CARS.size - 1)]
+
+    fun paint(context: Context) = PAINTS[Look.prefs(context).getInt(COLOR, 0).coerceIn(0, PAINTS.size - 1)]
 
     fun plate(context: Context) = Look.prefs(context).getString(PLATE, "").orEmpty()
 
@@ -96,7 +121,7 @@ object Scene {
     }
 
     fun signature(context: Context) =
-        "${chosen(context)} ${place(context).name} ${car(context).name} ${timeChoice(context)} ${plate(context)}"
+        "${chosen(context)} ${place(context).name} ${car(context).name} ${paint(context).name} ${timeChoice(context)} ${plate(context)}"
 
     /**
      * Lays the bottom layout over the road: the column moves right, the speed gauge goes to the

@@ -17,6 +17,7 @@ import android.os.SystemClock
 import android.view.View
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.pow
 
 /** The road picture with its moving lane lines and the car. All sizes are on a 2400 x 1080 picture. */
 class SceneView(context: Context) : View(context) {
@@ -39,7 +40,45 @@ class SceneView(context: Context) : View(context) {
     private var looked = 0L
     private var road: Bitmap? = null
     private val car = Scene.car(context)
-    private val body: Bitmap = BitmapFactory.decodeResource(resources, car.picture)
+    private val body: Bitmap = painted()
+
+    /** The car in the chosen colour: only the marked paint changes, its light and shade stay. */
+    private fun painted(): Bitmap {
+        val picture = BitmapFactory.decodeResource(resources, car.picture)
+        val choice = Scene.paint(context)
+        if (choice.color == 0) return picture
+        val wide = picture.width
+        val high = picture.height
+        val pixels = IntArray(wide * high)
+        val mask = IntArray(wide * high)
+        picture.getPixels(pixels, 0, wide, 0, 0, wide, high)
+        Bitmap.createScaledBitmap(BitmapFactory.decodeResource(resources, car.mask), wide, high, true)
+            .getPixels(mask, 0, wide, 0, 0, wide, high)
+        // Shading by brightness of the red, looked up once for all 256 steps.
+        val shades = FloatArray(256) { (it / 255f / 0.70f).pow(choice.depth) }
+        val target = intArrayOf(choice.color shr 16 and 255, choice.color shr 8 and 255, choice.color and 255)
+        val old = IntArray(3)
+        for (i in pixels.indices) {
+            val share = (mask[i] shr 16 and 255) / 255f
+            if (share == 0f) continue
+            val pixel = pixels[i]
+            old[0] = pixel shr 16 and 255
+            old[1] = pixel shr 8 and 255
+            old[2] = pixel and 255
+            val shade = shades[maxOf(old[0], old[1], old[2])]
+            // Reflections on the red show as some white in it; they stay on the new paint.
+            val shine = (minOf(old[0], old[1], old[2]) / 255f * 0.9f + max(shade - 1.05f, 0f) * 0.35f)
+                .coerceIn(0f, 1f)
+            var result = pixel and 0xFF000000.toInt()
+            for (c in 0 until 3) {
+                var value = min(target[c] * shade, 255f)
+                value += (255 - value) * shine
+                result = result or ((old[c] + (value - old[c]) * share).toInt().coerceIn(0, 255) shl (16 - 8 * c))
+            }
+            pixels[i] = result
+        }
+        return Bitmap.createBitmap(pixels, wide, high, Bitmap.Config.ARGB_8888)
+    }
 
     private fun load(now: Long) {
         if (time >= 0 && now - looked < 60_000) return

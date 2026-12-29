@@ -437,5 +437,14 @@
     <string name="time_dusk">Закат</string>
     <string name="time_night">Ночь</string>
     <string name="scene_steppe">Степь</string>
-    <string name="car_red_hatch">Красный хэтчбек</string>
+    <string name="car_hatch">Хэтчбек</string>
+    <string name="scene_color">Цвет</string>
+    <string name="color_red">Красный</string>
+    <string name="color_blue">Синий</string>
+    <string name="color_green">Зелёный</string>
+    <string name="color_yellow">Жёлтый</string>
+    <string name="color_black">Чёрный</string>
+    <string name="color_white">Белый</string>
+    <string name="color_silver">Серебристый</string>
+    <string name="color_grey">Серый</string>
 </resources>

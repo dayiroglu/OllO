@@ -437,5 +437,14 @@
     <string name="time_dusk">सूर्यास्त</string>
     <string name="time_night">रात</string>
     <string name="scene_steppe">मैदान</string>
-    <string name="car_red_hatch">लाल हैचबैक</string>
+    <string name="car_hatch">हैचबैक</string>
+    <string name="scene_color">रंग</string>
+    <string name="color_red">लाल</string>
+    <string name="color_blue">नीला</string>
+    <string name="color_green">हरा</string>
+    <string name="color_yellow">पीला</string>
+    <string name="color_black">काला</string>
+    <string name="color_white">सफ़ेद</string>
+    <string name="color_silver">सिल्वर</string>
+    <string name="color_grey">ग्रे</string>
 </resources>

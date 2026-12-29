@@ -437,5 +437,14 @@
     <string name="time_dusk">Gün batımı</string>
     <string name="time_night">Gece</string>
     <string name="scene_steppe">Bozkır</string>
-    <string name="car_red_hatch">Kırmızı hatchback</string>
+    <string name="car_hatch">Hatchback</string>
+    <string name="scene_color">Renk</string>
+    <string name="color_red">Kırmızı</string>
+    <string name="color_blue">Mavi</string>
+    <string name="color_green">Yeşil</string>
+    <string name="color_yellow">Sarı</string>
+    <string name="color_black">Siyah</string>
+    <string name="color_white">Beyaz</string>
+    <string name="color_silver">Gümüş</string>
+    <string name="color_grey">Gri</string>
 </resources>

@@ -77,6 +77,9 @@ object ThemePicker {
         row(R.id.scene_car, R.string.scene_car, activity.getString(Scene.car(activity).name)) {
             choose(R.string.scene_car, Scene.CAR, Scene.CARS.map { it.name })
         }
+        row(R.id.scene_color, R.string.scene_color, activity.getString(Scene.paint(activity).name)) {
+            choose(R.string.scene_color, Scene.COLOR, Scene.PAINTS.map { it.name })
+        }
         row(R.id.scene_time, R.string.scene_time, activity.getString(times[Scene.timeChoice(activity)])) {
             choose(R.string.scene_time, Scene.TIME, times)
         }
