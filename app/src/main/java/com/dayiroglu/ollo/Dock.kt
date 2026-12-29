@@ -47,7 +47,7 @@ object Dock {
         Function("apps", R.string.btn_apps, R.drawable.ic_apps)
     )
 
-    private val DEFAULTS = listOf("home", "music", "radio", "phone", "fuel", "map", "web", "apps", "settings", "bluetooth")
+    private val DEFAULTS = listOf("home", "music", "radio", "phone", "fuel", "web", "map", "apps", "settings", "bluetooth")
 
     private fun prefs(context: Context) = Look.prefs(context)
 

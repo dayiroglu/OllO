@@ -149,6 +149,20 @@ object Theme3D {
             wide(it)
         }
         activity.findViewById<View>(R.id.home_song)?.let { wide(it) }
+
+        // The same gap between the date, the sun times, the song and the buttons.
+        fun gap(view: View?, value: Float) {
+            view ?: return
+            view.layoutParams = (view.layoutParams as LinearLayout.LayoutParams).also { it.topMargin = size(value) }
+        }
+        // The car's name above the date already brings some room of its own.
+        gap(column.getChildAt(0), 8f)
+        gap(activity.findViewById<View>(R.id.sunrise)?.parent as? View, 14f)
+        gap(activity.findViewById(R.id.home_song), 14f)
+        gap(row, 14f)
+
+        // A larger sign on the play and pause button.
+        activity.findViewById<View>(R.id.home_play)?.setPadding(size(12f), size(12f), size(12f), size(12f))
     }
 
     /** Coloured icons on raised keys; the key of the page on screen is framed. */
