@@ -349,7 +349,7 @@
     <string name="voice_volume_down">Тише</string>
     <string name="voice_mute">Без звука</string>
     <string name="theme">Тема</string>
-    <string name="theme_hint">3D работает в альбомной ориентации; в портретной остаётся классика</string>
+    <string name="theme_hint">3D и «Сцена» работают на горизонтальном экране; в «Сцене» панель приложений внизу</string>
     <string name="theme_classic">Классика</string>
     <string name="theme_three">3D</string>
     <string name="theme_free">Бесплатно</string>
@@ -365,7 +365,7 @@
     <string name="unlock_file">Из файла</string>
     <string name="unlock_open">Открыть</string>
     <string name="unlock_bad">Этот ключ не для этого устройства</string>
-    <string name="unlock_done">3D-тема открыта, спасибо!</string>
+    <string name="unlock_done">Тема открыта, спасибо!</string>
     <string name="copied">Скопировано</string>
     <string name="swc_title">Кнопки на руле</string>
     <string name="swc_hint">Посмотрите, какая кнопка приходит, и назначьте действие</string>
@@ -425,4 +425,17 @@
         <item>Запад</item>
         <item>Северо-запад</item>
     </string-array>
+    <string name="theme_scene">Сцена</string>
+    <string name="unlock_title_scene">Открыть тему «Сцена»</string>
+    <string name="scene_bar">В теме «Сцена» панель приложений находится внизу</string>
+    <string name="scene_place">Сцена</string>
+    <string name="scene_car">Машина</string>
+    <string name="scene_time">Время суток</string>
+    <string name="scene_plate">Номер</string>
+    <string name="time_auto">По солнцу</string>
+    <string name="time_day">День</string>
+    <string name="time_dusk">Закат</string>
+    <string name="time_night">Ночь</string>
+    <string name="scene_steppe">Степь</string>
+    <string name="car_red_hatch">Красный хэтчбек</string>
 </resources>

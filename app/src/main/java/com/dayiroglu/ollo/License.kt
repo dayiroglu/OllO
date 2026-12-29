@@ -10,7 +10,7 @@ import java.security.Signature
 import java.security.spec.X509EncodedKeySpec
 
 /**
- * The one-time unlock of the 3D theme: a signature of this device's code. The app only holds
+ * The one-time unlock of a paid theme: a signature of this device's code. The app only holds
  * the public half of the key.
  */
 object License {
@@ -27,27 +27,34 @@ object License {
         return hash.take(5).joinToString("") { "%02X".format(it.toInt() and 0xFF) }
     }
 
-    private var checked: Boolean? = null
+    /** A locked theme: where its key is kept and what the key signs, before the device code. */
+    class Item(val store: String, val message: String)
 
-    fun unlocked(context: Context) = checked
-        ?: verify(context, prefs(context).getString("key", "").orEmpty()).also { checked = it }
+    val THREE = Item("key", "OllO3D:")
+    val SCENE = Item("scene_key", "OllOScene:")
 
-    /** Stores [key] if it belongs to this device. */
-    fun unlock(context: Context, key: String): Boolean {
-        val clean = key.filterNot { it.isWhitespace() }
-        if (!verify(context, clean)) return false
-        prefs(context).edit().putString("key", clean).apply()
-        checked = true
-        return true
+    private val checked = HashMap<String, Boolean>()
+
+    fun unlocked(context: Context, item: Item) = checked.getOrPut(item.store) {
+        verify(context, prefs(context).getString(item.store, "").orEmpty(), item)
     }
 
-    private fun verify(context: Context, key: String): Boolean = try {
+    /** Stores [key] if it belongs to this device. */
+    fun unlock(context: Context, key: String): Item? {
+        val clean = key.filterNot { it.isWhitespace() }
+        val item = listOf(THREE, SCENE).firstOrNull { verify(context, clean, it) } ?: return null
+        prefs(context).edit().putString(item.store, clean).apply()
+        checked[item.store] = true
+        return item
+    }
+
+    private fun verify(context: Context, key: String, item: Item): Boolean = try {
         val raw = Base64.decode(key, Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP)
         val public = KeyFactory.getInstance("EC")
             .generatePublic(X509EncodedKeySpec(Base64.decode(PUBLIC_KEY, Base64.DEFAULT)))
         Signature.getInstance("SHA256withECDSA").run {
             initVerify(public)
-            update(("OllO3D:" + code(context)).toByteArray())
+            update((item.message + code(context)).toByteArray())
             raw.size == 64 && verify(der(raw))
         }
     } catch (e: Exception) {

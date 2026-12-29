@@ -349,7 +349,7 @@
     <string name="voice_volume_down">Bajando volumen</string>
     <string name="voice_mute">Silenciado</string>
     <string name="theme">Tema</string>
-    <string name="theme_hint">3D se usa en pantallas horizontales; en vertical se mantiene el clásico</string>
+    <string name="theme_hint">3D y Escena se usan en pantallas horizontales; Escena deja la barra de apps abajo</string>
     <string name="theme_classic">Clásico</string>
     <string name="theme_three">3D</string>
     <string name="theme_free">Gratis</string>
@@ -365,7 +365,7 @@
     <string name="unlock_file">De un archivo</string>
     <string name="unlock_open">Desbloquear</string>
     <string name="unlock_bad">Esta clave no es de este dispositivo</string>
-    <string name="unlock_done">Tema 3D desbloqueado, ¡gracias!</string>
+    <string name="unlock_done">Tema desbloqueado, ¡gracias!</string>
     <string name="copied">Copiado</string>
     <string name="swc_title">Botones del volante</string>
     <string name="swc_hint">Mira qué botón llega y asígnale una tarea</string>
@@ -425,4 +425,17 @@
         <item>Oeste</item>
         <item>Noroeste</item>
     </string-array>
+    <string name="theme_scene">Escena</string>
+    <string name="unlock_title_scene">Desbloquear el tema Escena</string>
+    <string name="scene_bar">El tema Escena deja la barra de apps abajo</string>
+    <string name="scene_place">Escena</string>
+    <string name="scene_car">Coche</string>
+    <string name="scene_time">Momento del día</string>
+    <string name="scene_plate">Matrícula</string>
+    <string name="time_auto">Según el sol</string>
+    <string name="time_day">Día</string>
+    <string name="time_dusk">Atardecer</string>
+    <string name="time_night">Noche</string>
+    <string name="scene_steppe">Estepa</string>
+    <string name="car_red_hatch">Compacto rojo</string>
 </resources>

@@ -349,7 +349,7 @@
     <string name="voice_volume_down">Volume down</string>
     <string name="voice_mute">Muted</string>
     <string name="theme">Theme</string>
-    <string name="theme_hint">3D is used on landscape screens; portrait stays classic</string>
+    <string name="theme_hint">3D and Scene are used on landscape screens; Scene keeps the app bar at the bottom</string>
     <string name="theme_classic">Classic</string>
     <string name="theme_three">3D</string>
     <string name="theme_free">Free</string>
@@ -365,7 +365,7 @@
     <string name="unlock_file">From file</string>
     <string name="unlock_open">Unlock</string>
     <string name="unlock_bad">This key is not for this device</string>
-    <string name="unlock_done">3D theme unlocked, thank you!</string>
+    <string name="unlock_done">Theme unlocked, thank you!</string>
     <string name="copied">Copied</string>
     <string name="swc_title">Steering wheel buttons</string>
     <string name="swc_hint">See which button arrives and give it a task</string>
@@ -425,4 +425,17 @@
         <item>West</item>
         <item>Northwest</item>
     </string-array>
+    <string name="theme_scene">Scene</string>
+    <string name="unlock_title_scene">Unlock the Scene theme</string>
+    <string name="scene_bar">The Scene theme keeps the app bar at the bottom</string>
+    <string name="scene_place">Scene</string>
+    <string name="scene_car">Car</string>
+    <string name="scene_time">Time of day</string>
+    <string name="scene_plate">Plate</string>
+    <string name="time_auto">By the sun</string>
+    <string name="time_day">Day</string>
+    <string name="time_dusk">Sunset</string>
+    <string name="time_night">Night</string>
+    <string name="scene_steppe">Steppe</string>
+    <string name="car_red_hatch">Red hatchback</string>
 </resources>

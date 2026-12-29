@@ -30,9 +30,19 @@ abstract class FrameBase : Drawable() {
     override fun getOpacity() = PixelFormat.TRANSLUCENT
 }
 
-/** One line running from [from] on the left to [to] on the right, with nothing inside. */
-class FrameDrawable(private val radius: Float, private val from: Int, private val to: Int, private val line: Float) : FrameBase() {
+/** One line running from [from] on the left to [to] on the right, with an optional [fill] inside. */
+class FrameDrawable(
+    private val radius: Float, private val from: Int, private val to: Int, private val line: Float,
+    private val fill: Int = 0
+) : FrameBase() {
     override fun draw(canvas: Canvas) {
+        if (fill != 0) {
+            paint.shader = null
+            paint.style = Paint.Style.FILL
+            paint.color = fill
+            round(canvas, line / 2, radius)
+            paint.color = -1
+        }
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = line
         paint.shader = LinearGradient(

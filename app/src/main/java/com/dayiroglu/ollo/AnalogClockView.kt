@@ -28,12 +28,21 @@ class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, at
     /** A tap turns the 3D clock into a compass until it is tapped again. */
     private var compass = false
 
+    /** The compass of the scene theme, which never turns into a clock. */
+    var alwaysCompass = false
+        set(value) {
+            field = value
+            compass = value
+            invalidate()
+        }
+
     /** Where the car is heading, in degrees from north; known only after it has moved. */
     private var heading: Float? = null
 
     init {
         setOnClickListener {
-            if (Theme3D.on) {
+            // With a compass of its own beside it, the scene theme keeps the clock a clock.
+            if (Theme3D.on && !Scene.on) {
                 compass = !compass
                 invalidate()
             }

@@ -1,12 +1,14 @@
 package com.dayiroglu.ollo
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.app.Dialog
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.text.InputFilter
 import android.view.View
 import android.view.Window
 import android.widget.EditText
@@ -14,33 +16,89 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 
-/** The two looks with their pictures, and the unlocking of the 3D one. */
+/** The looks with their pictures, and the unlocking of the paid ones. */
 object ThemePicker {
     const val PICK_KEY = 35
     private var dialog: Dialog? = null
 
     fun show(activity: Activity) {
-        val unlocked = License.unlocked(activity)
         val three = Theme3D.chosen(activity)
-        card(activity, R.id.theme_classic_card, !three)
+        val scene = Scene.chosen(activity)
+        card(activity, R.id.theme_classic_card, !three && !scene)
         card(activity, R.id.theme_three_card, three)
-        fun status(id: Int, selected: Boolean, other: Int) {
-            activity.findViewById<TextView>(id).apply {
-                setText(if (selected) R.string.theme_selected else other)
-                setTextColor(if (selected) Accent.color(activity) else activity.getColor(R.color.muted))
-            }
+        card(activity, R.id.theme_scene_card, scene)
+        status(activity, R.id.theme_classic_status, !three && !scene, R.string.theme_free)
+        paid(activity, License.THREE, three, R.id.theme_three_card, R.id.theme_three_status, R.id.theme_donate)
+        paid(activity, License.SCENE, scene, R.id.theme_scene_card, R.id.theme_scene_status, R.id.theme_scene_donate)
+        activity.findViewById<View>(R.id.theme_classic_card).setOnClickListener { pick(activity, null) }
+        options(activity, scene)
+    }
+
+    private fun status(activity: Activity, id: Int, selected: Boolean, other: Int) {
+        activity.findViewById<TextView>(id).apply {
+            setText(if (selected) R.string.theme_selected else other)
+            setTextColor(if (selected) Accent.color(activity) else activity.getColor(R.color.muted))
         }
-        status(R.id.theme_classic_status, !three, R.string.theme_free)
-        status(R.id.theme_three_status, three, if (unlocked) R.string.theme_unlocked else R.string.theme_locked)
-        val donate = activity.findViewById<View>(R.id.theme_donate)
+    }
+
+    private fun paid(activity: Activity, item: License.Item, selected: Boolean, card: Int, label: Int, button: Int) {
+        val unlocked = License.unlocked(activity, item)
+        status(activity, label, selected, if (unlocked) R.string.theme_unlocked else R.string.theme_locked)
+        val donate = activity.findViewById<View>(button)
         donate.visibility = if (unlocked) View.GONE else View.VISIBLE
         donate.background = Accent.shape(activity, Accent.color(activity), 22f)
-        donate.setOnClickListener { unlock(activity) }
-
-        activity.findViewById<View>(R.id.theme_classic_card).setOnClickListener { pick(activity, false) }
-        activity.findViewById<View>(R.id.theme_three_card).setOnClickListener {
-            if (unlocked) pick(activity, true) else unlock(activity)
+        donate.setOnClickListener { unlock(activity, item) }
+        activity.findViewById<View>(card).setOnClickListener {
+            if (unlocked) pick(activity, item) else unlock(activity, item)
         }
+    }
+
+    /** What the scene theme can be changed to. */
+    private fun options(activity: Activity, shown: Boolean) {
+        activity.findViewById<View>(R.id.scene_options).visibility = if (shown) View.VISIBLE else View.GONE
+        if (!shown) return
+        fun row(id: Int, label: Int, value: String, action: () -> Unit) {
+            activity.findViewById<TextView>(id).apply {
+                text = activity.getString(label) + "  ·  " + value
+                background = Accent.shape(activity, activity.getColor(R.color.card_fill), 14f, activity.getColor(R.color.line_card), 1f)
+                setOnClickListener { action() }
+            }
+        }
+        fun choose(label: Int, key: String, names: List<Int>) {
+            ListDialog.show(activity, label, names.map { activity.getString(it) }) {
+                Look.prefs(activity).edit().putInt(key, it).apply()
+                show(activity)
+            }
+        }
+        val times = listOf(R.string.time_auto, R.string.time_day, R.string.time_dusk, R.string.time_night)
+        row(R.id.scene_place, R.string.scene_place, activity.getString(Scene.place(activity).name)) {
+            choose(R.string.scene_place, Scene.PLACE, Scene.PLACES.map { it.name })
+        }
+        row(R.id.scene_car, R.string.scene_car, activity.getString(Scene.car(activity).name)) {
+            choose(R.string.scene_car, Scene.CAR, Scene.CARS.map { it.name })
+        }
+        row(R.id.scene_time, R.string.scene_time, activity.getString(times[Scene.timeChoice(activity)])) {
+            choose(R.string.scene_time, Scene.TIME, times)
+        }
+        row(R.id.scene_plate, R.string.scene_plate, Scene.plate(activity).ifEmpty { "—" }) { askPlate(activity) }
+    }
+
+    private fun askPlate(activity: Activity) {
+        val input = EditText(activity).apply {
+            isSingleLine = true
+            filters = arrayOf(InputFilter.LengthFilter(12), InputFilter.AllCaps())
+            setText(Scene.plate(activity))
+            selectAll()
+        }
+        AlertDialog.Builder(activity)
+            .setTitle(R.string.scene_plate)
+            .setView(input)
+            .setPositiveButton(R.string.save) { _, _ ->
+                Look.prefs(activity).edit().putString(Scene.PLATE, input.text.toString().trim()).apply()
+                show(activity)
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun card(activity: Activity, id: Int, selected: Boolean) {
@@ -50,15 +108,19 @@ object ThemePicker {
         )
     }
 
-    private fun pick(activity: Activity, three: Boolean) {
-        Theme3D.choose(activity, three)
+    /** Null is the classic look; only one look is on at a time. */
+    private fun pick(activity: Activity, item: License.Item?) {
+        Theme3D.choose(activity, item === License.THREE)
+        Scene.choose(activity, item === License.SCENE)
         show(activity)
     }
 
-    private fun unlock(activity: Activity) {
+    private fun unlock(activity: Activity, item: License.Item) {
         val window = Dialog(activity)
         window.requestWindowFeature(Window.FEATURE_NO_TITLE)
         window.setContentView(R.layout.dialog_unlock)
+        window.findViewById<TextView>(R.id.unlock_title)
+            .setText(if (item === License.SCENE) R.string.unlock_title_scene else R.string.unlock_title)
         window.window?.setBackgroundDrawableResource(R.drawable.dialog)
         val code = License.code(activity)
         window.findViewById<TextView>(R.id.unlock_code).apply {
@@ -103,12 +165,13 @@ object ThemePicker {
     }
 
     private fun use(activity: Activity, key: String) {
-        if (!License.unlock(activity, key)) {
+        val item = License.unlock(activity, key)
+        if (item == null) {
             Toast.makeText(activity, R.string.unlock_bad, Toast.LENGTH_LONG).show()
             return
         }
         dialog?.dismiss()
         Toast.makeText(activity, R.string.unlock_done, Toast.LENGTH_LONG).show()
-        pick(activity, true)
+        pick(activity, item)
     }
 }

@@ -14,10 +14,13 @@ class CircleFrame(context: Context, attrs: AttributeSet?) : FrameLayout(context,
     private val records get() = (0 until childCount).any { getChildAt(it) is DiscView }
 
     // The 3D dials of the home page are larger, mostly felt on squarer head units.
-    private val dials get() = Theme3D.on && (0 until childCount).any { getChildAt(it) is SpeedGaugeView }
+    private val dials get() = Theme3D.on && (0 until childCount).any {
+        val child = getChildAt(it)
+        child is SpeedGaugeView || child is AnalogClockView && child.tag == "left"
+    }
 
     private fun size(width: Int, height: Int) =
-        min(height * 0.84f, width * if (dials) 0.33f else if (records) 0.32f else 0.30f).toInt()
+        min(height * 0.84f, width * if (dials && Scene.on) 0.30f else if (dials) 0.33f else if (records) 0.32f else 0.30f).toInt()
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)

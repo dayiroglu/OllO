@@ -14,10 +14,14 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
     /** The radius of the 3D dial on the 290 grid. */
     private val R3 = 144f
 
+    /** Told of every new speed; the road of the scene theme follows it. */
+    var onSpeed: (Int?) -> Unit = {}
+
     /** Speed in the chosen unit, or null while unknown. */
     var speed: Int? = null
         set(value) {
             field = value
+            onSpeed(value)
             invalidate()
         }
 

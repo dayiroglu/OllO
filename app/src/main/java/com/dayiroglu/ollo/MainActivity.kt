@@ -80,6 +80,7 @@ class MainActivity : Activity() {
         setContentView(if (wide && landscape) R.layout.activity_main_bottom else R.layout.activity_main)
         if (landscape && dockSide == "right") moveDockRight()
         if (landscape && dockSide == "top") moveDockTop()
+        if (Scene.on) Scene.install(this)
         if (Theme3D.on) {
             Theme3D.weatherCard(this)
             Theme3D.shape(this)
@@ -141,7 +142,9 @@ class MainActivity : Activity() {
         }
         trip = TripComputer(this, findViewById(R.id.gauge), findViewById(R.id.trip))
         val clock = findViewById<AnalogClockView?>(R.id.clock)
+        val compass = findViewById<AnalogClockView?>(R.id.compass_left)
         trip.onFix = {
+            compass?.fix(it)
             map.move(it)
             clock?.fix(it)
         }

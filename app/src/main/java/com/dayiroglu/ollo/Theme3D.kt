@@ -24,13 +24,16 @@ object Theme3D {
     var on = false
         private set
 
-    fun chosen(context: Context) = Look.prefs(context).getBoolean(KEY, false) && License.unlocked(context)
+    fun chosen(context: Context) = Look.prefs(context).getBoolean(KEY, false) && License.unlocked(context, License.THREE)
 
     fun choose(context: Context, value: Boolean) = Look.prefs(context).edit().putBoolean(KEY, value).apply()
 
     /** Portrait stays classic. */
     fun start(context: Context) {
-        on = chosen(context) && context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        Scene.start(context)
+        // The scene theme wears the 3D look too.
+        on = Scene.on ||
+            chosen(context) && context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
     }
 
     fun icon(function: String) = when (function) {
@@ -62,10 +65,11 @@ object Theme3D {
 
     private fun dp(context: Context, value: Float) = value * context.resources.displayMetrics.density
 
-    /** A frame without a fill, for the cards, the dock and the round buttons. */
+    /** A frame for the cards, the dock and the round buttons; filled only over the road. */
     private fun frame(context: Context, radius: Float): FrameDrawable {
         val blue = if (Look.isLight(context)) 0xFF5A96F0.toInt() else 0xFF78BEFF.toInt()
-        return FrameDrawable(dp(context, radius), blue, Accent.color(context), dp(context, 1.5f))
+        val fill = if (!Scene.on) 0 else if (Look.isLight(context)) 0xD0FFFFFF.toInt() else 0xC410141C.toInt()
+        return FrameDrawable(dp(context, radius), blue, Accent.color(context), dp(context, 1.5f), fill)
     }
 
     private fun key(context: Context, radius: Float, stroke: Int) = GradientDrawable(

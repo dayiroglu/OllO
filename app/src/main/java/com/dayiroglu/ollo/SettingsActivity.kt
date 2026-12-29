@@ -65,6 +65,9 @@ class SettingsActivity : Activity() {
     private fun click(id: Int, action: () -> Unit) = findViewById<View>(id).setOnClickListener { action() }
 
     private fun setDockSide(side: String) {
+        if (side != "bottom" && Scene.chosen(this)) {
+            android.widget.Toast.makeText(this, R.string.scene_bar, android.widget.Toast.LENGTH_LONG).show()
+        }
         prefs.edit().putString(DOCK_SIDE, side).apply()
         refresh()
     }
@@ -673,7 +676,9 @@ class SettingsActivity : Activity() {
         )
 
         /** Where the app bar sits in landscape; "dock_bottom" is what earlier versions saved. */
-        fun dockSide(context: Context): String = Look.prefs(context).getString(DOCK_SIDE, null)
+        fun dockSide(context: Context): String = if (Scene.chosen(context) &&
+            context.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+        ) "bottom" else Look.prefs(context).getString(DOCK_SIDE, null)
             ?: if (Look.prefs(context).getBoolean("dock_bottom", false)) "bottom" else "left"
     }
 }

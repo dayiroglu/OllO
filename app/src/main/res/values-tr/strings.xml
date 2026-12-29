@@ -349,7 +349,7 @@
     <string name="voice_volume_down">Ses kısılıyor</string>
     <string name="voice_mute">Sessiz</string>
     <string name="theme">Tema</string>
-    <string name="theme_hint">3D yatay ekranda görünür; dikey ekran klasik kalır</string>
+    <string name="theme_hint">3D ve Sahne yatay ekranda kullanılır; Sahne’de uygulama çubuğu altta durur</string>
     <string name="theme_classic">Klasik</string>
     <string name="theme_three">3D</string>
     <string name="theme_free">Ücretsiz</string>
@@ -365,7 +365,7 @@
     <string name="unlock_file">Dosyadan</string>
     <string name="unlock_open">Aç</string>
     <string name="unlock_bad">Bu anahtar bu cihaza ait değil</string>
-    <string name="unlock_done">3D tema açıldı, teşekkürler!</string>
+    <string name="unlock_done">Tema açıldı, teşekkürler!</string>
     <string name="copied">Kopyalandı</string>
     <string name="swc_title">Direksiyon tuşları</string>
     <string name="swc_hint">Hangi tuşun geldiğini gör ve görev ver</string>
@@ -425,4 +425,17 @@
         <item>Batı</item>
         <item>Kuzeybatı</item>
     </string-array>
+    <string name="theme_scene">Sahne</string>
+    <string name="unlock_title_scene">Sahne temasının kilidini aç</string>
+    <string name="scene_bar">Sahne temasında uygulama çubuğu altta durur</string>
+    <string name="scene_place">Sahne</string>
+    <string name="scene_car">Araç</string>
+    <string name="scene_time">Zaman</string>
+    <string name="scene_plate">Plaka</string>
+    <string name="time_auto">Güneşe göre</string>
+    <string name="time_day">Gündüz</string>
+    <string name="time_dusk">Gün batımı</string>
+    <string name="time_night">Gece</string>
+    <string name="scene_steppe">Bozkır</string>
+    <string name="car_red_hatch">Kırmızı hatchback</string>
 </resources>

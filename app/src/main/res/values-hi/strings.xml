@@ -349,7 +349,7 @@
     <string name="voice_volume_down">आवाज़ घटाई</string>
     <string name="voice_mute">म्यूट</string>
     <string name="theme">थीम</string>
-    <string name="theme_hint">3D आड़ी स्क्रीन पर दिखता है; खड़ी स्क्रीन क्लासिक रहती है</string>
+    <string name="theme_hint">3D और दृश्य लैंडस्केप स्क्रीन पर चलते हैं; दृश्य में ऐप बार नीचे रहता है</string>
     <string name="theme_classic">क्लासिक</string>
     <string name="theme_three">3D</string>
     <string name="theme_free">मुफ़्त</string>
@@ -365,7 +365,7 @@
     <string name="unlock_file">फ़ाइल से</string>
     <string name="unlock_open">खोलें</string>
     <string name="unlock_bad">यह कुंजी इस डिवाइस की नहीं है</string>
-    <string name="unlock_done">3D थीम खुल गई, धन्यवाद!</string>
+    <string name="unlock_done">थीम अनलॉक हो गई, धन्यवाद!</string>
     <string name="copied">कॉपी हो गया</string>
     <string name="swc_title">स्टीयरिंग बटन</string>
     <string name="swc_hint">देखें कौन-सा बटन आता है और उसे काम दें</string>
@@ -425,4 +425,17 @@
         <item>पश्चिम</item>
         <item>उत्तर-पश्चिम</item>
     </string-array>
+    <string name="theme_scene">दृश्य</string>
+    <string name="unlock_title_scene">दृश्य थीम अनलॉक करें</string>
+    <string name="scene_bar">दृश्य थीम में ऐप बार नीचे रहता है</string>
+    <string name="scene_place">दृश्य</string>
+    <string name="scene_car">कार</string>
+    <string name="scene_time">दिन का समय</string>
+    <string name="scene_plate">नंबर प्लेट</string>
+    <string name="time_auto">सूरज के अनुसार</string>
+    <string name="time_day">दिन</string>
+    <string name="time_dusk">सूर्यास्त</string>
+    <string name="time_night">रात</string>
+    <string name="scene_steppe">मैदान</string>
+    <string name="car_red_hatch">लाल हैचबैक</string>
 </resources>

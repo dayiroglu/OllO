@@ -102,6 +102,8 @@ object Dock {
         val side = landscape && !bottom
         val count = count(activity)
         val size = when {
+            // The road takes the left of the scene theme, so its bar is tighter.
+            bottom && Scene.chosen(activity) && count > 8 -> 46
             bottom -> 54
             side -> if (count > 9) 36 else 41
             else -> if (count > 8) 38 else 41
@@ -140,7 +142,9 @@ object Dock {
             // On the side the free height is shared between the buttons.
             if (side && slot > 0) bar.addView(Space(activity), LinearLayout.LayoutParams(1, 0, 1f))
             bar.addView(button, LinearLayout.LayoutParams(dp(size), dp(size)).apply {
-                if (bottom) marginEnd = dp(if (slot == count - 1) 12 else 18)
+                if (bottom) marginEnd = dp(
+                    if (slot == count - 1) 12 else if (!Scene.chosen(activity)) 18 else if (count > 8) 8 else 12
+                )
                 if (!landscape) marginStart = dp(4)
             })
         }
