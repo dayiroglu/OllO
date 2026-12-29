@@ -172,9 +172,102 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         paint.isFakeBoldText = false
     }
 
+    /** The half circle of the scene theme: nothing inside, so the sky shows through. */
+    private fun drawArch(canvas: Canvas, lit: Int) {
+        val accent = Accent.color(context)
+        val light = Look.isLight(context)
+        val cool = if (light) 0xFF2F9BDB.toInt() else 0xFF56BEF5.toInt()
+        val ink = context.getColor(R.color.text) and 0x00FFFFFF
+        fun ring(radius: Float, width: Float, color: Int) {
+            paint.style = Paint.Style.STROKE
+            paint.strokeCap = Paint.Cap.BUTT
+            paint.strokeWidth = width
+            paint.color = color
+            canvas.drawArc(145f - radius, 145f - radius, 145f + radius, 145f + radius, 180f, 180f, false, paint)
+        }
+        ring(135f, 1.8f, ink or 0x80000000.toInt())
+        ring(84f, 1.2f, ink or 0x50000000)
+        val step = 180f / BARS
+        for (i in 0 until BARS) {
+            val color = if (warning) LOW_RED else Theme3D.mix(cool, accent, i / (BARS - 1f))
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 22f
+            paint.color = if (i < lit) color else (color and 0x00FFFFFF) or 0x55000000
+            canvas.drawArc(27f, 27f, 263f, 263f, 180f + i * step + 0.6f, step - 1.2f, false, paint)
+        }
+        paint.color = ink or 0xC0000000.toInt()
+        paint.strokeWidth = 1.8f
+        for (i in 0..11) {
+            canvas.save()
+            canvas.rotate(180f + i * 180f / 11, 145f, 145f)
+            canvas.drawLine(248f, 145f, 274f, 145f, paint)
+            canvas.restore()
+        }
+    }
+
+    /** Words without a face behind them need a soft shadow to stay readable on the sky. */
+    private fun word(canvas: Canvas, value: String, x: Float, y: Float, size: Float, color: Int) {
+        paint.style = Paint.Style.FILL
+        paint.color = color
+        paint.textSize = size
+        paint.isFakeBoldText = true
+        paint.setShadowLayer(5f, 0f, 1f, if (Look.isLight(context)) 0xC0FFFFFF.toInt() else 0xC0000000.toInt())
+        canvas.drawText(value, x, y, paint)
+        paint.clearShadowLayer()
+        paint.isFakeBoldText = false
+    }
+
+    private fun drawScene(canvas: Canvas) {
+        val accent = Accent.color(context)
+        val light = Look.isLight(context)
+        val top = if (Units.mph(context)) 140f else 220f
+        val target = ((speed ?: 0) / top).coerceIn(0f, 1f)
+        filled += (target - filled) * 0.15f
+        if (abs(target - filled) < 0.002f) filled = target else postInvalidateOnAnimation()
+        drawArch(canvas, (filled * BARS).roundToInt())
+
+        val text = if (warning) LOW_RED else context.getColor(R.color.text)
+        paint.textSkewX = -0.18f
+        word(canvas, speed?.toString() ?: "--", 145f, 141f, 76f, text)
+        paint.textSkewX = 0f
+        word(canvas, if (Units.mph(context)) "mph" else "km/h", 145f, 173f, 23f, text)
+
+        // N while standing, D while moving; outlines only.
+        val moving = (speed ?: 0) > 0
+        val off = if (light) 0xFF6E7585.toInt() else 0x99FFFFFF.toInt()
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = 1.4f
+        paint.color = if (light) 0x59000000 else 0x66FFFFFF
+        canvas.drawRoundRect(104f, 184f, 186f, 217f, 16.5f, 16.5f, paint)
+        canvas.drawCircle(if (moving) 166f else 124f, 200.5f, 13f, paint)
+        word(canvas, "N", 124f, 207f, 18f, if (moving) off else accent)
+        word(canvas, "D", 166f, 207f, 18f, if (moving) accent else off)
+    }
+
+    private fun drawSceneTrip(canvas: Canvas) {
+        drawArch(canvas, 0)
+        Tracker.rollOver(context)
+        val store = Tracker.store(context)
+        val km = (store.getFloat("meters", 0f) - store.getFloat("trip_from_meters", 0f)) / 1000
+        val millis = store.getLong("millis", 0L) - store.getLong("trip_from_millis", 0L)
+        val minutes = millis / 60_000
+        val average = if (millis > 0) Units.trip(context, km * 3_600_000f / millis).roundToInt() else 0
+        val locale = Locale.getDefault()
+        val text = context.getColor(R.color.text)
+        val muted = context.getColor(R.color.muted)
+        word(canvas, "TRIP", 145f, 88f, 17f, muted)
+        word(canvas, String.format(locale, "%.1f", Units.trip(context, km)), 145f, 131f, 46f, text)
+        word(canvas, Units.distance(context), 145f, 154f, 18f, Accent.color(context))
+        val pace = "$average ${if (Units.mph(context)) "mph" else "km/h"}"
+        word(canvas, String.format(locale, "%d:%02d", minutes / 60, minutes % 60) + "  ·  " + pace, 145f, 182f, 18f, text)
+        val odometer = Car.odometer(context)?.let { String.format(locale, "%,d", it) } ?: "--"
+        word(canvas, "ODO  $odometer ${Units.care(context)}", 145f, 208f, 14f, muted)
+    }
+
     override fun onDraw(canvas: Canvas) {
         // Drawn on a 290 x 290 grid.
         canvas.scale(width / 290f, height / 290f)
+        if (Scene.on) return if (trip) drawSceneTrip(canvas) else drawScene(canvas)
         if (Theme3D.on) return if (trip) drawTrip(canvas) else drawThree(canvas)
         paint.style = Paint.Style.STROKE
         paint.strokeCap = Paint.Cap.ROUND
@@ -208,5 +301,9 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         paint.color = context.getColor(R.color.muted)
         paint.textSize = 24f
         canvas.drawText(if (Units.mph(context)) "MPH" else "KM/H", 145f, 207f, paint)
+    }
+
+    private companion object {
+        const val BARS = 36
     }
 }

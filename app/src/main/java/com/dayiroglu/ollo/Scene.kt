@@ -147,10 +147,23 @@ object Scene {
         screen.removeView(column)
         whole.addView(road, FrameLayout.LayoutParams(-1, -1))
         whole.addView(column, FrameLayout.LayoutParams(-1, -1))
-        whole.addView(gauge, FrameLayout.LayoutParams(dp(196f), dp(196f), Gravity.TOP or Gravity.START).apply {
-            leftMargin = dp(62f)
-            topMargin = dp(8f)
-        })
+        whole.addView(gauge, FrameLayout.LayoutParams(dp(238f), dp(238f), Gravity.TOP or Gravity.START))
+        // The half circle follows the picture: centred over the car on every screen shape.
+        whole.addOnLayoutChangeListener { _, left, top, right, bottom, _, _, _, _ ->
+            val scale = maxOf((right - left) / 2400f, (bottom - top) / 1080f)
+            val side = (477 * scale).toInt()
+            val x = (392 * scale).toInt() - side / 2
+            val y = ((bottom - top - 1080 * scale) * 0.6f + 292 * scale).toInt() - side / 2
+            val place = gauge.layoutParams as FrameLayout.LayoutParams
+            if (place.width != side || place.leftMargin != x || place.topMargin != y) whole.post {
+                gauge.layoutParams = place.apply {
+                    width = side
+                    height = side
+                    leftMargin = x
+                    topMargin = y
+                }
+            }
+        }
         screen.addView(whole)
         column.background = null
         for (i in 0 until column.childCount) {
