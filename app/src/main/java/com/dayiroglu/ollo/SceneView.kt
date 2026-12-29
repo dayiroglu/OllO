@@ -207,21 +207,36 @@ class SceneView(context: Context) : View(context) {
         canvas.restore()
     }
 
+    /**
+     * What keeps the car on the road: a wide soft shade, a deep one under the body, which shows
+     * through between the tyres, and a dark patch where each tyre touches.
+     */
     private fun shadow(canvas: Canvas) {
+        patch(canvas, CENTRE, BOTTOM - 10, WIDE * 0.68f, 40f, 0x99)
+        patch(canvas, CENTRE, BOTTOM - 26, WIDE * 0.52f, 36f, 0xE0)
+        val (first, second, tyre) = car.tyres.toList()
+        for (middle in floatArrayOf(first, second)) {
+            patch(canvas, CENTRE - WIDE / 2 + middle * WIDE, BOTTOM - 3, tyre * WIDE * 0.85f, 13f, 0xF2)
+        }
+    }
+
+    private fun patch(canvas: Canvas, x: Float, y: Float, across: Float, down: Float, alpha: Int) {
         canvas.save()
-        canvas.translate(CENTRE, BOTTOM - 8)
-        canvas.scale(0.82f, 0.115f)
+        canvas.translate(x, y)
+        canvas.scale(across / 100f, down / 100f)
+        val dark = alpha shl 24
+        paint.color = -1
+        paint.style = Paint.Style.FILL
         paint.shader = RadialGradient(
-            0f, 0f, 250f, intArrayOf(0xD0000000.toInt(), 0x99000000.toInt(), 0), floatArrayOf(0f, 0.72f, 1f),
-            Shader.TileMode.CLAMP
+            0f, 0f, 100f, intArrayOf(dark, dark, 0), floatArrayOf(0f, 0.65f, 1f), Shader.TileMode.CLAMP
         )
-        canvas.drawCircle(0f, 0f, 250f, paint)
+        canvas.drawCircle(0f, 0f, 100f, paint)
         paint.shader = null
         canvas.restore()
     }
 
     private fun car(canvas: Canvas, now: Long) {
-        val wide = 350f
+        val wide = WIDE
         val high = wide * body.height / body.width
         val left = CENTRE - wide / 2
         val top = BOTTOM - high
@@ -298,6 +313,9 @@ class SceneView(context: Context) : View(context) {
         const val HORIZON_X = 373f
         const val HORIZON_Y = 501f
         const val CENTRE = 392f
+
+        /** How wide every car is drawn, mirrors included. */
+        const val WIDE = 350f
         const val BOTTOM = 915f
     }
 }

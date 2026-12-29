@@ -74,8 +74,11 @@ object ThemePicker {
         row(R.id.scene_place, R.string.scene_place, activity.getString(Scene.place(activity).name)) {
             choose(R.string.scene_place, Scene.PLACE, Scene.PLACES.map { it.name })
         }
-        row(R.id.scene_car, R.string.scene_car, activity.getString(Scene.car(activity).name)) {
-            choose(R.string.scene_car, Scene.CAR, Scene.CARS.map { it.name })
+        row(R.id.scene_car, R.string.scene_car, Scene.car(activity).name(activity)) {
+            ListDialog.show(activity, R.string.scene_car, Scene.CARS.map { it.name(activity) }) {
+                Look.prefs(activity).edit().putInt(Scene.CAR, it).apply()
+                show(activity)
+            }
         }
         row(R.id.scene_color, R.string.scene_color, activity.getString(Scene.paint(activity).name)) {
             choose(R.string.scene_color, Scene.COLOR, Scene.PAINTS.map { it.name })

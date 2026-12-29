@@ -32,12 +32,16 @@ object Scene {
     class Point(val x: Float, val y: Float)
 
     /**
-     * A car seen from behind, painted red; [mask] marks its paint. The places of the plate and
-     * the tail lights are shares of the picture.
+     * A car seen from behind, painted red; [mask] marks its paint. The places of the plate, the
+     * tail lights and the two tyres are shares of the picture. [tyres] holds the middle of the
+     * left one, the middle of the right one and their width. The name is a [kind] and a [number].
      */
     class Car(
-        val name: Int, val picture: Int, val mask: Int, val plate: FloatArray, val lights: List<List<Point>>
-    )
+        val kind: Int, val number: Int, val picture: Int, val mask: Int,
+        val plate: FloatArray, val tyres: FloatArray, val lights: List<List<Point>>
+    ) {
+        fun name(context: Context): String = context.getString(kind, number)
+    }
 
     /**
      * A paint. [depth] is how strongly the shading of the picture carries over; the first one
@@ -80,8 +84,82 @@ object Scene {
 
     val CARS = listOf(
         Car(
-            R.string.car_hatch, R.drawable.car_hatch, R.drawable.car_hatch_paint, floatArrayOf(0.342f, 0.653f, 0.661f, 0.741f),
-            listOf(HATCH_LIGHT, HATCH_LIGHT.map { Point(1 - it.x, it.y) })
+            R.string.car_hatch, 1, R.drawable.car_hatch, R.drawable.car_hatch_paint,
+            floatArrayOf(0.342f, 0.653f, 0.661f, 0.741f), floatArrayOf(0.083f, 0.915f, 0.132f),
+            listOf(
+                HATCH_LIGHT,
+                HATCH_LIGHT.map { Point(1 - it.x, it.y) }
+            )
+        ),
+        Car(
+            R.string.car_hatch, 2, R.drawable.car_hatch2, R.drawable.car_hatch2_paint,
+            floatArrayOf(0.381f, 0.705f, 0.618f, 0.774f), floatArrayOf(0.077f, 0.92f, 0.132f),
+            listOf(
+                listOf(Point(0.057f, 0.392f), Point(0.065f, 0.356f), Point(0.094f, 0.34f), Point(0.165f, 0.345f)),
+                listOf(Point(0.941f, 0.392f), Point(0.934f, 0.356f), Point(0.905f, 0.34f), Point(0.834f, 0.345f))
+            )
+        ),
+        Car(
+            R.string.car_hatch, 3, R.drawable.car_hatch3, R.drawable.car_hatch3_paint,
+            floatArrayOf(0.382f, 0.675f, 0.617f, 0.745f), floatArrayOf(0.082f, 0.916f, 0.131f),
+            listOf(
+                listOf(Point(0.113f, 0.444f), Point(0.053f, 0.428f), Point(0.043f, 0.393f), Point(0.056f, 0.346f), Point(0.103f, 0.349f), Point(0.239f, 0.377f)),
+                listOf(Point(0.886f, 0.444f), Point(0.945f, 0.428f), Point(0.955f, 0.393f), Point(0.943f, 0.346f), Point(0.896f, 0.349f), Point(0.76f, 0.377f))
+            )
+        ),
+        Car(
+            R.string.car_sedan, 1, R.drawable.car_sedan1, R.drawable.car_sedan1_paint,
+            floatArrayOf(0.374f, 0.491f, 0.626f, 0.56f), floatArrayOf(0.078f, 0.919f, 0.132f),
+            listOf(
+                listOf(Point(0.171f, 0.553f), Point(0.101f, 0.531f), Point(0.052f, 0.48f), Point(0.054f, 0.444f), Point(0.088f, 0.431f), Point(0.149f, 0.431f)),
+                listOf(Point(0.829f, 0.553f), Point(0.899f, 0.531f), Point(0.948f, 0.48f), Point(0.946f, 0.444f), Point(0.912f, 0.431f), Point(0.851f, 0.431f))
+            )
+        ),
+        Car(
+            R.string.car_sedan, 2, R.drawable.car_sedan2, R.drawable.car_sedan2_paint,
+            floatArrayOf(0.371f, 0.676f, 0.628f, 0.754f), floatArrayOf(0.078f, 0.918f, 0.128f),
+            listOf(
+                listOf(Point(0.434f, 0.399f), Point(0.269f, 0.402f), Point(0.177f, 0.461f), Point(0.053f, 0.459f), Point(0.049f, 0.373f), Point(0.118f, 0.367f)),
+                listOf(Point(0.564f, 0.399f), Point(0.729f, 0.402f), Point(0.821f, 0.461f), Point(0.946f, 0.459f), Point(0.95f, 0.373f), Point(0.881f, 0.367f))
+            )
+        ),
+        Car(
+            R.string.car_sedan, 3, R.drawable.car_sedan3, R.drawable.car_sedan3_paint,
+            floatArrayOf(0.383f, 0.463f, 0.616f, 0.54f), floatArrayOf(0.079f, 0.918f, 0.137f),
+            listOf(
+                listOf(Point(0.321f, 0.389f), Point(0.143f, 0.369f), Point(0.069f, 0.36f), Point(0.054f, 0.399f), Point(0.054f, 0.461f)),
+                listOf(Point(0.678f, 0.389f), Point(0.856f, 0.369f), Point(0.93f, 0.36f), Point(0.945f, 0.399f), Point(0.945f, 0.461f))
+            )
+        ),
+        Car(
+            R.string.car_suv, 1, R.drawable.car_suv1, R.drawable.car_suv1_paint,
+            floatArrayOf(0.358f, 0.431f, 0.64f, 0.515f), floatArrayOf(0.086f, 0.911f, 0.133f),
+            listOf(
+                listOf(Point(0.053f, 0.388f), Point(0.048f, 0.351f), Point(0.074f, 0.323f), Point(0.269f, 0.326f)),
+                listOf(Point(0.945f, 0.388f), Point(0.951f, 0.351f), Point(0.924f, 0.323f), Point(0.73f, 0.326f))
+            )
+        ),
+        Car(
+            R.string.car_suv, 2, R.drawable.car_suv2, R.drawable.car_suv2_paint,
+            floatArrayOf(0.37f, 0.478f, 0.63f, 0.552f), floatArrayOf(0.082f, 0.917f, 0.135f),
+            listOf(
+                listOf(Point(0.082f, 0.293f), Point(0.094f, 0.354f)),
+                listOf(Point(0.133f, 0.294f), Point(0.149f, 0.35f)),
+                listOf(Point(0.175f, 0.294f), Point(0.194f, 0.352f)),
+                listOf(Point(0.21f, 0.296f), Point(0.225f, 0.347f)),
+                listOf(Point(0.918f, 0.293f), Point(0.906f, 0.354f)),
+                listOf(Point(0.867f, 0.294f), Point(0.851f, 0.35f)),
+                listOf(Point(0.825f, 0.294f), Point(0.806f, 0.352f)),
+                listOf(Point(0.79f, 0.296f), Point(0.775f, 0.347f))
+            )
+        ),
+        Car(
+            R.string.car_suv, 3, R.drawable.car_suv3, R.drawable.car_suv3_paint,
+            floatArrayOf(0.374f, 0.466f, 0.626f, 0.537f), floatArrayOf(0.086f, 0.912f, 0.137f),
+            listOf(
+                listOf(Point(0.077f, 0.327f), Point(0.14f, 0.327f), Point(0.14f, 0.473f), Point(0.07f, 0.479f)),
+                listOf(Point(0.923f, 0.327f), Point(0.86f, 0.327f), Point(0.86f, 0.473f), Point(0.93f, 0.479f))
+            )
         )
     )
 
@@ -133,7 +211,7 @@ object Scene {
     }
 
     fun signature(context: Context) =
-        "${chosen(context)} ${place(context).name} ${car(context).name} ${paint(context).name} ${timeChoice(context)} ${plate(context)}"
+        "${chosen(context)} ${place(context).name} ${car(context).picture} ${paint(context).name} ${timeChoice(context)} ${plate(context)}"
 
     /**
      * Lays the bottom layout over the road: the column moves right, the speed gauge goes to the
