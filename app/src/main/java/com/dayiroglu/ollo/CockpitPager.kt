@@ -29,7 +29,7 @@ class CockpitPager(context: Context, attrs: AttributeSet?) : FrameLayout(context
     fun first() = (0 until childCount).firstOrNull { isOn(it) } ?: 0
 
     /** The nearest page that is on, to the left or the right. */
-    private fun step(direction: Int) {
+    fun step(direction: Int) {
         var next = page + direction
         while (next in 0 until childCount && !isOn(next)) next += direction
         if (next in 0 until childCount) show(next)

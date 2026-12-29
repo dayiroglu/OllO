@@ -38,6 +38,24 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
 
     init {
         setOnClickListener { if (Theme3D.on) showTrip(!trip) }
+        // Holding the trip page starts the trip from zero.
+        setOnLongClickListener {
+            if (trip) {
+                resetTrip()
+                showTrip(true)
+            }
+            trip
+        }
+    }
+
+    /** Only the trip is zeroed: today's figures and the odometer go on. A new day clears the marks too. */
+    private fun resetTrip() {
+        Tracker.rollOver(context)
+        val store = Tracker.store(context)
+        store.edit()
+            .putFloat("trip_from_meters", store.getFloat("meters", 0f))
+            .putLong("trip_from_millis", store.getLong("millis", 0L))
+            .apply()
     }
 
     private fun showTrip(value: Boolean) {
@@ -88,8 +106,8 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
 
         Tracker.rollOver(context)
         val store = Tracker.store(context)
-        val km = store.getFloat("meters", 0f) / 1000
-        val millis = store.getLong("millis", 0L)
+        val km = (store.getFloat("meters", 0f) - store.getFloat("trip_from_meters", 0f)) / 1000
+        val millis = store.getLong("millis", 0L) - store.getLong("trip_from_millis", 0L)
         val minutes = millis / 60_000
         val average = if (millis > 0) Units.trip(context, km * 3_600_000f / millis).roundToInt() else 0
         val locale = Locale.getDefault()

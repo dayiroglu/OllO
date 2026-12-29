@@ -148,6 +148,10 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
     fun next(direction: Int) =
         skip(direction, if (direction > 0) KeyEvent.KEYCODE_MEDIA_NEXT else KeyEvent.KEYCODE_MEDIA_PREVIOUS)
 
+    fun toggle() {
+        play.performClick()
+    }
+
     fun resume() {
         if (LocalPlayer.last) LocalPlayer.resume()
         else if (!audio.isMusicActive) play.performClick()

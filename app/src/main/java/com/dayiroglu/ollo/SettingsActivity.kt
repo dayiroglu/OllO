@@ -249,6 +249,8 @@ class SettingsActivity : Activity() {
         }
         rows.endGroup()
 
+        rows.item(getString(R.string.swc_title), getString(R.string.swc_hint)) { SteeringKeys.show(this) }
+
         rows.toggle(R.string.background_km, R.string.background_km_hint, prefs.getBoolean(TripService.KEY, true)) {
             prefs.edit().putBoolean(TripService.KEY, it).apply()
             TripService.sync(this)

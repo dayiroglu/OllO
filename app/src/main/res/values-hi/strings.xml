@@ -367,6 +367,23 @@
     <string name="unlock_bad">यह कुंजी इस डिवाइस की नहीं है</string>
     <string name="unlock_done">3D थीम खुल गई, धन्यवाद!</string>
     <string name="copied">कॉपी हो गया</string>
+    <string name="swc_title">स्टीयरिंग बटन</string>
+    <string name="swc_hint">देखें कौन-सा बटन आता है और उसे काम दें</string>
+    <string name="swc_next">अगला स्टेशन / गाना</string>
+    <string name="swc_previous">पिछला स्टेशन / गाना</string>
+    <string name="swc_play">चलाएँ / रोकें</string>
+    <string name="swc_page_next">अगला पेज</string>
+    <string name="swc_page_previous">पिछला पेज</string>
+    <string name="swc_voice">आवाज़ कमांड</string>
+    <string name="swc_none">कोई बटन नहीं</string>
+    <string name="swc_last">आख़िरी बटन: %1$s</string>
+    <string name="swc_help">किसी काम पर टैप करें, फिर स्टीयरिंग बटन दबाएँ।</string>
+    <string name="swc_press">अब बटन दबाएँ…</string>
+    <string name="swc_listening">कार के इवेंट खोजे जा रहे हैं…</string>
+    <string name="swc_listening_to">%1$d इवेंट सुने जा रहे हैं। स्टीयरिंग बटन दबाएँ।</string>
+    <string name="swc_copy">कॉपी करें</string>
+    <string name="swc_copied">कॉपी हो गया</string>
+    <string name="swc_clear">मिटाएँ</string>
     <string-array name="maintenance_types">
         <item>इंजन ऑयल</item>
         <item>ऑयल फ़िल्टर</item>

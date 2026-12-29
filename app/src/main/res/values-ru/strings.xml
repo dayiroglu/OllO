@@ -367,6 +367,23 @@
     <string name="unlock_bad">Этот ключ не для этого устройства</string>
     <string name="unlock_done">3D-тема открыта, спасибо!</string>
     <string name="copied">Скопировано</string>
+    <string name="swc_title">Кнопки на руле</string>
+    <string name="swc_hint">Посмотрите, какая кнопка приходит, и назначьте действие</string>
+    <string name="swc_next">Следующая станция / песня</string>
+    <string name="swc_previous">Предыдущая станция / песня</string>
+    <string name="swc_play">Пуск / пауза</string>
+    <string name="swc_page_next">Следующая страница</string>
+    <string name="swc_page_previous">Предыдущая страница</string>
+    <string name="swc_voice">Голосовая команда</string>
+    <string name="swc_none">Нет кнопки</string>
+    <string name="swc_last">Последняя кнопка: %1$s</string>
+    <string name="swc_help">Нажмите на действие, затем кнопку на руле.</string>
+    <string name="swc_press">Нажмите кнопку…</string>
+    <string name="swc_listening">Поиск событий автомобиля…</string>
+    <string name="swc_listening_to">Прослушивается событий: %1$d. Нажмите кнопку на руле.</string>
+    <string name="swc_copy">Копировать</string>
+    <string name="swc_copied">Скопировано</string>
+    <string name="swc_clear">Очистить</string>
     <string-array name="maintenance_types">
         <item>Моторное масло</item>
         <item>Масляный фильтр</item>

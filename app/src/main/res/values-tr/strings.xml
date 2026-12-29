@@ -367,6 +367,23 @@
     <string name="unlock_bad">Bu anahtar bu cihaza ait değil</string>
     <string name="unlock_done">3D tema açıldı, teşekkürler!</string>
     <string name="copied">Kopyalandı</string>
+    <string name="swc_title">Direksiyon tuşları</string>
+    <string name="swc_hint">Hangi tuşun geldiğini gör ve görev ver</string>
+    <string name="swc_next">Sonraki istasyon / şarkı</string>
+    <string name="swc_previous">Önceki istasyon / şarkı</string>
+    <string name="swc_play">Başlat / durdur</string>
+    <string name="swc_page_next">Sonraki sayfa</string>
+    <string name="swc_page_previous">Önceki sayfa</string>
+    <string name="swc_voice">Sesli komut</string>
+    <string name="swc_none">Tuş yok</string>
+    <string name="swc_last">Son tuş: %1$s</string>
+    <string name="swc_help">Bir göreve dokun, sonra direksiyondaki tuşa bas.</string>
+    <string name="swc_press">Şimdi tuşa bas…</string>
+    <string name="swc_listening">Aracın olayları aranıyor…</string>
+    <string name="swc_listening_to">%1$d olay dinleniyor. Direksiyondan bir tuşa bas.</string>
+    <string name="swc_copy">Kopyala</string>
+    <string name="swc_copied">Kopyalandı</string>
+    <string name="swc_clear">Temizle</string>
     <string-array name="maintenance_types">
         <item>Motor yağı</item>
         <item>Yağ filtresi</item>

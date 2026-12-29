@@ -367,6 +367,23 @@
     <string name="unlock_bad">This key is not for this device</string>
     <string name="unlock_done">3D theme unlocked, thank you!</string>
     <string name="copied">Copied</string>
+    <string name="swc_title">Steering wheel buttons</string>
+    <string name="swc_hint">See which button arrives and give it a task</string>
+    <string name="swc_next">Next station or song</string>
+    <string name="swc_previous">Previous station or song</string>
+    <string name="swc_play">Play / pause</string>
+    <string name="swc_page_next">Next page</string>
+    <string name="swc_page_previous">Previous page</string>
+    <string name="swc_voice">Voice command</string>
+    <string name="swc_none">No button</string>
+    <string name="swc_last">Last button: %1$s</string>
+    <string name="swc_help">Tap a task, then press the wheel button.</string>
+    <string name="swc_press">Press the button now…</string>
+    <string name="swc_listening">Looking for the car\'s events…</string>
+    <string name="swc_listening_to">Listening to %1$d events. Press a wheel button.</string>
+    <string name="swc_copy">Copy</string>
+    <string name="swc_copied">Copied</string>
+    <string name="swc_clear">Clear</string>
     <string-array name="maintenance_types">
         <item>Engine oil</item>
         <item>Oil filter</item>

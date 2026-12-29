@@ -367,6 +367,23 @@
     <string name="unlock_bad">Esta clave no es de este dispositivo</string>
     <string name="unlock_done">Tema 3D desbloqueado, ¡gracias!</string>
     <string name="copied">Copiado</string>
+    <string name="swc_title">Botones del volante</string>
+    <string name="swc_hint">Mira qué botón llega y asígnale una tarea</string>
+    <string name="swc_next">Emisora o canción siguiente</string>
+    <string name="swc_previous">Emisora o canción anterior</string>
+    <string name="swc_play">Reproducir / pausa</string>
+    <string name="swc_page_next">Página siguiente</string>
+    <string name="swc_page_previous">Página anterior</string>
+    <string name="swc_voice">Comando de voz</string>
+    <string name="swc_none">Sin botón</string>
+    <string name="swc_last">Último botón: %1$s</string>
+    <string name="swc_help">Toca una tarea y pulsa el botón del volante.</string>
+    <string name="swc_press">Pulsa el botón ahora…</string>
+    <string name="swc_listening">Buscando los eventos del coche…</string>
+    <string name="swc_listening_to">Escuchando %1$d eventos. Pulsa un botón del volante.</string>
+    <string name="swc_copy">Copiar</string>
+    <string name="swc_copied">Copiado</string>
+    <string name="swc_clear">Borrar</string>
     <string-array name="maintenance_types">
         <item>Aceite de motor</item>
         <item>Filtro de aceite</item>

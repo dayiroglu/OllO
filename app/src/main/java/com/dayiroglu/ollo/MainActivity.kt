@@ -8,6 +8,10 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
+import android.view.KeyEvent
+import android.os.SystemClock
+import android.content.IntentFilter
+import android.content.BroadcastReceiver
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.AudioManager
@@ -126,6 +130,7 @@ class MainActivity : Activity() {
         setUpPull(R.id.pull_map)
         Accent.alarm = false
         applyLook()
+        SteeringKeys.register(this, steering, IntentFilter(Intent.ACTION_MEDIA_BUTTON).apply { priority = 1000 })
         val saved = savedInstanceState?.getInt("page") ?: 0
         pager.show(if (cards.getOrElse(saved) { false }) saved else pager.first(), animate = false)
         if (Weather.enabled(this)) {
@@ -281,8 +286,52 @@ class MainActivity : Activity() {
         if (look != Look.signature(this)) recreate() else showMaintenance()
     }
 
+    private var shown = false
+    private var steeringAt = 0L
+
+    /** Wheel buttons that arrive as a broadcast, also while another app is in front. */
+    private val steering = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (SteeringKeys.learning) return
+            val event = SteeringKeys.key(intent) ?: return
+            if (event.action != KeyEvent.ACTION_DOWN) return
+            // In the background only OllO's own sound is ours to steer; another app has its own keys.
+            if (!shown && !RadioPlayer.on && !LocalPlayer.playing) return
+            steer(SteeringKeys.action(context, event.keyCode) ?: return)
+        }
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        val action = SteeringKeys.action(this, event.keyCode) ?: return super.dispatchKeyEvent(event)
+        if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) steer(action)
+        return true
+    }
+
+    private fun steer(action: SteeringKeys.Action) {
+        // The same press can come both as a key and as a broadcast.
+        val now = SystemClock.uptimeMillis()
+        if (now - steeringAt < 400) return
+        steeringAt = now
+        val radioFirst = !LocalPlayer.playing && (RadioPlayer.on || RadioPlayer.last || pager.page == RADIO)
+        fun step(direction: Int) = if (radioFirst) RadioPlayer.step(this, direction) else music.next(direction)
+        when (action) {
+            SteeringKeys.Action.NEXT -> step(1)
+            SteeringKeys.Action.PREVIOUS -> step(-1)
+            SteeringKeys.Action.PLAY -> {
+                val station = RadioPlayer.station ?: RadioPlayer.favorites(this).firstOrNull()
+                if (RadioPlayer.on) RadioPlayer.stop()
+                else if (radioFirst && station != null) RadioPlayer.play(this, station)
+                else music.toggle()
+            }
+            SteeringKeys.Action.PAGE_NEXT -> pager.step(1)
+            SteeringKeys.Action.PAGE_PREVIOUS -> pager.step(-1)
+            SteeringKeys.Action.VOICE -> if (shown) listen()
+        }
+    }
+
     override fun onStart() {
         super.onStart()
+        shown = true
         trip.start()
         TripService.sync(this)
         music.start()
@@ -309,6 +358,7 @@ class MainActivity : Activity() {
     }
 
     override fun onStop() {
+        shown = false
         music.stop()
         radio.stop()
         browser.pause()
@@ -332,6 +382,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        unregisterReceiver(steering)
         browser.destroy()
         map.destroy()
         super.onDestroy()
