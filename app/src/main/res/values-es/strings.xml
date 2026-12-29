@@ -451,4 +451,7 @@
     <string name="color_grey">Gris</string>
     <string name="scene_city">Ciudad</string>
     <string name="scene_nature">Naturaleza</string>
+    <string name="theme_classic_about">OllO clásico, todas las tarjetas a la vista.</string>
+    <string name="theme_three_about">El clásico a color, con trip y brújula.</string>
+    <string name="theme_scene_about">La escena es tuya. Elige camino y coche.</string>
 </resources>

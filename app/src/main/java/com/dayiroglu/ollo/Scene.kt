@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.TextView
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -233,27 +234,12 @@ object Scene {
         }, slot, size)
 
         val road = SceneView(activity)
-        val whole = FrameLayout(activity)
+        val whole = SceneStage(activity)
         screen.removeView(column)
         whole.addView(road, FrameLayout.LayoutParams(-1, -1))
         whole.addView(column, FrameLayout.LayoutParams(-1, -1))
         whole.addView(gauge, FrameLayout.LayoutParams(dp(238f), dp(238f), Gravity.TOP or Gravity.START))
-        // The half circle follows the picture: centred over the car on every screen shape.
-        whole.addOnLayoutChangeListener { _, left, top, right, bottom, _, _, _, _ ->
-            val scale = maxOf((right - left) / 2400f, (bottom - top) / 1080f)
-            val side = (477 * scale).toInt()
-            val x = (392 * scale).toInt() - side / 2
-            val y = ((bottom - top - 1080 * scale) * 0.6f + 292 * scale).toInt() - side / 2
-            val place = gauge.layoutParams as FrameLayout.LayoutParams
-            if (place.width != side || place.leftMargin != x || place.topMargin != y) whole.post {
-                gauge.layoutParams = place.apply {
-                    width = side
-                    height = side
-                    leftMargin = x
-                    topMargin = y
-                }
-            }
-        }
+        whole.gauge = gauge
         screen.addView(whole)
         column.background = null
         for (i in 0 until column.childCount) {
@@ -261,5 +247,19 @@ object Scene {
             (child.layoutParams as LinearLayout.LayoutParams).marginStart = dp(318f)
         }
         gauge.onSpeed = { road.speed = it }
+
+        // Words that lie straight on the picture take their colour from it, not from light and dark mode.
+        val clock = activity.findViewById<TextView>(R.id.top_clock)
+        val date = activity.findViewById<TextView>(R.id.top_date)
+        fun inks(day: Boolean) {
+            gauge.daylight = day
+            val halo = if (day) 0xC0FFFFFF.toInt() else 0xC0000000.toInt()
+            clock.setTextColor(if (day) 0xFF15181F.toInt() else -1)
+            date.setTextColor(if (day) 0xFF30343F.toInt() else 0xE6FFFFFF.toInt())
+            clock.setShadowLayer(4f, 0f, 1f, halo)
+            date.setShadowLayer(4f, 0f, 1f, halo)
+        }
+        inks(time(activity) == DAY)
+        road.onPicture = { picture -> road.post { inks(picture == DAY) } }
     }
 }

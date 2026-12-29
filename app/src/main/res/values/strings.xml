@@ -451,4 +451,7 @@
     <string name="color_grey">Grey</string>
     <string name="scene_city">City</string>
     <string name="scene_nature">Nature</string>
+    <string name="theme_classic_about">Classic OllO, all cockpit cards open.</string>
+    <string name="theme_three_about">Classic in colour, with trip and compass.</string>
+    <string name="theme_scene_about">The scene is yours. Pick your road and car.</string>
 </resources>

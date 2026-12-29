@@ -6,7 +6,6 @@ import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
-import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RadialGradient
@@ -29,6 +28,9 @@ class SceneView(context: Context) : View(context) {
             field = value
             invalidate()
         }
+
+    /** Told when the picture changes with the time of day. */
+    var onPicture: (Int) -> Unit = {}
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val path = Path()
@@ -87,6 +89,7 @@ class SceneView(context: Context) : View(context) {
         if (next == time) return
         time = next
         road = BitmapFactory.decodeResource(resources, Scene.place(context).pictures[next])
+        onPicture(next)
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -107,7 +110,6 @@ class SceneView(context: Context) : View(context) {
         shadow(canvas)
         car(canvas, now)
         canvas.restore()
-        sky(canvas)
 
         if (pace > 0) postInvalidateDelayed(25)
         else if (now < brakeUntil) postInvalidateDelayed(brakeUntil - now)
@@ -291,16 +293,6 @@ class SceneView(context: Context) : View(context) {
         if (needed > room) paint.textSize *= room / needed
         canvas.drawText(text, box.left + box.width() * 0.55f, box.centerY() + paint.textSize * 0.36f, paint)
         paint.typeface = Typeface.DEFAULT
-    }
-
-    /** A soft veil behind the top bar, so its words stay readable over any sky. */
-    private fun sky(canvas: Canvas) {
-        val high = 72 * resources.displayMetrics.density
-        val veil = if (Look.isLight(context)) 0x8CFFFFFF.toInt() else 0x8C000000.toInt()
-        paint.shader = LinearGradient(0f, 0f, 0f, high, veil, veil and 0x00FFFFFF, Shader.TileMode.CLAMP)
-        paint.style = Paint.Style.FILL
-        canvas.drawRect(0f, 0f, width.toFloat(), high, paint)
-        paint.shader = null
     }
 
     private companion object {

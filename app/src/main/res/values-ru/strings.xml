@@ -451,4 +451,7 @@
     <string name="color_grey">Серый</string>
     <string name="scene_city">Город</string>
     <string name="scene_nature">Природа</string>
+    <string name="theme_classic_about">Классический OllO, все карточки открыты.</string>
+    <string name="theme_three_about">Классика в цвете, плюс поездка и компас.</string>
+    <string name="theme_scene_about">Сцена ваша. Выберите дорогу и машину.</string>
 </resources>

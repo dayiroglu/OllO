@@ -6,11 +6,13 @@
         <LinearLayout android:id="@+id/theme_classic_card" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:padding="8dp" android:clickable="true" android:focusable="true">
             <ImageView android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true" android:src="@drawable/theme_classic" android:importantForAccessibility="no" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/theme_classic" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/text" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/theme_classic_about" android:textSize="12sp" android:textColor="@color/muted" />
             <TextView android:id="@+id/theme_classic_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
         </LinearLayout>
         <LinearLayout android:id="@+id/theme_three_card" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:padding="8dp" android:clickable="true" android:focusable="true" android:layout_marginStart="10dp">
             <ImageView android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true" android:src="@drawable/theme_three" android:importantForAccessibility="no" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/theme_three" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/text" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/theme_three_about" android:textSize="12sp" android:textColor="@color/muted" />
             <TextView android:id="@+id/theme_three_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
             <TextView android:id="@+id/theme_donate" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="8dp" android:gravity="center" android:clickable="true" android:focusable="true" android:text="@string/theme_donate" android:textSize="13sp" android:textStyle="bold" android:textColor="#FFFFFF" />
         </LinearLayout>
@@ -19,6 +21,7 @@
         <LinearLayout android:id="@+id/theme_scene_card" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:padding="8dp" android:clickable="true" android:focusable="true">
             <ImageView android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true" android:src="@drawable/theme_scene" android:importantForAccessibility="no" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/theme_scene" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/text" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/theme_scene_about" android:textSize="12sp" android:textColor="@color/muted" />
             <TextView android:id="@+id/theme_scene_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" />
             <TextView android:id="@+id/theme_scene_donate" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="8dp" android:gravity="center" android:clickable="true" android:focusable="true" android:text="@string/theme_donate" android:textSize="13sp" android:textStyle="bold" android:textColor="#FFFFFF" />
         </LinearLayout>

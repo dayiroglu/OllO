@@ -31,6 +31,16 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
             invalidate()
         }
 
+    /** Whether the scene behind the half circle is a day picture: its ink is dark then, white otherwise. */
+    var daylight = false
+        set(value) {
+            field = value
+            invalidate()
+        }
+
+    private val sceneInk get() = if (daylight) 0xFF15181F.toInt() else 0xFFFFFFFF.toInt()
+    private val sceneMuted get() = if (daylight) 0xFF454B5A.toInt() else 0xD9FFFFFF.toInt()
+
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
 
     /** The part of the ring that is filled; it glides towards the speed. */
@@ -175,9 +185,9 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
     /** The half circle of the scene theme: nothing inside, so the sky shows through. */
     private fun drawArch(canvas: Canvas, lit: Int) {
         val accent = Accent.color(context)
-        val light = Look.isLight(context)
+        val light = daylight
         val cool = if (light) 0xFF2F9BDB.toInt() else 0xFF56BEF5.toInt()
-        val ink = context.getColor(R.color.text) and 0x00FFFFFF
+        val ink = sceneInk and 0x00FFFFFF
         fun ring(radius: Float, width: Float, color: Int) {
             paint.style = Paint.Style.STROKE
             paint.strokeCap = Paint.Cap.BUTT
@@ -211,7 +221,7 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         paint.color = color
         paint.textSize = size
         paint.isFakeBoldText = true
-        paint.setShadowLayer(5f, 0f, 1f, if (Look.isLight(context)) 0xC0FFFFFF.toInt() else 0xC0000000.toInt())
+        paint.setShadowLayer(5f, 0f, 1f, if (daylight) 0xC0FFFFFF.toInt() else 0xC0000000.toInt())
         canvas.drawText(value, x, y, paint)
         paint.clearShadowLayer()
         paint.isFakeBoldText = false
@@ -219,14 +229,14 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
 
     private fun drawScene(canvas: Canvas) {
         val accent = Accent.color(context)
-        val light = Look.isLight(context)
+        val light = daylight
         val top = if (Units.mph(context)) 140f else 220f
         val target = ((speed ?: 0) / top).coerceIn(0f, 1f)
         filled += (target - filled) * 0.15f
         if (abs(target - filled) < 0.002f) filled = target else postInvalidateOnAnimation()
         drawArch(canvas, (filled * BARS).roundToInt())
 
-        val text = if (warning) LOW_RED else context.getColor(R.color.text)
+        val text = if (warning) LOW_RED else sceneInk
         paint.textSkewX = -0.18f
         word(canvas, speed?.toString() ?: "--", 145f, 141f, 76f, text)
         paint.textSkewX = 0f
@@ -253,8 +263,8 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         val minutes = millis / 60_000
         val average = if (millis > 0) Units.trip(context, km * 3_600_000f / millis).roundToInt() else 0
         val locale = Locale.getDefault()
-        val text = context.getColor(R.color.text)
-        val muted = context.getColor(R.color.muted)
+        val text = sceneInk
+        val muted = sceneMuted
         word(canvas, "TRIP", 145f, 88f, 17f, muted)
         word(canvas, String.format(locale, "%.1f", Units.trip(context, km)), 145f, 131f, 46f, text)
         word(canvas, Units.distance(context), 145f, 154f, 18f, Accent.color(context))

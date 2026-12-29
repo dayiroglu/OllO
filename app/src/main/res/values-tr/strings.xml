@@ -451,4 +451,7 @@
     <string name="color_grey">Gri</string>
     <string name="scene_city">Şehir</string>
     <string name="scene_nature">Doğa</string>
+    <string name="theme_classic_about">Klasik OllO, tüm kokpit kartları açık.</string>
+    <string name="theme_three_about">Klasik renklendi; trip ve pusula geldi.</string>
+    <string name="theme_scene_about">Sahne senin. Yolunu ve aracını seç.</string>
 </resources>

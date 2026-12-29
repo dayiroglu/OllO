@@ -451,4 +451,7 @@
     <string name="color_grey">ग्रे</string>
     <string name="scene_city">शहर</string>
     <string name="scene_nature">प्रकृति</string>
+    <string name="theme_classic_about">क्लासिक OllO, सभी कॉकपिट कार्ड खुले।</string>
+    <string name="theme_three_about">रंगीन क्लासिक, साथ में ट्रिप और कम्पास।</string>
+    <string name="theme_scene_about">दृश्य आपका है। अपनी सड़क और कार चुनें।</string>
 </resources>

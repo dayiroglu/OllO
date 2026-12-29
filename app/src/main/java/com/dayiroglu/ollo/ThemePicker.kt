@@ -7,6 +7,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.net.Uri
 import android.text.InputFilter
 import android.view.View
@@ -55,7 +56,10 @@ object ThemePicker {
 
     /** What the scene theme can be changed to. */
     private fun options(activity: Activity, shown: Boolean) {
-        activity.findViewById<View>(R.id.scene_options).visibility = if (shown) View.VISIBLE else View.GONE
+        // On landscape the column keeps its place, so the three cards do not change size.
+        val wide = activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        activity.findViewById<View>(R.id.scene_options).visibility =
+            if (shown) View.VISIBLE else if (wide) View.INVISIBLE else View.GONE
         if (!shown) return
         fun row(id: Int, label: Int, value: String, action: () -> Unit) {
             activity.findViewById<TextView>(id).apply {
