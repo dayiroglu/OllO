@@ -33,12 +33,8 @@
     <color name="song_pill">#14000000</color>
     <color name="song_pill_line">#24000000</color>
     <color name="three_background">#EEF0F4</color>
-    <color name="three_top">#FFFFFF</color>
-    <color name="three_bottom">#E8EBF1</color>
-    <color name="three_key_top">#FFFFFF</color>
-    <color name="three_key_bottom">#DCE1EA</color>
-    <color name="three_face">#FFFFFF</color>
-    <color name="three_face_edge">#DDE2EB</color>
-    <color name="three_core_top">#FFFFFF</color>
-    <color name="three_core_bottom">#E6EAF2</color>
+    <color name="three_key_top">#FFFAFBFE</color>
+    <color name="three_key_bottom">#FFDEE4EE</color>
+    <color name="three_box">#14000000</color>
+    <color name="three_button">#F4F5F7</color>
 </resources>

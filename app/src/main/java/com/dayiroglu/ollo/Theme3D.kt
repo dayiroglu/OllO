@@ -63,8 +63,10 @@ object Theme3D {
     private fun dp(context: Context, value: Float) = value * context.resources.displayMetrics.density
 
     /** A frame without a fill, for the cards, the dock and the round buttons. */
-    private fun frame(context: Context, radius: Float, from: Int, to: Int, border: Float) =
-        PanelDrawable(dp(context, radius), from, to, 0, 0, dp(context, border), solid = false)
+    private fun frame(context: Context, radius: Float): FrameDrawable {
+        val blue = if (Look.isLight(context)) 0xFF5A96F0.toInt() else 0xFF78BEFF.toInt()
+        return FrameDrawable(dp(context, radius), blue, Accent.color(context), dp(context, 1.5f))
+    }
 
     private fun key(context: Context, radius: Float, stroke: Int) = GradientDrawable(
         GradientDrawable.Orientation.TOP_BOTTOM,
@@ -74,36 +76,42 @@ object Theme3D {
         setStroke(dp(context, 1f).toInt().coerceAtLeast(1), stroke)
     }
 
+    /** A flat see-through box of the middle column. */
+    private fun box(context: Context, radius: Float, color: Int = context.getColor(R.color.three_box)) =
+        GradientDrawable().apply {
+            setColor(color)
+            cornerRadius = dp(context, radius)
+        }
+
     fun cluster(activity: Activity, warning: Int?) {
-        activity.findViewById<View>(R.id.cluster)?.background = PanelDrawable(
-            dp(activity, 999f), warning ?: BLUE, warning ?: Accent.color(activity),
-            activity.getColor(R.color.three_top), activity.getColor(R.color.three_bottom),
-            dp(activity, 2.2f), true, dp(activity, 7f),
-            dp(activity, 14f), activity.getColor(R.color.three_core_top), activity.getColor(R.color.three_core_bottom)
-        )
+        val light = Look.isLight(activity)
+        val blue = if (light) 0xFF3A8FE8.toInt() else 0xFF6CC4FF.toInt()
+        activity.findViewById<View>(R.id.cluster)?.background =
+            CockpitDrawable(warning ?: blue, warning ?: Accent.color(activity), light)
         activity.findViewById<View>(R.id.cluster_ring)?.background = null
     }
 
     /** Called after the classic colours, over them. */
     fun paint(activity: Activity) {
         val accent = Accent.color(activity)
-        val middle = mix(BLUE, accent, 0.5f)
         fun view(id: Int) = activity.findViewById<View>(id)
         // The classic colours put their dark well here again; it would cover the inner panel.
         view(R.id.cluster_ring)?.background = null
         activity.findViewById<ViewGroup>(android.R.id.content).getChildAt(0)
             ?.setBackgroundColor(activity.getColor(R.color.three_background))
-        view(R.id.dock)?.background = frame(activity, 33f, BLUE, accent, 1.4f)
-        for (id in intArrayOf(R.id.btn_nav, R.id.btn_theme)) view(id)?.background = frame(activity, 999f, BLUE, accent, 1.7f)
-        view(R.id.card_maintenance)?.background = frame(activity, 28f, BLUE, middle, 1.1f)
-        view(R.id.card_weather)?.background = frame(activity, 28f, middle, accent, 1.1f)
+        view(R.id.dock)?.background = frame(activity, 33f)
+        for (id in intArrayOf(R.id.btn_nav, R.id.btn_theme)) view(id)?.background = frame(activity, 999f)
+        for (id in intArrayOf(R.id.card_maintenance, R.id.card_weather)) view(id)?.background = frame(activity, 28f)
         for (id in intArrayOf(R.id.btn_wifi, R.id.btn_bluetooth, R.id.btn_voice, R.id.btn_settings)) {
             view(id)?.background = key(activity, 999f, 0x14FFFFFF)
         }
-        for (id in intArrayOf(R.id.home_prev, R.id.home_next)) view(id)?.background = key(activity, 999f, 0x18FFFFFF)
-        view(R.id.home_play)?.background = GradientDrawable(
-            GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(mix(accent, -1, 0.3f), accent, mix(accent, 0, 0.12f))
-        ).apply { cornerRadius = dp(activity, 999f) }
+        val light = Look.isLight(activity)
+        for (id in intArrayOf(R.id.home_prev, R.id.home_next)) {
+            view(id)?.background = box(activity, 999f, activity.getColor(R.color.three_button)).apply {
+                setStroke(dp(activity, 1f).toInt().coerceAtLeast(1), if (light) 0x26000000 else 0x40FFFFFF)
+            }
+        }
+        view(R.id.home_play)?.background = box(activity, 999f, accent)
         dock(activity)
     }
 
@@ -114,7 +122,7 @@ object Theme3D {
     fun shape(activity: Activity) {
         fun size(value: Float) = dp(activity, value).toInt()
         for ((id, width, height) in listOf(
-            Triple(R.id.home_prev, 74f, 46f), Triple(R.id.home_next, 74f, 46f), Triple(R.id.home_play, 96f, 54f)
+            Triple(R.id.home_prev, 78f, 44f), Triple(R.id.home_next, 78f, 44f), Triple(R.id.home_play, 102f, 53f)
         )) {
             val button = activity.findViewById<View>(id) ?: continue
             button.layoutParams = (button.layoutParams as LinearLayout.LayoutParams).also {
@@ -128,32 +136,38 @@ object Theme3D {
         }
         val row = activity.findViewById<View>(R.id.home_play)?.parent as? LinearLayout ?: return
         val column = row.parent as? ViewGroup ?: return
-        fun wide(view: View) {
-            view.layoutParams = view.layoutParams.also { it.width = ViewGroup.LayoutParams.MATCH_PARENT }
+        column.layoutParams = column.layoutParams.also { it.width = size(342f) }
+
+        // Boxes of one width; the same gap between them.
+        fun place(view: View?, height: Int, gap: Float) {
+            view ?: return
+            view.layoutParams = (view.layoutParams as LinearLayout.LayoutParams).also {
+                it.width = ViewGroup.LayoutParams.MATCH_PARENT
+                it.height = height
+                it.topMargin = size(gap)
+            }
         }
-        column.layoutParams = column.layoutParams.also { it.width = size(304f) }
-        row.gravity = Gravity.CENTER
-        row.setBackgroundResource(R.drawable.song_pill)
-        row.setPadding(size(12f), size(10f), size(12f), size(10f))
-        wide(row)
         (column.getChildAt(0) as? TextView)?.let {
             it.maxLines = 1
             it.textSize = 20f
-            it.setPadding(size(8f), size(8f), size(8f), size(8f))
-            wide(it)
+            it.gravity = Gravity.CENTER
+            it.background = box(activity, 26f)
+            it.setPadding(size(8f), 0, size(8f), 0)
+            // The car's name above the date already brings some room of its own.
+            place(it, size(44f), 10f)
         }
-        activity.findViewById<View>(R.id.home_song)?.let { wide(it) }
-
-        // The same gap between the date, the sun times, the song and the buttons.
-        fun gap(view: View?, value: Float) {
-            view ?: return
-            view.layoutParams = (view.layoutParams as LinearLayout.LayoutParams).also { it.topMargin = size(value) }
+        (activity.findViewById<View>(R.id.sunrise)?.parent as? View)?.let {
+            it.layoutParams = (it.layoutParams as LinearLayout.LayoutParams).also { at -> at.topMargin = size(14f) }
         }
-        // The car's name above the date already brings some room of its own.
-        gap(column.getChildAt(0), 8f)
-        gap(activity.findViewById<View>(R.id.sunrise)?.parent as? View, 14f)
-        gap(activity.findViewById(R.id.home_song), 14f)
-        gap(row, 14f)
+        activity.findViewById<TextView>(R.id.home_song)?.let {
+            it.background = box(activity, 26f)
+            it.setPadding(size(18f), 0, size(18f), 0)
+            place(it, size(46f), 18f)
+        }
+        row.gravity = Gravity.CENTER
+        row.background = box(activity, 31f)
+        row.setPadding(0, 0, 0, 0)
+        place(row, size(74f), 20f)
 
         // A larger sign on the play and pause button.
         activity.findViewById<View>(R.id.home_play)?.setPadding(size(12f), size(12f), size(12f), size(12f))
@@ -166,7 +180,7 @@ object Theme3D {
             val button = bar.getChildAt(i) as? ImageButton ?: continue
             val function = button.tag as? Dock.Function
             button.background = Accent.selectable(
-                activity, key(activity, 13f, 0x1CFFFFFF), key(activity, 13f, Accent.color(activity))
+                activity, key(activity, 11f, 0x26FFFFFF), key(activity, 11f, Accent.color(activity))
             )
             val icon = function?.let { icon(it.id) } ?: 0
             if (icon != 0) {

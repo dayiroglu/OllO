@@ -34,13 +34,9 @@
     <color name="seek_track">#5A5D66</color>
     <color name="song_pill">#14FFFFFF</color>
     <color name="song_pill_line">#24FFFFFF</color>
-    <color name="three_background">#0B0D12</color>
-    <color name="three_top">#222836</color>
-    <color name="three_bottom">#0D1016</color>
-    <color name="three_key_top">#3A4152</color>
-    <color name="three_key_bottom">#171B25</color>
-    <color name="three_face">#262D3D</color>
-    <color name="three_face_edge">#080A0F</color>
-    <color name="three_core_top">#1E273C</color>
-    <color name="three_core_bottom">#10141F</color>
+    <color name="three_background">#0B0C0F</color>
+    <color name="three_key_top">#F034394A</color>
+    <color name="three_key_bottom">#F01C202A</color>
+    <color name="three_box">#1AFFFFFF</color>
+    <color name="three_button">#343840</color>
 </resources>
