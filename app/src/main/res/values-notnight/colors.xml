@@ -41,4 +41,6 @@
     <color name="three_face_edge">#DDE2EB</color>
     <color name="three_core_top">#FFFFFF</color>
     <color name="three_core_bottom">#E6EAF2</color>
+    <color name="three_card_top">#E3E6ED</color>
+    <color name="three_card_bottom">#DCE0E8</color>
 </resources>

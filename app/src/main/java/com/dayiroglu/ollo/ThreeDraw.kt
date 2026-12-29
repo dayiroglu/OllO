@@ -14,15 +14,17 @@ object ThreeDraw {
 
     /** A chrome ring around a shaded face. */
     fun dial(context: Context, canvas: Canvas, centre: Float, radius: Float, rim: Float) {
-        val light = 0xFFF6F8FB.toInt()
-        val dark = 0xFF7C828D.toInt()
+        // Satin rather than mirror chrome, so it does not glare at night.
+        val light = 0xFFB4BAC4.toInt()
+        val middle = 0xFF7D838F.toInt()
+        val dark = 0xFF4C515C.toInt()
         paint.style = Paint.Style.FILL
         paint.shader = null
         paint.color = 0x50000000
         canvas.drawCircle(centre, centre + 3f, radius, paint)
         paint.color = -1
         paint.shader = SweepGradient(
-            centre, centre, intArrayOf(dark, light, 0xFFA7ADB8.toInt(), light, dark, light, 0xFFA7ADB8.toInt(), light, dark),
+            centre, centre, intArrayOf(dark, light, middle, light, dark, light, middle, light, dark),
             null
         )
         canvas.drawCircle(centre, centre, radius, paint)
@@ -38,11 +40,6 @@ object ThreeDraw {
             null, Shader.TileMode.CLAMP
         )
         canvas.drawCircle(centre, centre, radius, paint)
-        // Light on the glass.
-        paint.shader = LinearGradient(0f, centre - radius, 0f, centre, 0x1CFFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP)
-        canvas.drawOval(
-            centre - radius * 0.72f, centre - radius * 0.96f, centre + radius * 0.72f, centre - radius * 0.18f, paint
-        )
         paint.shader = null
     }
 }

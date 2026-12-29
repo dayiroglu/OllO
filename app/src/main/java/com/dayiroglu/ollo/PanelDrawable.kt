@@ -27,7 +27,8 @@ class PanelDrawable(
     private val coreTop: Int = 0,
     private val coreBottom: Int = 0,
     /** False leaves only the border, with the background showing through. */
-    private val solid: Boolean = true
+    private val solid: Boolean = true,
+    private val gloss: Boolean = true
 ) : Drawable() {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val box = RectF()
@@ -55,8 +56,10 @@ class PanelDrawable(
             paint.style = Paint.Style.FILL
             paint.shader = LinearGradient(0f, box.top, 0f, box.bottom, top, bottom, Shader.TileMode.CLAMP)
             canvas.drawRoundRect(box, round, round, paint)
-            paint.shader = LinearGradient(0f, box.top, 0f, box.centerY(), 0x14FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP)
-            canvas.drawRoundRect(box, round, round, paint)
+            if (gloss) {
+                paint.shader = LinearGradient(0f, box.top, 0f, box.centerY(), 0x14FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP)
+                canvas.drawRoundRect(box, round, round, paint)
+            }
         }
 
         paint.style = Paint.Style.STROKE
