@@ -56,10 +56,22 @@ object Scene {
         Paint(R.string.color_grey, 0x585D66, 1f)
     )
 
+    private fun place(name: Int, day: Int, dusk: Int, night: Int) = Place(name, intArrayOf(day, dusk, night))
+
+    /** In all of them the road meets the horizon at the same point; SceneView draws by it. */
     val PLACES = listOf(
-        Place(R.string.scene_steppe, intArrayOf(
+        place(
+            R.string.scene_steppe,
             R.drawable.scene_steppe_day, R.drawable.scene_steppe_dusk, R.drawable.scene_steppe_night
-        ))
+        ),
+        place(
+            R.string.scene_city,
+            R.drawable.scene_city_day, R.drawable.scene_city_dusk, R.drawable.scene_city_night
+        ),
+        place(
+            R.string.scene_nature,
+            R.drawable.scene_nature_day, R.drawable.scene_nature_dusk, R.drawable.scene_nature_night
+        )
     )
 
     private val HATCH_LIGHT = listOf(

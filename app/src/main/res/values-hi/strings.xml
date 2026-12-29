@@ -447,4 +447,6 @@
     <string name="color_white">सफ़ेद</string>
     <string name="color_silver">सिल्वर</string>
     <string name="color_grey">ग्रे</string>
+    <string name="scene_city">शहर</string>
+    <string name="scene_nature">प्रकृति</string>
 </resources>

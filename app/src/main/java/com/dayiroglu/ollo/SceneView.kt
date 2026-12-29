@@ -93,7 +93,7 @@ class SceneView(context: Context) : View(context) {
         val now = SystemClock.uptimeMillis()
         load(now)
         val pace = speed ?: 0
-        if (drawn != 0L && pace > 0) travel = (travel + min(now - drawn, 100L) / 1000f * min(pace / 22f, 11f)) % PERIOD
+        if (drawn != 0L && pace > 0) travel = (travel + min(now - drawn, 100L) / 1000f * min(pace / 8f, 14f)) % LAP
         drawn = now
 
         val scale = max(width / 2400f, height / 1080f)
@@ -103,12 +103,13 @@ class SceneView(context: Context) : View(context) {
         box.set(0f, 0f, 2400f, 1080f)
         road?.let { canvas.drawBitmap(it, null, box, paint) }
         lanes(canvas)
+        signs(canvas)
         shadow(canvas)
         car(canvas, now)
         canvas.restore()
         sky(canvas)
 
-        if (pace > 0) postInvalidateDelayed(33)
+        if (pace > 0) postInvalidateDelayed(25)
         else if (now < brakeUntil) postInvalidateDelayed(brakeUntil - now)
         else postInvalidateDelayed(60_000)
     }
@@ -120,16 +121,16 @@ class SceneView(context: Context) : View(context) {
             Scene.DUSK -> 0xE1ECCEC8.toInt()
             else -> 0xF0FAFAFA.toInt()
         }
-        for (side in floatArrayOf(-470f, 455f)) {
+        for (side in floatArrayOf(-405f, 430f)) {
             for (i in -1..24) {
-                val start = i * PERIOD + (PERIOD - travel) + 0.4f
+                val start = i * PERIOD + (PERIOD - travel % PERIOD) + 0.4f
                 val end = start + 1.5f
                 if (end <= 0.8f) continue
                 val far = 2.2f / max(end, 0.8f)
                 val near = 2.2f / max(start, 0.8f)
                 if (near < 0.02f) continue
-                fun x(t: Float, half: Float) = 380f + side * t + half * 9f * t
-                fun y(t: Float) = 527f + (1080f - 527f) * t
+                fun x(t: Float, half: Float) = HORIZON_X + side * t + half * 9f * t
+                fun y(t: Float) = HORIZON_Y + (1080f - HORIZON_Y) * t
                 path.reset()
                 path.moveTo(x(far, -1f), y(far))
                 path.lineTo(x(far, 1f), y(far))
@@ -139,6 +140,71 @@ class SceneView(context: Context) : View(context) {
                 canvas.drawPath(path, paint)
             }
         }
+    }
+
+    /**
+     * A warning sign left of the road and a direction sign right of it, half a lap apart. They
+     * grow as they come closer and leave the picture, which tells that the car is moving.
+     */
+    private fun signs(canvas: Canvas) {
+        sign(canvas, 1450f, 12f, warning = false)
+        sign(canvas, -1750f, 12f + LAP / 2, warning = true)
+    }
+
+    private fun sign(canvas: Canvas, side: Float, from: Float, warning: Boolean) {
+        val ahead = (from - travel + LAP) % LAP
+        if (ahead < 1.5f) return
+        val t = 2.2f / ahead
+        // Fades in at the far end instead of popping up.
+        val alpha = ((LAP - ahead) / 10f).coerceIn(0f, 1f)
+        if (alpha == 0f) return
+        fun tone(color: Int): Int {
+            val k = if (time == Scene.NIGHT) 0.55f else if (time == Scene.DUSK) 0.82f else 1f
+            fun part(shift: Int) = ((color shr shift and 255) * k).toInt() shl shift
+            return ((alpha * 255).toInt() shl 24) or part(16) or part(8) or part(0)
+        }
+        canvas.save()
+        canvas.translate(HORIZON_X + side * t, HORIZON_Y + (1080f - HORIZON_Y) * t)
+        canvas.scale(t, t)
+        paint.style = Paint.Style.FILL
+        paint.color = tone(0x6E747F)
+        canvas.drawRect(-14f, -420f, 14f, 0f, paint)
+        paint.strokeJoin = Paint.Join.ROUND
+        paint.strokeCap = Paint.Cap.ROUND
+        if (warning) {
+            path.reset()
+            path.moveTo(0f, -720f)
+            path.lineTo(170f, -420f)
+            path.lineTo(-170f, -420f)
+            path.close()
+            paint.color = tone(0xF6F7F9)
+            canvas.drawPath(path, paint)
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 44f
+            paint.color = tone(0xD81F26)
+            canvas.drawPath(path, paint)
+            paint.color = tone(0x15171C)
+            paint.strokeWidth = 34f
+            canvas.drawLine(0f, -620f, 0f, -530f, paint)
+            canvas.drawPoint(0f, -475f, paint)
+        } else {
+            paint.color = tone(0x1F5FBF)
+            canvas.drawRoundRect(-230f, -660f, 230f, -400f, 26f, 26f, paint)
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 14f
+            paint.color = tone(0xF6F7F9)
+            canvas.drawRoundRect(-212f, -642f, 212f, -418f, 16f, 16f, paint)
+            // An arrow straight ahead and two lines standing for place names.
+            paint.strokeWidth = 30f
+            canvas.drawLine(-120f, -460f, -120f, -600f, paint)
+            canvas.drawLine(-165f, -555f, -120f, -602f, paint)
+            canvas.drawLine(-75f, -555f, -120f, -602f, paint)
+            paint.strokeWidth = 26f
+            canvas.drawLine(-10f, -565f, 165f, -565f, paint)
+            canvas.drawLine(-10f, -495f, 120f, -495f, paint)
+        }
+        paint.style = Paint.Style.FILL
+        canvas.restore()
     }
 
     private fun shadow(canvas: Canvas) {
@@ -155,7 +221,7 @@ class SceneView(context: Context) : View(context) {
     }
 
     private fun car(canvas: Canvas, now: Long) {
-        val wide = 360f
+        val wide = 350f
         val high = wide * body.height / body.width
         val left = CENTRE - wide / 2
         val top = BOTTOM - high
@@ -224,6 +290,13 @@ class SceneView(context: Context) : View(context) {
 
     private companion object {
         const val PERIOD = 3.2f
+
+        /** The road travelled before everything repeats: the signs come once per lap. */
+        const val LAP = PERIOD * 16
+
+        /** Where the road meets the horizon in the scene pictures. */
+        const val HORIZON_X = 373f
+        const val HORIZON_Y = 501f
         const val CENTRE = 392f
         const val BOTTOM = 915f
     }

@@ -447,4 +447,6 @@
     <string name="color_white">Beyaz</string>
     <string name="color_silver">Gümüş</string>
     <string name="color_grey">Gri</string>
+    <string name="scene_city">Şehir</string>
+    <string name="scene_nature">Doğa</string>
 </resources>
