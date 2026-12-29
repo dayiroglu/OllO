@@ -34,7 +34,7 @@
     <color name="seek_track">#5A5D66</color>
     <color name="song_pill">#14FFFFFF</color>
     <color name="song_pill_line">#24FFFFFF</color>
-    <color name="three_background">#15171C</color>
+    <color name="three_background">#0B0D12</color>
     <color name="three_top">#222836</color>
     <color name="three_bottom">#0D1016</color>
     <color name="three_key_top">#3A4152</color>
@@ -43,6 +43,4 @@
     <color name="three_face_edge">#080A0F</color>
     <color name="three_core_top">#1E273C</color>
     <color name="three_core_bottom">#10141F</color>
-    <color name="three_card_top">#0F121A</color>
-    <color name="three_card_bottom">#0A0C12</color>
 </resources>

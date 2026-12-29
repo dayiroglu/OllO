@@ -66,12 +66,6 @@ object Theme3D {
     private fun frame(context: Context, radius: Float, from: Int, to: Int, border: Float) =
         PanelDrawable(dp(context, radius), from, to, 0, 0, dp(context, border), solid = false)
 
-    /** A card: the same frame, filled a shade darker than the screen behind it. */
-    private fun card(context: Context, from: Int, to: Int) = PanelDrawable(
-        dp(context, 28f), from, to, context.getColor(R.color.three_card_top), context.getColor(R.color.three_card_bottom),
-        dp(context, 1.1f), gloss = false
-    )
-
     private fun key(context: Context, radius: Float, stroke: Int) = GradientDrawable(
         GradientDrawable.Orientation.TOP_BOTTOM,
         intArrayOf(context.getColor(R.color.three_key_top), context.getColor(R.color.three_key_bottom))
@@ -101,8 +95,8 @@ object Theme3D {
             ?.setBackgroundColor(activity.getColor(R.color.three_background))
         view(R.id.dock)?.background = frame(activity, 33f, BLUE, accent, 1.4f)
         for (id in intArrayOf(R.id.btn_nav, R.id.btn_theme)) view(id)?.background = frame(activity, 999f, BLUE, accent, 1.7f)
-        view(R.id.card_maintenance)?.background = card(activity, BLUE, middle)
-        view(R.id.card_weather)?.background = card(activity, middle, accent)
+        view(R.id.card_maintenance)?.background = frame(activity, 28f, BLUE, middle, 1.1f)
+        view(R.id.card_weather)?.background = frame(activity, 28f, middle, accent, 1.1f)
         for (id in intArrayOf(R.id.btn_wifi, R.id.btn_bluetooth, R.id.btn_voice, R.id.btn_settings)) {
             view(id)?.background = key(activity, 999f, 0x14FFFFFF)
         }
