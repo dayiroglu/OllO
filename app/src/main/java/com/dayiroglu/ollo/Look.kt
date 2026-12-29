@@ -6,6 +6,7 @@ import android.content.res.Resources
 import android.os.Build
 import java.text.SimpleDateFormat
 import java.util.Date
+import java.util.IllformedLocaleException
 import java.util.Locale
 import org.json.JSONObject
 
@@ -18,7 +19,7 @@ object Look {
     const val LANGUAGE = "language"
 
     /** The languages of the app after "as the device". */
-    val LANGUAGES = listOf("", "en", "tr", "es", "hi", "ru")
+    val LANGUAGES = listOf("", "en", "tr", "es", "hi", "ru", "fr", "de", "ar")
 
     fun language(context: Context) = prefs(context).getString(LANGUAGE, "").orEmpty()
 
@@ -82,9 +83,18 @@ object Look {
         }
         val code = language(base)
         // The country stays the device's: it decides units and nearby news stations.
-        val locale = if (code.isEmpty()) device else Locale(code, device.country)
+        var locale = if (code.isEmpty()) device else Locale(code, device.country)
+        // Arabic keeps the digits 0-9, the ones on the dashboard and the road signs.
+        val arabic = locale.language == "ar"
+        if (arabic) locale = Locale.forLanguageTag("ar-u-nu-latn").let {
+            try {
+                Locale.Builder().setLocale(it).setRegion(device.country).build()
+            } catch (e: IllformedLocaleException) {
+                it
+            }
+        }
         Locale.setDefault(locale)
-        if (code.isNotEmpty()) configuration.setLocale(locale)
+        if (code.isNotEmpty() || arabic) configuration.setLocale(locale)
         // The dashboard already scales to the screen, so system enlargement is limited.
         val size = floatArrayOf(0.9f, 1f, 1.08f, 1.16f)[prefs(base).getInt(TEXT, 1).coerceIn(0, 3)]
         configuration.fontScale = configuration.fontScale.coerceAtMost(1.1f) * size

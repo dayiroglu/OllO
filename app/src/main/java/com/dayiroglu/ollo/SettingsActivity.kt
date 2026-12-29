@@ -126,7 +126,7 @@ class SettingsActivity : Activity() {
         }
         rows.choice(R.string.clock_format, R.string.clock_format_hint,
             listOf(R.string.auto, R.string.hours_12, R.string.hours_24), prefs.getInt(Look.CLOCK, 0)) { put(Look.CLOCK, it) }
-        val languages = listOf(getString(R.string.system), "English", "Türkçe", "Español", "हिन्दी", "Русский")
+        val languages = listOf(getString(R.string.system), "English", "Türkçe", "Español", "हिन्दी", "Русский", "Français", "Deutsch", "العربية")
         rows.choiceOf(R.string.language, R.string.language_hint, languages,
             Look.LANGUAGES.indexOf(Look.language(this)).coerceAtLeast(0)) {
             prefs.edit().putString(Look.LANGUAGE, Look.LANGUAGES[it]).apply()

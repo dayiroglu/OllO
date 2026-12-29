@@ -1,5 +1,6 @@
 package com.dayiroglu.ollo
 
+import android.content.res.Configuration
 import android.app.Activity
 import android.content.res.ColorStateList
 import android.graphics.drawable.GradientDrawable
@@ -132,7 +133,16 @@ class SettingsRows(private val activity: Activity, private val page: LinearLayou
             setBackgroundResource(R.drawable.tab_bar)
             setPadding(dp(3), dp(3), dp(3), dp(3))
         }
+        // Too many for one line: the bar gets more lines, fewer words each when held upright.
+        val wide = activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val across = if (wide) 5 else 3
+        var line = bar
+        if (options.size > across) bar.orientation = LinearLayout.VERTICAL
         options.forEachIndexed { index, option ->
+            if (options.size > across && index % across == 0) {
+                line = LinearLayout(activity)
+                bar.addView(line)
+            }
             val item = label(option, 13f, R.color.text).apply {
                 gravity = Gravity.CENTER
                 setPadding(dp(14), 0, dp(14), 0)
@@ -140,7 +150,7 @@ class SettingsRows(private val activity: Activity, private val page: LinearLayou
                 isSelected = index == selected
                 setOnClickListener { pick(index) }
             }
-            bar.addView(item, LinearLayout.LayoutParams(-2, dp(40)))
+            line.addView(item, LinearLayout.LayoutParams(-2, dp(40)))
         }
         tall(title, hint, bar)
     }

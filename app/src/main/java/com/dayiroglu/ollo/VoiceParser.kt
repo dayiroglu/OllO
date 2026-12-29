@@ -58,14 +58,51 @@ object VoiceParser {
             "stop" to "стоп останови выключи закрой пауза", "open" to "открой покажи включи", "volume" to "громк звук тише погромче потише",
             "up" to "громче погромче прибавь увеличь", "down" to "тише потише убавь уменьши", "mute" to "беззвучн",
             "night" to "ночн темн", "day" to "дневн светл"
+        ),
+        "fr" to mapOf(
+            "radio" to "radio", "music" to "musique", "song" to "chanson morceau titre",
+            "station" to "station chaine", "map" to "carte navigation plan$", "phone" to "telephone contact",
+            "fuel" to "carburant essence", "browser" to "navigateur internet web$", "home" to "accueil horloge",
+            "settings" to "reglage parametre", "apps" to "application applis appli$", "next" to "suivant prochain avance",
+            "previous" to "precedent retour", "play" to "joue lance lecture reprend", "stop" to "arrete stop pause ferme coupe eteins",
+            "open" to "ouvre ouvrir affiche montre", "volume" to "volume son$", "up" to "monte augmente plus$ fort$",
+            "down" to "baisse diminue moins$", "mute" to "muet silence sourdine", "night" to "nuit sombre",
+            "day" to "jour$ clair"
+        ),
+        "de" to mapOf(
+            "radio" to "radio", "music" to "musik", "song" to "lied song titel",
+            "station" to "sender kanal", "map" to "karte navigation navi$", "phone" to "telefon anruf kontakt",
+            "fuel" to "kraftstoff benzin tank sprit", "browser" to "browser internet", "home" to "start$ startseite uhr$ cockpit",
+            "settings" to "einstellung", "apps" to "apps$ anwendung", "next" to "nachst weiter vorwarts",
+            "previous" to "vorherig zuruck letzt", "play" to "spiel abspielen starte fortsetzen", "stop" to "stopp stop anhalten pause schliess aus$ beende",
+            "open" to "offne zeig", "volume" to "lautstarke lauter leiser ton$", "up" to "lauter hoher hoch erhohe",
+            "down" to "leiser runter verringere", "mute" to "stumm", "night" to "nacht dunkel",
+            "day" to "tag$ hell$"
+        ),
+        "ar" to mapOf(
+            "radio" to "راديو", "music" to "موسيقي موسيقا", "song" to "اغنيه اغاني مقطع",
+            "station" to "محطه قناه", "map" to "خريطه ملاحه", "phone" to "هاتف تلفون اتصال",
+            "fuel" to "وقود بنزين", "browser" to "متصفح انترنت", "home" to "رئيسيه ساعه$",
+            "settings" to "اعداد ضبط", "apps" to "تطبيق برامج", "next" to "تالي قادم بعد$",
+            "previous" to "سابق رجوع خلف", "play" to "شغل تشغيل ابدا استمر", "stop" to "اوقف ايقاف توقف اغلق اطفئ",
+            "open" to "افتح فتح اعرض", "volume" to "صوت", "up" to "ارفع رفع زد$ اعلي عالي",
+            "down" to "اخفض خفض قلل وطي$", "mute" to "كتم اكتم صامت", "night" to "ليل مظلم داكن",
+            "day" to "نهار$ فاتح"
         )
     )
 
     fun normalize(text: String, language: String): String {
         var result = text.lowercase(Locale(language))
         for ((from, to) in listOf('ç' to 'c', 'ğ' to 'g', 'ı' to 'i', 'ö' to 'o', 'ş' to 's', 'ü' to 'u', 'â' to 'a',
-            'á' to 'a', 'é' to 'e', 'í' to 'i', 'ó' to 'o', 'ú' to 'u', 'ñ' to 'n', 'ё' to 'е')) {
+            'á' to 'a', 'é' to 'e', 'í' to 'i', 'ó' to 'o', 'ú' to 'u', 'ñ' to 'n', 'ё' to 'е',
+            'ä' to 'a', 'è' to 'e', 'ê' to 'e', 'à' to 'a', 'î' to 'i', 'ï' to 'i', 'ô' to 'o', 'û' to 'u', 'ù' to 'u',
+            'أ' to 'ا', 'إ' to 'ا', 'آ' to 'ا', 'ة' to 'ه', 'ى' to 'ي')) {
             result = result.replace(from, to)
+        }
+        result = result.replace("ß", "ss")
+        // Arabic is written with or without its vowel marks, and "the" sticks to the word.
+        if (language == "ar") {
+            result = result.replace(Regex("[\\u064B-\\u065F\\u0670]"), "").replace(Regex("(^| )ال(?=\\p{L}{2})"), "$1")
         }
         return result.replace(Regex("[^\\p{L}\\p{M}\\p{N} ]"), " ").trim().replace(Regex(" +"), " ")
     }
