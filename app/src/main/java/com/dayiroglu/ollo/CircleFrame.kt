@@ -28,6 +28,11 @@ class CircleFrame(context: Context, attrs: AttributeSet?) : FrameLayout(context,
         for (i in 0 until childCount) {
             val child = getChildAt(i)
             if (child.tag == "left" || child.tag == "right") child.measure(side, side)
+            // The middle block is measured at its full height, to know whether it has to shrink.
+            if (child.tag == "center" && child.layoutParams.height == LayoutParams.WRAP_CONTENT) child.measure(
+                MeasureSpec.makeMeasureSpec(child.measuredWidth, MeasureSpec.EXACTLY),
+                MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
+            )
             if (child.tag == "list") child.measure(
                 MeasureSpec.makeMeasureSpec((measuredWidth * 0.335f).toInt(), MeasureSpec.EXACTLY),
                 MeasureSpec.makeMeasureSpec((measuredHeight * 0.78f).toInt(), MeasureSpec.EXACTLY)
@@ -64,13 +69,18 @@ class CircleFrame(context: Context, attrs: AttributeSet?) : FrameLayout(context,
         }
         // The middle block shrinks to the room left between the two circles.
         val start = if (listEnd > 0) listEnd else side + size
-        val room = width - side - size - start - 8 * resources.displayMetrics.density
+        val density = resources.displayMetrics.density
+        val room = width - side - size - start - 8 * density
+        // Above the page dots; a low cockpit, as on a phone with the app bar below, has less.
+        val tall = height - 40 * density
         for (i in 0 until childCount) {
             val child = getChildAt(i)
             if (child.tag != "center" || child.width == 0) continue
-            val scale = min(1f, room / child.width)
+            val low = child.height > tall
+            val scale = min(min(1f, room / child.width), if (low) tall / child.height else 1f)
             child.scaleX = scale
             child.scaleY = scale
+            child.translationY = if (low) -12 * density else 0f
             child.translationX = if (listEnd > 0) (start + width - side - size) / 2f - (child.left + child.width / 2f) else 0f
         }
     }
