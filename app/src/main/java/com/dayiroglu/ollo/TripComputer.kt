@@ -16,8 +16,21 @@ class TripComputer(
     /** Called with the speed while it is at or over the warning limit, else with null. */
     var onSpeeding: (Int?) -> Unit = {}
     private val signalLost = Runnable { speed(null) }
+    private var gps: Int? = null
+    private var car: Int? = null
+
+    /** The car's own speed in km/h; while it is there it stands in for the GPS. */
+    fun obd(kmh: Int?) {
+        car = kmh?.let { Units.trip(context, it.toFloat()).roundToInt() }
+        show(car ?: gps)
+    }
 
     private fun speed(value: Int?) {
+        gps = value
+        show(car ?: value)
+    }
+
+    private fun show(value: Int?) {
         gauge.speed = value
         val limit = Units.limit(context)
         val over = value?.takeIf { limit > 0 && it >= limit }
@@ -34,6 +47,7 @@ class TripComputer(
     }
 
     fun stop() {
+        car = null
         Tracker.onUpdate = null
         if (!TripService.running) Tracker.stop()
         gauge.removeCallbacks(signalLost)

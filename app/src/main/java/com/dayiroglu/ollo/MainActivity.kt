@@ -43,6 +43,7 @@ class MainActivity : Activity() {
     }
 
     private lateinit var trip: TripComputer
+    private lateinit var obdStrip: ObdStrip
     private lateinit var pager: CockpitPager
     private lateinit var music: MusicPage
     private lateinit var radio: RadioPage
@@ -80,6 +81,7 @@ class MainActivity : Activity() {
         setContentView(if (wide && landscape) R.layout.activity_main_bottom else R.layout.activity_main)
         if (landscape && dockSide == "right") moveDockRight()
         if (landscape && dockSide == "top") moveDockTop()
+        obdStrip = ObdStrip(this)
         if (Scene.on) Scene.install(this)
         if (Theme3D.on) {
             Theme3D.weatherCard(this)
@@ -337,6 +339,10 @@ class MainActivity : Activity() {
         shown = true
         trip.start()
         TripService.sync(this)
+        Obd.watch(this, this) { state ->
+            obdStrip.show(state)
+            trip.obd(state.speed.takeIf { Look.prefs(this).getInt(Obd.SPEED, 0) == 1 })
+        }
         music.start()
         radio.start()
         fuel.show()
@@ -362,6 +368,7 @@ class MainActivity : Activity() {
 
     override fun onStop() {
         shown = false
+        Obd.unwatch(this)
         music.stop()
         radio.stop()
         browser.pause()

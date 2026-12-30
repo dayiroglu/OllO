@@ -37,6 +37,7 @@ android {
 
 // Offline maps (.map files); LGPL, compatible with the app's GPL.
 dependencies {
+    testImplementation("junit:junit:4.13.2")
     implementation("com.github.mapsforge.mapsforge:mapsforge-core:0.27.0@jar")
     implementation("com.github.mapsforge.mapsforge:mapsforge-map:0.27.0@jar")
     implementation("com.github.mapsforge.mapsforge:mapsforge-map-reader:0.27.0@jar")

@@ -28,8 +28,21 @@ class SettingsActivity : Activity() {
         R.id.tab_dock to R.id.page_dock,
         R.id.tab_music to R.id.page_drive,
         R.id.tab_vehicle to R.id.page_vehicle,
+        R.id.tab_obd to R.id.page_obd,
         R.id.tab_about to R.id.page_about
     )
+
+    private val obd by lazy { ObdSettings(this) { refresh() } }
+
+    override fun onStart() {
+        super.onStart()
+        obd.start()
+    }
+
+    override fun onStop() {
+        obd.stop()
+        super.onStop()
+    }
 
     override fun attachBaseContext(base: Context) = super.attachBaseContext(Look.wrap(base))
 
@@ -105,6 +118,7 @@ class SettingsActivity : Activity() {
         showVehicle()
         showAbout()
         showSystem()
+        obd.show(rows(R.id.page_obd))
     }
 
     private fun showLook() {
@@ -566,6 +580,10 @@ class SettingsActivity : Activity() {
     }
 
     override fun onRequestPermissionsResult(request: Int, permissions: Array<out String>, results: IntArray) {
+        if (request == ObdSettings.PERMISSION) {
+            if (results.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED) obd.chooseDevice()
+            return
+        }
         val granted = results.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED
         when (request) {
             STORAGE -> chooseMap()

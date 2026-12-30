@@ -22,6 +22,9 @@ jobs:
         with:
           gradle-version: 8.9
 
+      - name: Test
+        run: gradle testDebugUnitTest
+
       # With the signing secrets: a signed APK, published as a release on main.
       - name: Build release
         if: env.SIGNING_KEY != ''
