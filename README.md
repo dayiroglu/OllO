@@ -1,17 +1,76 @@
 # OllO
 
-Android araç ekranları (head unit) için açık kaynak launcher. Android 6 ve üzeri.
+**An open-source car launcher for Android head units — a digital cockpit for your car.**
 
-An open-source car launcher for Android head units. Android 6+.
+English · [Türkçe](README.tr.md)
 
-## APK
+[**Download the latest APK**](https://github.com/dayiroglu/OllO/releases/latest) · Android 6.0+ · GPL-3.0
 
-GitHub → Actions → **Build APK** → `OllO-debug`
+![Scene theme](docs/screenshots/scene-rain.jpg)
 
-## Lisans / License
+## Features
 
-GPL-3.0
+- **Cockpit:** GPS speedometer, analog clock, compass, trip computer, sunrise and sunset
+- **Music:** controls your music app, or plays songs from the device and USB with its own player
+- **Internet radio** with favourite stations
+- **Map:** online map with directions, and offline `.map` files
+- **Phone:** recent calls, favourites and keypad. If the head unit cannot call by itself, the number goes to the car's phone app
+- **Vehicle care:** maintenance reminders by date or distance, fuel log and range
+- **Weather** for your location or a chosen city
+- **Voice commands:** questions, calls, routes, music and volume, night mode, opening apps
+- **Steering wheel keys** can be assigned
+- **OBD (experimental):** engine revs, coolant temperature, battery voltage and fault codes through an ELM327 adapter (Bluetooth or Wi-Fi), with a demo mode. Not yet tested with a real adapter
+- **Yours to set up:** app bar position and buttons, cards, colours, light and dark mode, backup and restore
+- **In-app updates** from GitHub releases
 
-## Diller / Languages
+Languages: English, Türkçe, Español, Français, Deutsch, Italiano, Русский, العربية, हिन्दी
 
-English (default), Türkçe, Español, हिन्दी, Русский, Français, Deutsch, العربية, Italiano
+## Themes
+
+| Theme | | Price |
+|---|---|---|
+| Classic | All cockpit cards | Free |
+| Colorful | 3D look in colour, with trip and compass | Unlocked by donation |
+| Scene | Choose your road, car, colour, time of day and plate | Unlocked by donation |
+
+Colorful and Scene are for landscape screens.
+
+## Scene theme
+
+- **5 roads:** steppe, city, nature, village, forest, each by day, at dusk and at night
+- **15 cars** (hatchback, sedan, SUV) in **8 colours**, with your own number plate
+- **Weather effects:** rain, snow, fog and overcast, following the forecast automatically or chosen by hand
+- The road moves with your speed
+- The button beside the clock opens the Scene theme (**<**) and closes it back to Colorful (**>**)
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Scene, snow](docs/screenshots/scene-snow.jpg) | ![Colorful theme](docs/screenshots/colorful.jpg) |
+| ![Classic theme](docs/screenshots/classic.jpg) | ![Theme settings](docs/screenshots/themes.jpg) |
+| ![Radio](docs/screenshots/radio.jpg) | ![Radio, light mode](docs/screenshots/radio-light.jpg) |
+| ![Music](docs/screenshots/music.jpg) | ![Maintenance](docs/screenshots/maintenance.jpg) |
+| ![App bar settings](docs/screenshots/app-bar.jpg) | |
+
+## Install
+
+1. Download the APK from [Releases](https://github.com/dayiroglu/OllO/releases/latest).
+2. Open it on your head unit and allow installing from that source.
+3. Open OllO and set it as the default home screen in **Settings**.
+
+Permissions are used for the feature that needs them: location (speed, trip, map), microphone (voice commands), contacts and phone (calls), Bluetooth (OBD), notification access (song details).
+
+Please set OllO up while parked.
+
+## Build
+
+Every push is built by GitHub Actions (`.github/workflows/build.yml`).
+
+## Data sources
+
+Open-Meteo, OpenStreetMap, OpenFreeMap, OSRM, radio-browser.info, iTunes (album art).
+
+## License
+
+[GPL-3.0](LICENSE). Found a bug or have an idea? [Open an issue](https://github.com/dayiroglu/OllO/issues).
