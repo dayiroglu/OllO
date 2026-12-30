@@ -26,6 +26,8 @@ import kotlin.math.hypot
  * old screen is kept as a picture, and the new one opens through it in a growing circle.
  */
 object ThemeSwitch {
+    const val TAG = "theme_switch"
+
     private class Leaving(val picture: Bitmap, val x: Float, val y: Float)
 
     private var leaving: Leaving? = null
@@ -38,9 +40,11 @@ object ThemeSwitch {
         val clock = activity.findViewById<View>(R.id.top_clock)
         val bar = clock.parent as LinearLayout
         val button = ImageButton(activity).apply {
-            setImageResource(R.drawable.ic_scene_switch)
+            // "<" opens the scene, ">" closes it.
+            setImageResource(if (Scene.chosen(activity)) R.drawable.ic_scene_close else R.drawable.ic_scene_open)
+            tag = TAG
             imageTintList = ColorStateList.valueOf(activity.getColor(R.color.text))
-            setBackgroundResource(R.drawable.round_button)
+            background = null
             scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
             setPadding((7 * dp).toInt(), (7 * dp).toInt(), (7 * dp).toInt(), (7 * dp).toInt())
             contentDescription = activity.getString(R.string.scene_switch)

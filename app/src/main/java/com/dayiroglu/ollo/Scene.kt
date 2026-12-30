@@ -364,6 +364,8 @@ object Scene {
             gauge.daylight = day
             val halo = if (day) 0xC0FFFFFF.toInt() else 0xC0000000.toInt()
             clock.setTextColor(if (day) 0xFF15181F.toInt() else -1)
+            screen.rootView.findViewWithTag<android.widget.ImageButton>(ThemeSwitch.TAG)?.imageTintList =
+                android.content.res.ColorStateList.valueOf(if (day) 0xFF15181F.toInt() else -1)
             date.setTextColor(if (day) 0xFF30343F.toInt() else 0xE6FFFFFF.toInt())
             clock.setShadowLayer(4f, 0f, 1f, halo)
             date.setShadowLayer(4f, 0f, 1f, halo)
