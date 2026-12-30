@@ -70,14 +70,15 @@ data class Maintenance(
         }
     }
 
+    /** By the share still ahead, of the time or the distance, whichever is closer to running out. */
     fun color(context: Context): Int {
-        val km = kmLeft(context)
+        val share = remaining(context)
         return Color.parseColor(
             when {
-                daysLeft <= 30 || (km != null && km <= 500) -> "#FF453A"
-                type == INSURANCE -> "#0A84FF"
-                type == INSPECTION -> "#30D158"
-                else -> "#FF7A1A"
+                share >= 0.75f -> "#30D158"
+                share >= 0.5f -> "#FFCC00"
+                share >= 0.25f -> "#FF7A1A"
+                else -> "#FF453A"
             }
         )
     }
