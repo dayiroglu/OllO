@@ -79,8 +79,11 @@ object ThemePicker {
             choose(R.string.scene_place, Scene.PLACE, Scene.PLACES.map { it.name })
         }
         row(R.id.scene_car, R.string.scene_car, Scene.car(activity).name(activity)) {
-            ListDialog.show(activity, R.string.scene_car, Scene.CARS.map { it.name(activity) }) {
-                Look.prefs(activity).edit().putInt(Scene.CAR, it).apply()
+            // The choice is stored as a place in CARS, so newer cars are added at its end and sorted here.
+            val kinds = listOf(R.string.car_hatch, R.string.car_sedan, R.string.car_suv)
+            val order = Scene.CARS.indices.sortedWith(compareBy({ kinds.indexOf(Scene.CARS[it].kind) }, { Scene.CARS[it].number }))
+            ListDialog.show(activity, R.string.scene_car, order.map { Scene.CARS[it].name(activity) }) {
+                Look.prefs(activity).edit().putInt(Scene.CAR, order[it]).apply()
                 show(activity)
             }
         }
