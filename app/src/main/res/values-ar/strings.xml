@@ -338,7 +338,7 @@
     <string name="icon_pick">اختر أيقونة</string>
     <string name="voice_language">ar-SA</string>
     <string name="voice_listening">أستمع…</string>
-    <string name="voice_examples">«افتح الخريطة»، «الأغنية التالية»، «اخفض الصوت»</string>
+    <string name="voice_examples">«الطقس»، «اتصل بأمي»، «مساعدة»</string>
     <string name="voice_unknown">لم أفهم</string>
     <string name="voice_missing">لا توجد خدمة صوت</string>
     <string name="voice_missing_hint">لا يدعم الجهاز التعرف على الكلام. اضغط الزر مطولاً لمساعد النظام.</string>
@@ -454,4 +454,13 @@
     <string name="theme_classic_about">OllO الكلاسيكي، كل بطاقات القمرة مفتوحة.</string>
     <string name="theme_three_about">الكلاسيكي بالألوان، مع الرحلة والبوصلة.</string>
     <string name="theme_scene_about">المشهد لك. اختر طريقك وسيارتك.</string>
+    <string name="voice_trip">الرحلة: %1$s، %2$s</string>
+    <string name="voice_no_weather">لا توجد بيانات طقس بعد</string>
+    <string name="voice_no_speed">السرعة غير معروفة بعد</string>
+    <string name="voice_trip_reset">تم تصفير الرحلة</string>
+    <string name="voice_no_range">يُعرف المدى بعد تعبئتين</string>
+    <string name="voice_nav">الطريق إلى %s</string>
+    <string name="voice_call">جارٍ الاتصال بـ %s</string>
+    <string name="voice_contacts">اسمح بجهات الاتصال ثم أعد الأمر</string>
+    <string name="voice_help">يمكنك القول:\n«كم الساعة»، «الطقس»، «الرحلة»، «المدى»، «الصيانة»\n«اتصل بأمي»، «خذني إلى المطار»، «افتح YouTube»\n«الأغنية التالية»، «اخفض الصوت»</string>
 </resources>

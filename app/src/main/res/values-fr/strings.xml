@@ -338,7 +338,7 @@
     <string name="icon_pick">Choisir une icône</string>
     <string name="voice_language">fr-FR</string>
     <string name="voice_listening">Écoute…</string>
-    <string name="voice_examples">« ouvre la carte », « chanson suivante », « baisse le son »</string>
+    <string name="voice_examples">« météo », « appelle maman », « aide »</string>
     <string name="voice_unknown">Je n’ai pas compris</string>
     <string name="voice_missing">Pas de service vocal</string>
     <string name="voice_missing_hint">Pas de reconnaissance vocale. Appui long pour l’assistant système.</string>
@@ -454,4 +454,13 @@
     <string name="theme_classic_about">OllO classique, toutes les cartes ouvertes.</string>
     <string name="theme_three_about">Le classique en couleur, avec trajet et boussole.</string>
     <string name="theme_scene_about">La scène est à vous. Choisissez route et voiture.</string>
+    <string name="voice_trip">Trajet : %1$s, %2$s</string>
+    <string name="voice_no_weather">Pas encore de météo</string>
+    <string name="voice_no_speed">Vitesse pas encore connue</string>
+    <string name="voice_trip_reset">Trajet remis à zéro</string>
+    <string name="voice_no_range">Autonomie connue après deux pleins</string>
+    <string name="voice_nav">Itinéraire : %s</string>
+    <string name="voice_call">Appel : %s</string>
+    <string name="voice_contacts">Autorisez les contacts puis répétez</string>
+    <string name="voice_help">Vous pouvez dire :\n« quelle heure », « météo », « mon trajet », « autonomie », « entretien »\n« appelle maman », « emmène-moi à l’aéroport », « ouvre YouTube »\n« chanson suivante », « baisse le son »</string>
 </resources>

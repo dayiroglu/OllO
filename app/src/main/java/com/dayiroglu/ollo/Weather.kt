@@ -131,6 +131,16 @@ object Weather {
     private fun degrees(context: Context, value: Double) =
         "${(if (fahrenheit(context)) value * 9 / 5 + 32 else value).roundToInt()}°"
 
+    /** The city with what it is like there now, or null before the first forecast. */
+    fun spoken(context: Context): String? {
+        val data = data(context) ?: return null
+        val current = data.getJSONObject("current")
+        val city = prefs(context).getString("city", null) ?: context.getString(R.string.weather)
+        val rain = data.getJSONObject("daily").getJSONArray("precipitation_probability_max").optInt(0)
+        return "$city: " + degrees(context, current.getDouble("temperature_2m")) + ", " +
+            context.getString(condition(current.getInt("weather_code"))) + ". " + context.getString(R.string.rain) + " %$rain"
+    }
+
     /** Fills the home card, the chip and the sun times. */
     fun show(activity: Activity) {
         val data = data(activity) ?: return

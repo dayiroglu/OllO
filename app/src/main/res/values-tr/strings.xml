@@ -338,7 +338,7 @@
     <string name="icon_pick">Simge seç</string>
     <string name="voice_language">tr-TR</string>
     <string name="voice_listening">Dinliyorum…</string>
-    <string name="voice_examples">“haritayı aç”, “sonraki şarkı”, “sesi kıs”</string>
+    <string name="voice_examples">“hava durumu”, “annemi ara”, “yardım”</string>
     <string name="voice_unknown">Anlayamadım</string>
     <string name="voice_missing">Konuşma tanıma yok</string>
     <string name="voice_missing_hint">Bu cihazda konuşma tanıma servisi yok. Sistem asistanı için tuşa uzun basın.</string>
@@ -454,4 +454,13 @@
     <string name="theme_classic_about">Klasik OllO, tüm kokpit kartları açık.</string>
     <string name="theme_three_about">Klasik renklendi; trip ve pusula geldi.</string>
     <string name="theme_scene_about">Sahne senin. Yolunu ve aracını seç.</string>
+    <string name="voice_trip">Yolculuk: %1$s, %2$s</string>
+    <string name="voice_no_weather">Henüz hava durumu verisi yok</string>
+    <string name="voice_no_speed">Hız henüz bilinmiyor</string>
+    <string name="voice_trip_reset">Trip sıfırlandı</string>
+    <string name="voice_no_range">Menzil iki yakıt alımından sonra bilinir</string>
+    <string name="voice_nav">Rota: %s</string>
+    <string name="voice_call">Aranıyor: %s</string>
+    <string name="voice_contacts">Rehbere izin ver, sonra tekrar söyle</string>
+    <string name="voice_help">Şunları söyleyebilirsin:\n“saat kaç”, “hava durumu”, “yol bilgisi”, “menzil”, “bakım”\n“annemi ara”, “havalimanına götür”, “YouTube aç”\n“sonraki şarkı”, “sesi kıs”, “gece modu”</string>
 </resources>

@@ -338,7 +338,7 @@
     <string name="icon_pick">आइकन चुनें</string>
     <string name="voice_language">hi-IN</string>
     <string name="voice_listening">सुन रहा हूँ…</string>
-    <string name="voice_examples">“मैप खोलो”, “अगला गाना”, “आवाज़ कम करो”</string>
+    <string name="voice_examples">“मौसम”, “माँ को कॉल करो”, “मदद”</string>
     <string name="voice_unknown">समझ नहीं आया</string>
     <string name="voice_missing">वाक् पहचान उपलब्ध नहीं</string>
     <string name="voice_missing_hint">इस डिवाइस में वाक् पहचान नहीं है। सिस्टम सहायक के लिए बटन दबाकर रखें।</string>
@@ -454,4 +454,13 @@
     <string name="theme_classic_about">क्लासिक OllO, सभी कॉकपिट कार्ड खुले।</string>
     <string name="theme_three_about">रंगीन क्लासिक, साथ में ट्रिप और कम्पास।</string>
     <string name="theme_scene_about">दृश्य आपका है। अपनी सड़क और कार चुनें।</string>
+    <string name="voice_trip">ट्रिप: %1$s, %2$s</string>
+    <string name="voice_no_weather">अभी मौसम की जानकारी नहीं</string>
+    <string name="voice_no_speed">रफ़्तार अभी पता नहीं</string>
+    <string name="voice_trip_reset">ट्रिप रीसेट हुई</string>
+    <string name="voice_no_range">रेंज दो बार ईंधन भरने के बाद पता चलेगी</string>
+    <string name="voice_nav">रास्ता: %s</string>
+    <string name="voice_call">कॉल: %s</string>
+    <string name="voice_contacts">संपर्क की अनुमति दें, फिर बोलें</string>
+    <string name="voice_help">आप कह सकते हैं:\n“कितने बजे”, “मौसम”, “ट्रिप”, “कितना ईंधन”, “सर्विस”\n“माँ को कॉल करो”, “एयरपोर्ट ले चलो”, “YouTube खोलो”\n“अगला गाना”, “आवाज़ कम”</string>
 </resources>

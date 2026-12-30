@@ -485,8 +485,9 @@ class MainActivity : Activity() {
         val language = getString(R.string.voice_language).substringBefore('-')
         val stations = RadioPlayer.favorites(this)
         val radio = RadioPlayer.on || RadioPlayer.last
+        VoiceActions(this) { fuel }.understand(spoken, language)?.let { return it }
         val command = VoiceParser.parse(spoken, language, stations.map { it.name }, radio) ?: return null
-        fun done(label: Int, action: () -> Unit) = VoiceDialog.Outcome(getString(label), action)
+        fun done(label: Int, action: () -> Unit) = VoiceDialog.Outcome(getString(label), action = action)
         fun card(index: Int) = VoiceDialog.Outcome(getString(Look.CARDS[index])) {
             if (Look.cards(this)[index]) pager.show(index) else toast(R.string.voice_card_off)
         }

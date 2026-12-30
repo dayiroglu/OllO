@@ -63,7 +63,7 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
     }
 
     /** Only the trip is zeroed: today's figures and the odometer go on. A new day clears the marks too. */
-    private fun resetTrip() {
+    fun resetTrip() {
         Tracker.rollOver(context)
         val store = Tracker.store(context)
         store.edit()

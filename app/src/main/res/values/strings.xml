@@ -338,7 +338,7 @@
     <string name="icon_pick">Choose icon</string>
     <string name="voice_language">en-US</string>
     <string name="voice_listening">Listening…</string>
-    <string name="voice_examples">“open the map”, “next song”, “volume down”</string>
+    <string name="voice_examples">“weather”, “call Mum”, “help”</string>
     <string name="voice_unknown">I did not catch that</string>
     <string name="voice_missing">No speech service</string>
     <string name="voice_missing_hint">This device has no speech recognition. Long press the button for the system assistant.</string>
@@ -454,4 +454,13 @@
     <string name="theme_classic_about">Classic OllO, all cockpit cards open.</string>
     <string name="theme_three_about">Classic in colour, with trip and compass.</string>
     <string name="theme_scene_about">The scene is yours. Pick your road and car.</string>
+    <string name="voice_trip">Trip: %1$s, %2$s</string>
+    <string name="voice_no_weather">No weather data yet</string>
+    <string name="voice_no_speed">Speed is not known yet</string>
+    <string name="voice_trip_reset">Trip reset</string>
+    <string name="voice_no_range">Range is known after two fills</string>
+    <string name="voice_nav">Route to %s</string>
+    <string name="voice_call">Calling %s</string>
+    <string name="voice_contacts">Allow contacts, then say it again</string>
+    <string name="voice_help">You can say:\n“what time is it”, “weather”, “trip info”, “range”, “maintenance”\n“call Mum”, “take me to the airport”, “open YouTube”\n“next song”, “volume down”, “night mode”</string>
 </resources>

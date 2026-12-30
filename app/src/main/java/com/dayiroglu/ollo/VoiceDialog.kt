@@ -11,15 +11,21 @@ import android.os.Bundle
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
+import android.speech.tts.TextToSpeech
 import android.view.View
 import android.view.Window
 import android.widget.ImageView
 import android.widget.TextView
+import java.util.Locale
 
 /** OllO's own voice commands: listens once, shows what it heard and runs it. */
 class VoiceDialog(private val activity: Activity, private val meaning: (String) -> Outcome?) {
-    /** [label] is shown with a check mark before [action] runs. */
-    class Outcome(val label: String, val action: () -> Unit)
+    /**
+     * [label] is shown with a check mark before [action] runs, [hold] milliseconds later.
+     * An [answer] is read aloud and stays long enough to be read.
+     */
+    class Outcome(val label: String, val answer: Boolean = false, val hold: Long = 800, val action: () -> Unit)
+    private var voice: TextToSpeech? = null
 
     private val dialog = Dialog(activity)
     private var recognizer: SpeechRecognizer? = null
@@ -71,7 +77,20 @@ class VoiceDialog(private val activity: Activity, private val meaning: (String) 
     private fun end() {
         recognizer?.destroy()
         recognizer = null
+        voice?.shutdown()
+        voice = null
         restore()
+    }
+
+    /** Reads an answer aloud where the device can; the words stay on screen either way. */
+    private fun say(words: String) {
+        voice?.shutdown()
+        voice = TextToSpeech(activity) { status ->
+            val speech = voice
+            if (status != TextToSpeech.SUCCESS || speech == null) return@TextToSpeech
+            speech.language = Locale.forLanguageTag(activity.getString(R.string.voice_language))
+            speech.speak(words, TextToSpeech.QUEUE_FLUSH, null, "ollo")
+        }
     }
 
     private fun text(id: Int, value: CharSequence) {
@@ -150,14 +169,18 @@ class VoiceDialog(private val activity: Activity, private val meaning: (String) 
             return
         }
         text(R.id.voice_title, "“$said”")
-        text(R.id.voice_detail, "✓  " + found.label)
+        if (found.answer) {
+            text(R.id.voice_detail, found.label)
+            say(found.label)
+        } else text(R.id.voice_detail, "✓  " + found.label)
+        val wait = if (found.answer) (2500 + found.label.length * 80L).coerceAtMost(15_000) else found.hold
         dialog.findViewById<View>(R.id.voice_mic).postDelayed({
             if (!dialog.isShowing) return@postDelayed
             // The old sound comes back first, so the command has the last word.
             restore()
             dialog.dismiss()
             found.action()
-        }, 800)
+        }, wait)
     }
 
     companion object {

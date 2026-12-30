@@ -43,6 +43,13 @@ class FuelPage(private val activity: Activity) {
         return (after - since * consumption / 100).coerceIn(0f, tank())
     }
 
+    /** Kilometres the fuel in the tank is good for, or null before two fills tell. */
+    fun range(): Int? {
+        val consumption = store.getFloat("consumption", 0f)
+        val left = left() ?: return null
+        return if (consumption > 0) (left * 100 / consumption).roundToInt() else null
+    }
+
     fun show() {
         val filled = store.getFloat("after", -1f) >= 0
         val consumption = store.getFloat("consumption", 0f)

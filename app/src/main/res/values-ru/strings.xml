@@ -338,7 +338,7 @@
     <string name="icon_pick">Выбрать значок</string>
     <string name="voice_language">ru-RU</string>
     <string name="voice_listening">Слушаю…</string>
-    <string name="voice_examples">«открой карту», «следующая песня», «тише»</string>
+    <string name="voice_examples">«погода», «позвони маме», «помощь»</string>
     <string name="voice_unknown">Не удалось распознать</string>
     <string name="voice_missing">Нет распознавания речи</string>
     <string name="voice_missing_hint">На этом устройстве нет распознавания речи. Удерживайте кнопку для системного ассистента.</string>
@@ -454,4 +454,13 @@
     <string name="theme_classic_about">Классический OllO, все карточки открыты.</string>
     <string name="theme_three_about">Классика в цвете, плюс поездка и компас.</string>
     <string name="theme_scene_about">Сцена ваша. Выберите дорогу и машину.</string>
+    <string name="voice_trip">Поездка: %1$s, %2$s</string>
+    <string name="voice_no_weather">Данных о погоде пока нет</string>
+    <string name="voice_no_speed">Скорость пока неизвестна</string>
+    <string name="voice_trip_reset">Поездка сброшена</string>
+    <string name="voice_no_range">Запас хода виден после двух заправок</string>
+    <string name="voice_nav">Маршрут: %s</string>
+    <string name="voice_call">Звоню: %s</string>
+    <string name="voice_contacts">Разрешите контакты и повторите</string>
+    <string name="voice_help">Можно сказать:\n«который час», «погода», «поездка», «запас хода», «обслуживание»\n«позвони маме», «поехали в аэропорт», «открой YouTube»\n«следующая песня», «тише»</string>
 </resources>

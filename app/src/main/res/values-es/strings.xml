@@ -338,7 +338,7 @@
     <string name="icon_pick">Elegir icono</string>
     <string name="voice_language">es-ES</string>
     <string name="voice_listening">Escuchando…</string>
-    <string name="voice_examples">“abre el mapa”, “siguiente canción”, “baja el volumen”</string>
+    <string name="voice_examples">“el tiempo”, “llama a mamá”, “ayuda”</string>
     <string name="voice_unknown">No lo he entendido</string>
     <string name="voice_missing">Sin reconocimiento de voz</string>
     <string name="voice_missing_hint">Este dispositivo no reconoce la voz. Mantén pulsado el botón para el asistente del sistema.</string>
@@ -454,4 +454,13 @@
     <string name="theme_classic_about">OllO clásico, todas las tarjetas a la vista.</string>
     <string name="theme_three_about">El clásico a color, con trip y brújula.</string>
     <string name="theme_scene_about">La escena es tuya. Elige camino y coche.</string>
+    <string name="voice_trip">Viaje: %1$s, %2$s</string>
+    <string name="voice_no_weather">Aún no hay datos del tiempo</string>
+    <string name="voice_no_speed">La velocidad aún no se conoce</string>
+    <string name="voice_trip_reset">Viaje reiniciado</string>
+    <string name="voice_no_range">La autonomía se sabe tras dos repostajes</string>
+    <string name="voice_nav">Ruta a %s</string>
+    <string name="voice_call">Llamando a %s</string>
+    <string name="voice_contacts">Permite los contactos y repítelo</string>
+    <string name="voice_help">Puedes decir:\n“qué hora es”, “el tiempo”, “mi viaje”, “autonomía”, “mantenimiento”\n“llama a mamá”, “llévame al aeropuerto”, “abre YouTube”\n“siguiente canción”, “baja el volumen”</string>
 </resources>

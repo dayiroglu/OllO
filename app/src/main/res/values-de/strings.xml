@@ -338,7 +338,7 @@
     <string name="icon_pick">Symbol wählen</string>
     <string name="voice_language">de-DE</string>
     <string name="voice_listening">Ich höre…</string>
-    <string name="voice_examples">„Karte öffnen“, „nächstes Lied“, „leiser“</string>
+    <string name="voice_examples">„Wetter“, „Mama anrufen“, „Hilfe“</string>
     <string name="voice_unknown">Nicht verstanden</string>
     <string name="voice_missing">Kein Sprachdienst</string>
     <string name="voice_missing_hint">Keine Spracherkennung. Knopf lange drücken für den Systemassistenten.</string>
@@ -454,4 +454,13 @@
     <string name="theme_classic_about">Klassisches OllO, alle Cockpit-Karten offen.</string>
     <string name="theme_three_about">Das Klassische in Farbe, mit Trip und Kompass.</string>
     <string name="theme_scene_about">Deine Szene. Wähle Straße und Auto.</string>
+    <string name="voice_trip">Fahrt: %1$s, %2$s</string>
+    <string name="voice_no_weather">Noch keine Wetterdaten</string>
+    <string name="voice_no_speed">Tempo noch unbekannt</string>
+    <string name="voice_trip_reset">Trip zurückgesetzt</string>
+    <string name="voice_no_range">Reichweite nach zweimal Tanken bekannt</string>
+    <string name="voice_nav">Route nach %s</string>
+    <string name="voice_call">Anruf: %s</string>
+    <string name="voice_contacts">Kontakte erlauben, dann wiederholen</string>
+    <string name="voice_help">Du kannst sagen:\n„wie spät“, „Wetter“, „meine Fahrt“, „Reichweite“, „Wartung“\n„Mama anrufen“, „bring mich zum Flughafen“, „YouTube öffnen“\n„nächstes Lied“, „leiser“</string>
 </resources>
