@@ -93,10 +93,9 @@ object Scene {
             intArrayOf(R.drawable.scene_village_day, R.drawable.scene_village_dusk, R.drawable.scene_village_night),
             1.91f, 1.97f
         ),
-        // The forest has no picture of its own for the day yet; the evening one stands in.
         Place(
             R.string.scene_forest,
-            intArrayOf(R.drawable.scene_forest_dusk, R.drawable.scene_forest_dusk, R.drawable.scene_forest_night),
+            intArrayOf(R.drawable.scene_forest_day, R.drawable.scene_forest_dusk, R.drawable.scene_forest_night),
             1.91f, 1.97f, 1650f
         )
     )
