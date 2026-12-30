@@ -6,6 +6,8 @@ import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
+import android.graphics.LinearGradient
+import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RadialGradient
@@ -36,6 +38,8 @@ class SceneView(context: Context) : View(context) {
     private val path = Path()
     private val box = RectF()
     private var brakeUntil = 0L
+    private val lean = Matrix()
+    private val plateFace: Bitmap by lazy { drawPlate() }
     private var drawn = 0L
     private var travel = 0f
     private var time = -1
@@ -274,25 +278,87 @@ class SceneView(context: Context) : View(context) {
         plate(canvas, left, top, wide, high)
     }
 
+    /** The plate leans a little towards the road: its top edge is the nearer, wider one. */
     private fun plate(canvas: Canvas, left: Float, top: Float, wide: Float, high: Float) {
         val (x1, y1, x2, y2) = car.plate.toList()
-        box.set(left + x1 * wide, top + y1 * high, left + x2 * wide, top + y2 * high)
-        val dim = if (time == Scene.NIGHT) 0xFFB4BCCC.toInt() else 0xFFF4F6FA.toInt()
-        paint.color = dim
-        canvas.drawRoundRect(box, 5f, 5f, paint)
-        paint.color = 0xFF1C4FB8.toInt()
-        canvas.drawRect(box.left, box.top, box.left + box.width() * 0.1f, box.bottom, paint)
-        val text = Scene.plate(context)
-        if (text.isEmpty()) return
-        paint.color = 0xFF101318.toInt()
-        paint.textAlign = Paint.Align.CENTER
-        paint.typeface = Typeface.DEFAULT_BOLD
-        paint.textSize = box.height() * 0.72f
-        val room = box.width() * 0.84f
-        val needed = paint.measureText(text)
-        if (needed > room) paint.textSize *= room / needed
-        canvas.drawText(text, box.left + box.width() * 0.55f, box.centerY() + paint.textSize * 0.36f, paint)
-        paint.typeface = Typeface.DEFAULT
+        val across = (x2 - x1) * wide * 0.97f
+        val down = across / 4.5f * 0.92f
+        val middle = left + (x1 + x2) / 2 * wide
+        val start = top + (y1 + y2) / 2 * high - down / 2
+        val narrow = across * 0.95f
+        val corners = floatArrayOf(
+            middle - across / 2, start, middle + across / 2, start,
+            middle + narrow / 2, start + down, middle - narrow / 2, start + down
+        )
+
+        // A soft shade below seats it in its place on the car.
+        paint.style = Paint.Style.FILL
+        for ((drop, alpha) in listOf(4f to 0x30, 2f to 0x50)) {
+            path.reset()
+            path.moveTo(corners[0], corners[1] + drop)
+            for (i in 1 until 4) path.lineTo(corners[i * 2], corners[i * 2 + 1] + drop)
+            path.close()
+            paint.color = alpha shl 24
+            canvas.drawPath(path, paint)
+        }
+
+        val picture = plateFace
+        val own = floatArrayOf(
+            0f, 0f, picture.width.toFloat(), 0f,
+            picture.width.toFloat(), picture.height.toFloat(), 0f, picture.height.toFloat()
+        )
+        lean.setPolyToPoly(own, 0, corners, 0, 4)
+        paint.color = -1
+        // The same light as on the car, a little weaker: a plate reflects well.
+        if (time != Scene.DAY) paint.colorFilter = ColorMatrixColorFilter(ColorMatrix().apply {
+            if (time == Scene.NIGHT) setScale(0.72f, 0.75f, 0.84f, 1f) else setScale(0.90f, 0.82f, 0.82f, 1f)
+        })
+        canvas.drawBitmap(picture, lean, paint)
+        paint.colorFilter = null
+    }
+
+    /** The plate seen straight on: white face, black rim, blue band and heavy narrow letters. */
+    private fun drawPlate(): Bitmap {
+        val picture = Bitmap.createBitmap(PLATE_WIDE, PLATE_HIGH, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(picture)
+        val brush = Paint(Paint.ANTI_ALIAS_FLAG)
+        val face = RectF(0f, 0f, PLATE_WIDE.toFloat(), PLATE_HIGH.toFloat())
+        val outline = Path().apply { addRoundRect(face, 11f, 11f, Path.Direction.CW) }
+        canvas.clipPath(outline)
+        brush.shader = LinearGradient(0f, 0f, 0f, face.bottom, 0xFFFAFAF8.toInt(), 0xFFCED0D4.toInt(), Shader.TileMode.CLAMP)
+        canvas.drawRect(face, brush)
+        brush.shader = null
+
+        val band = PLATE_WIDE * 0.1f
+        brush.color = 0xFF1846AA.toInt()
+        canvas.drawRect(0f, 0f, band, face.bottom, brush)
+
+        val typed = Scene.plate(context)
+        // A Turkish number is set in its three groups and gets the country's letters.
+        val turkish = TURKISH.matchEntire(typed.replace(" ", ""))
+        val text = turkish?.destructured?.let { (city, letters, number) -> "$city $letters $number" } ?: typed
+        brush.textAlign = Paint.Align.CENTER
+        brush.typeface = Typeface.create("sans-serif-condensed", Typeface.BOLD)
+        if (turkish != null) {
+            brush.color = -1
+            brush.textSize = 24f
+            canvas.drawText("TR", band / 2, face.bottom - 11f, brush)
+        }
+        brush.color = 0xFF0C0E12.toInt()
+        brush.style = Paint.Style.FILL_AND_STROKE
+        brush.strokeWidth = 2f
+        brush.textSize = PLATE_HIGH * 0.84f
+        val room = (PLATE_WIDE - band) * 0.93f
+        val needed = brush.measureText(text)
+        if (needed > room) brush.textSize *= room / needed
+        canvas.drawText(text, (band + PLATE_WIDE) / 2, face.centerY() + brush.textSize * 0.36f, brush)
+
+        brush.style = Paint.Style.STROKE
+        brush.strokeWidth = 7f
+        brush.color = 0xFF14161C.toInt()
+        face.inset(3.5f, 3.5f)
+        canvas.drawRoundRect(face, 9f, 9f, brush)
+        return picture
     }
 
     private companion object {
@@ -309,5 +375,9 @@ class SceneView(context: Context) : View(context) {
         /** How wide every car is drawn, mirrors included. */
         const val WIDE = 350f
         const val BOTTOM = 915f
+
+        const val PLATE_WIDE = 400
+        const val PLATE_HIGH = 89
+        val TURKISH = Regex("(\\d{2})(\\p{Lu}{1,3})(\\d{2,4})")
     }
 }
