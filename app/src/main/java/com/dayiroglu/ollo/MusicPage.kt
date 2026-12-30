@@ -134,7 +134,10 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
             // With nothing to control yet, start the first song, else the player the driver picked.
             val chosen = chosenPlayer()
             val first = LocalPlayer.list(activity).firstOrNull()
-            val idle = controller() == null && !audio.isMusicActive
+            // The radio makes way for the music; its sound does not count as a music app's.
+            val radio = RadioPlayer.on
+            if (radio) RadioPlayer.stop()
+            val idle = controller() == null && (radio || !audio.isMusicActive)
             if (LocalPlayer.last) LocalPlayer.toggle()
             else if (idle && first != null && (ownCard() || chosen == null)) LocalPlayer.play(activity, first)
             else if (idle && chosen != null) launch(chosen)
@@ -357,7 +360,9 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
     }
 
     private fun showHome(playing: Boolean, song: String?) {
-        play.setImageResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play)
+        // The radio's sound is not music: the records and their button rest while it plays.
+        val music = playing && !RadioPlayer.on
+        play.setImageResource(if (music) R.drawable.ic_pause else R.drawable.ic_play)
         homePlay.setImageResource(
             if (RadioPlayer.on || (!RadioPlayer.last && playing)) R.drawable.ic_pause else R.drawable.ic_play
         )
@@ -366,8 +371,8 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         val now = if (radio) RadioPlayer.title ?: RadioPlayer.station?.name else song
         homeSong.text = now.orEmpty()
         homeSong.visibility = if (now.isNullOrEmpty()) View.INVISIBLE else View.VISIBLE
-        dial.playing = playing
-        disc.playing = playing
+        dial.playing = music
+        disc.playing = music
     }
 
     private fun showOwn(track: Track) {
