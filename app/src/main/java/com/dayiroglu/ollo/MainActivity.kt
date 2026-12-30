@@ -82,6 +82,7 @@ class MainActivity : Activity() {
         if (landscape && dockSide == "right") moveDockRight()
         if (landscape && dockSide == "top") moveDockTop()
         obdStrip = ObdStrip(this)
+        ThemeSwitch.install(this)
         if (Scene.on) Scene.install(this)
         if (Theme3D.on) {
             Theme3D.weatherCard(this)
@@ -184,8 +185,9 @@ class MainActivity : Activity() {
             Look.toggle(this)
             recreate()
         }
-        // Last, so it lies over everything else.
+        // Last, so they lie over everything else.
         Welcome.show(this)
+        ThemeSwitch.reveal(this)
     }
 
     /** The side layout with its bar on the other side; the margins are mirrored too. */

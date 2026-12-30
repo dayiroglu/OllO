@@ -96,8 +96,9 @@ class SceneView(context: Context) : View(context) {
         if (next == time && kind == weather) return
         time = next
         weather = kind
-        sky = SceneSky(kind, next)
-        road = sky.bake(BitmapFactory.decodeResource(resources, Scene.place(context).pictures[next]))
+        val place = Scene.place(context)
+        sky = SceneSky(kind, next, place)
+        road = sky.bake(BitmapFactory.decodeResource(resources, place.pictures[next]))
         // A rain sky is dark even by day, so the words on it need light ink.
         onPicture(if (kind == SceneSky.RAIN && next == Scene.DAY) Scene.DUSK else next)
     }

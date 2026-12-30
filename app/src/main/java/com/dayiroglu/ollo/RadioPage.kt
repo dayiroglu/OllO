@@ -23,6 +23,7 @@ class RadioPage(private val activity: Activity) {
     private val tuner = activity.findViewById<TunerView>(R.id.tuner)
 
     init {
+        list.large = true
         list.follow = true
         list.onPick = { index ->
             RadioPlayer.listed(activity).getOrNull(index)?.let { RadioPlayer.play(activity, it) }

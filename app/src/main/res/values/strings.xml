@@ -524,4 +524,7 @@
     <string name="obd_p0300">Random misfire</string>
     <string name="obd_p0420">Catalytic converter efficiency low</string>
     <string name="scene_weather">Weather effect</string>
+    <string name="scene_village">Village</string>
+    <string name="scene_forest">Forest</string>
+    <string name="scene_switch">Switch scene theme</string>
 </resources>

@@ -523,4 +523,7 @@
     <string name="obd_p0300">Rastgele tekleme</string>
     <string name="obd_p0420">Katalizör verimi düşük</string>
     <string name="scene_weather">Hava efekti</string>
+    <string name="scene_village">Köy</string>
+    <string name="scene_forest">Orman</string>
+    <string name="scene_switch">Sahne temasını aç veya kapat</string>
 </resources>

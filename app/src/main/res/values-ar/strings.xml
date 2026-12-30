@@ -523,4 +523,7 @@
     <string name="obd_p0300">تقطع عشوائي في الإشعال</string>
     <string name="obd_p0420">كفاءة المحول الحفاز منخفضة</string>
     <string name="scene_weather">تأثير الطقس</string>
+    <string name="scene_village">القرية</string>
+    <string name="scene_forest">الغابة</string>
+    <string name="scene_switch">تبديل سمة المشهد</string>
 </resources>

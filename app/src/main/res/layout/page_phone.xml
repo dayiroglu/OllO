@@ -90,7 +90,7 @@
 <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/ic_history" android:tint="@color/text" android:id="@+id/calls_icon" android:layout_marginEnd="5dp"/>
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:text="@string/recent_calls" android:textSize="10sp" android:textColor="@color/orange" android:id="@+id/calls_title" android:textStyle="bold"/>
 </LinearLayout>
-<ScrollView android:layout_width="256dp" android:layout_height="260dp" android:scrollbars="none" android:layout_gravity="center_horizontal" android:layout_marginTop="370dp">
+<ScrollView android:layout_width="256dp" android:layout_height="222dp" android:scrollbars="none" android:layout_gravity="center_horizontal" android:layout_marginTop="370dp">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/calls" android:orientation="vertical"/>
 </ScrollView>
 </FrameLayout>

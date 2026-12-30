@@ -49,7 +49,14 @@ class ArcListView(context: Context, attrs: AttributeSet?) : View(context, attrs)
     private val text = TextPaint(Paint.ANTI_ALIAS_FLAG)
     private val box = RectF()
     private val dp = resources.displayMetrics.density
-    private val row = 40 * dp
+    private var row = 40 * dp
+    /** Taller rows with larger words, for lists picked from while driving. */
+    var large = false
+        set(value) {
+            field = value
+            row = (if (value) 48 else 40) * dp
+            invalidate()
+        }
     private val rows get() = (height / row + 0.05f).toInt()
 
     private fun rowAt(y: Float): Int {
@@ -120,7 +127,7 @@ class ArcListView(context: Context, attrs: AttributeSet?) : View(context, attrs)
     }
 
     override fun onDraw(canvas: Canvas) {
-        text.textSize = 13 * resources.displayMetrics.scaledDensity
+        text.textSize = (if (large) 16 else 13) * resources.displayMetrics.scaledDensity
         if (items.isEmpty()) {
             text.color = context.getColor(R.color.muted)
             text.textAlign = Paint.Align.CENTER
@@ -154,20 +161,20 @@ class ArcListView(context: Context, attrs: AttributeSet?) : View(context, attrs)
                 paint.style = Paint.Style.FILL
             }
             paint.color = if (selected) accent else context.getColor(R.color.raised)
-            canvas.drawCircle(box.left + 17 * dp, box.centerY(), 11 * dp, paint)
+            canvas.drawCircle(box.left + 19 * dp, box.centerY(), (if (large) 14 else 11) * dp, paint)
             val middle = box.centerY() - (text.ascent() + text.descent()) / 2
             text.color = context.getColor(R.color.text)
             text.textAlign = Paint.Align.CENTER
-            canvas.drawText(items[index].take(1).uppercase(), box.left + 17 * dp, middle, text)
+            canvas.drawText(items[index].take(1).uppercase(), box.left + 19 * dp, middle, text)
             text.textAlign = Paint.Align.LEFT
-            val room = box.width() - 46 * dp
+            val room = box.width() - 48 * dp
             val line = TextUtils.ellipsize(items[index], text, room, TextUtils.TruncateAt.END)
-            canvas.drawText(line, 0, line.length, box.left + 36 * dp, middle, text)
+            canvas.drawText(line, 0, line.length, box.left + 38 * dp, middle, text)
             val extra = details.getOrNull(index).orEmpty()
             val used = text.measureText(line, 0, line.length)
             if (extra.isNotEmpty() && used + text.measureText(extra) <= room) {
                 text.color = context.getColor(R.color.muted)
-                canvas.drawText(extra, box.left + 36 * dp + used, middle, text)
+                canvas.drawText(extra, box.left + 38 * dp + used, middle, text)
             }
         }
     }

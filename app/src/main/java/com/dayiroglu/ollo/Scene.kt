@@ -29,7 +29,17 @@ object Scene {
     const val NIGHT = 2
 
     /** One picture for each time of day. */
-    class Place(val name: Int, val pictures: IntArray)
+    /**
+     * [left] and [right] are how far the asphalt spreads sideways for every step down from the
+     * horizon. Clouds fade out past [open], where something tall stands against the sky.
+     */
+    class Place(
+        val name: Int,
+        val pictures: IntArray,
+        val left: Float = 1f,
+        val right: Float = 1.04f,
+        val open: Float = 2400f
+    )
 
     class Point(val x: Float, val y: Float)
 
@@ -77,6 +87,17 @@ object Scene {
         place(
             R.string.scene_nature,
             R.drawable.scene_nature_day, R.drawable.scene_nature_dusk, R.drawable.scene_nature_night
+        ),
+        Place(
+            R.string.scene_village,
+            intArrayOf(R.drawable.scene_village_day, R.drawable.scene_village_dusk, R.drawable.scene_village_night),
+            1.91f, 1.97f
+        ),
+        // The forest has no picture of its own for the day yet; the evening one stands in.
+        Place(
+            R.string.scene_forest,
+            intArrayOf(R.drawable.scene_forest_dusk, R.drawable.scene_forest_dusk, R.drawable.scene_forest_night),
+            1.91f, 1.97f, 1650f
         )
     )
 

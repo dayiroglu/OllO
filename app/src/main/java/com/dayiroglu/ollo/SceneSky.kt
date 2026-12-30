@@ -12,6 +12,7 @@ import android.graphics.Shader
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.floor
+import kotlin.math.max
 import kotlin.math.sin
 import kotlin.random.Random
 
@@ -19,7 +20,7 @@ import kotlin.random.Random
  * The weather over the scene, all drawn by code: a greyer road picture, slowly drifting clouds,
  * fog, rain and snow. Sizes are on the 2400 x 1080 picture of [SceneView].
  */
-class SceneSky(private val kind: Int, private val time: Int) {
+class SceneSky(private val kind: Int, private val time: Int, private val place: Scene.Place? = null) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val box = RectF()
     private val light = when (time) {
@@ -79,8 +80,8 @@ class SceneSky(private val kind: Int, private val time: Int) {
             val ground = ((y - horizon) / (high * 0.02f) + 0.3f).coerceIn(0f, 1f)
             // The road widens from the horizon towards the viewer.
             val designY = y * 1080f / high
-            val middle = HORIZON_X + (designY - HORIZON_Y) * 0.02f
-            val half = (designY - HORIZON_Y) * 1.02f
+            val from = HORIZON_X - (designY - HORIZON_Y) * (place?.left ?: 1f)
+            val to = HORIZON_X + (designY - HORIZON_Y) * (place?.right ?: 1f)
             for (x in 0 until wide) {
                 val i = y * wide + x
                 val pixel = pixels[i]
@@ -91,13 +92,17 @@ class SceneSky(private val kind: Int, private val time: Int) {
                 rgb[0] = (r + (bright - r) * grey) * tint[0]
                 rgb[1] = (g + (bright - g) * grey) * tint[1]
                 rgb[2] = (b + (bright - b) * grey) * tint[2]
+                // Only what is bright, or blue at night, is sky; trees and roofs keep their shape.
+                val open = if (time == Scene.NIGHT) ((b - g) / 20f).coerceIn(0f, 1f)
+                else ((bright - 55f) / 60f).coerceIn(0f, 1f)
                 if (cover > 0f) for (c in 0..2) {
                     val shift = 16 - 8 * c
                     val sky = ((top shr shift and 255) * (1 - down) + (low shr shift and 255) * down) * light
-                    rgb[c] += (sky - rgb[c]) * cover
+                    rgb[c] += (sky - rgb[c]) * cover * open
                 }
                 if (kind == SNOW && ground > 0f) {
-                    val off = ((abs(x * 2400f / wide - middle) - half) / 40f).coerceIn(0f, 1f)
+                    val across = x * 2400f / wide
+                    val off = (max(from - across, across - to) / 40f).coerceIn(0f, 1f)
                     val white = ground * off * (0.35f + 0.45f * (bright / 190f).coerceIn(0f, 1f))
                     rgb[0] += (232 * light - rgb[0]) * white
                     rgb[1] += (238 * light - rgb[1]) * white
@@ -156,6 +161,22 @@ class SceneSky(private val kind: Int, private val time: Int) {
         val picture = clouds ?: return
         val shift = (now % (2400_000L / CLOUD_PACE)) * CLOUD_PACE / 1000f
         paint.color = -1
+        val open = place?.open ?: 2400f
+        if (open >= 2400f) return sheet(canvas, picture, shift)
+        // Thinner step by step until nothing is left in front of the trees.
+        for (step in 0..6) {
+            canvas.save()
+            val left = if (step == 0) 0f else open - 420f + step * 60f
+            val right = open - 360f + step * 60f
+            canvas.clipRect(left, 0f, right, HORIZON_Y)
+            paint.alpha = 255 - step * 36
+            sheet(canvas, picture, shift)
+            canvas.restore()
+        }
+        paint.alpha = 255
+    }
+
+    private fun sheet(canvas: Canvas, picture: Bitmap, shift: Float) {
         for (left in floatArrayOf(shift - 2400f, shift)) {
             box.set(left, 0f, left + 2400f, HORIZON_Y - 30f)
             canvas.drawBitmap(picture, null, box, paint)

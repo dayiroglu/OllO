@@ -523,4 +523,7 @@
     <string name="obd_p0300">Ratés d’allumage aléatoires</string>
     <string name="obd_p0420">Efficacité du catalyseur faible</string>
     <string name="scene_weather">Effet météo</string>
+    <string name="scene_village">Village</string>
+    <string name="scene_forest">Forêt</string>
+    <string name="scene_switch">Activer ou quitter le thème Scène</string>
 </resources>

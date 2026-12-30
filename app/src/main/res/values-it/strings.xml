@@ -523,4 +523,7 @@
     <string name="obd_p0300">Mancate accensioni casuali</string>
     <string name="obd_p0420">Efficienza catalizzatore bassa</string>
     <string name="scene_weather">Effetto meteo</string>
+    <string name="scene_village">Villaggio</string>
+    <string name="scene_forest">Foresta</string>
+    <string name="scene_switch">Attiva o chiudi il tema Scena</string>
 </resources>

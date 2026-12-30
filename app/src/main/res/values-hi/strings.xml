@@ -523,4 +523,7 @@
     <string name="obd_p0300">अनियमित मिसफ़ायर</string>
     <string name="obd_p0420">कैटेलिटिक कन्वर्टर की क्षमता कम</string>
     <string name="scene_weather">मौसम प्रभाव</string>
+    <string name="scene_village">गाँव</string>
+    <string name="scene_forest">जंगल</string>
+    <string name="scene_switch">सीन थीम चालू या बंद करें</string>
 </resources>

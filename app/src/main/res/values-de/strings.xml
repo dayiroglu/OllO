@@ -523,4 +523,7 @@
     <string name="obd_p0300">Zufällige Zündaussetzer</string>
     <string name="obd_p0420">Katalysator-Wirkungsgrad zu niedrig</string>
     <string name="scene_weather">Wettereffekt</string>
+    <string name="scene_village">Dorf</string>
+    <string name="scene_forest">Wald</string>
+    <string name="scene_switch">Szenen-Design umschalten</string>
 </resources>
