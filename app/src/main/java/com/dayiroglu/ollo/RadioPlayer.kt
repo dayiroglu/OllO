@@ -26,7 +26,9 @@ data class Station(
     val url: String,
     val frequency: String = "",
     val place: String = "",
-    val tags: String = ""
+    val tags: String = "",
+    /** Marked by the driver; the favourites heading of the list shows only these. */
+    val favorite: Boolean = false
 )
 
 /** Lives as long as the app process, so the radio keeps playing while other screens are open. */
@@ -60,7 +62,8 @@ object RadioPlayer {
 
     /** The favourite before (-1) or after (1) the current one. */
     fun step(context: Context, direction: Int) {
-        val stations = favorites(context)
+        // With only the starred ones listed, stepping stays among them.
+        val stations = listed(context).ifEmpty { favorites(context) }
         if (stations.isEmpty()) return
         val current = stations.indexOfFirst { it.url == station?.url }
         val next = if (current < 0) 0 else Math.floorMod(current + direction, stations.size)
@@ -221,6 +224,14 @@ object RadioPlayer {
         onChange()
     }
 
+    fun onlyStarred(context: Context) = context.getSharedPreferences("radio", Context.MODE_PRIVATE).getBoolean("only_starred", false)
+
+    fun showOnlyStarred(context: Context, only: Boolean) =
+        context.getSharedPreferences("radio", Context.MODE_PRIVATE).edit().putBoolean("only_starred", only).apply()
+
+    /** The stations on the list: all saved ones, or those marked as favourites. */
+    fun listed(context: Context) = favorites(context).filter { !onlyStarred(context) || it.favorite }
+
     fun favorites(context: Context): List<Station> {
         val array = JSONArray(context.getSharedPreferences("radio", Context.MODE_PRIVATE).getString("favorites", "[]"))
         // In alphabetical order, the way the driver's language sorts.
@@ -229,7 +240,7 @@ object RadioPlayer {
             val item = array.getJSONObject(it)
             Station(
                 item.getString("name"), item.getString("url"), item.optString("frequency"),
-                item.optString("place"), item.optString("tags")
+                item.optString("place"), item.optString("tags"), item.optBoolean("starred")
             )
         }.sortedWith { a, b -> order.compare(a.name.trim(), b.name.trim()) }
     }
@@ -238,7 +249,7 @@ object RadioPlayer {
         val array = JSONArray()
         stations.forEach { array.put(
                 JSONObject().put("name", it.name).put("url", it.url).put("frequency", it.frequency)
-                    .put("place", it.place).put("tags", it.tags)
+                    .put("place", it.place).put("tags", it.tags).put("starred", it.favorite)
             ) }
         context.getSharedPreferences("radio", Context.MODE_PRIVATE).edit().putString("favorites", array.toString()).apply()
     }

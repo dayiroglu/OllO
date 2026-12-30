@@ -463,4 +463,7 @@
     <string name="voice_call">Llamando a %s</string>
     <string name="voice_contacts">Permite los contactos y repítelo</string>
     <string name="voice_help">Puedes decir:\n“qué hora es”, “el tiempo”, “mi viaje”, “autonomía”, “mantenimiento”\n“llama a mamá”, “llévame al aeropuerto”, “abre YouTube”\n“siguiente canción”, “baja el volumen”</string>
+    <string name="radio_star">Añadir a favoritos</string>
+    <string name="radio_unstar">Quitar de favoritos</string>
+    <string name="radio_no_starred">Mantén pulsada una emisora para marcarla</string>
 </resources>

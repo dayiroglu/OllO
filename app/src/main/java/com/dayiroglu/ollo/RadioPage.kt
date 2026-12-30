@@ -25,9 +25,19 @@ class RadioPage(private val activity: Activity) {
     init {
         list.follow = true
         list.onPick = { index ->
-            RadioPlayer.favorites(activity).getOrNull(index)?.let { RadioPlayer.play(activity, it) }
+            RadioPlayer.listed(activity).getOrNull(index)?.let { RadioPlayer.play(activity, it) }
         }
-        list.onHold = { index -> RadioPlayer.favorites(activity).getOrNull(index)?.let { menu(it) } }
+        list.onHold = { index -> RadioPlayer.listed(activity).getOrNull(index)?.let { menu(it) } }
+        // Holding the name in the middle does the same for the station it names.
+        name.setOnLongClickListener {
+            val station = current()?.let { shown -> RadioPlayer.favorites(activity).firstOrNull { it.url == shown.url } }
+            station?.let { menu(it) }
+            station != null
+        }
+        activity.findViewById<View>(R.id.radio_starred).setOnClickListener {
+            RadioPlayer.showOnlyStarred(activity, !RadioPlayer.onlyStarred(activity))
+            show()
+        }
         activity.findViewById<View>(R.id.add_radio).setOnClickListener { askName() }
         activity.findViewById<View>(R.id.radio_prev).setOnClickListener { step(-1) }
         activity.findViewById<View>(R.id.radio_next).setOnClickListener { step(1) }
@@ -89,10 +99,19 @@ class RadioPage(private val activity: Activity) {
         wave.playing = state == RadioPlayer.State.PLAYING
         wave.invalidate()
 
-        val favorites = RadioPlayer.favorites(activity)
+        val only = RadioPlayer.onlyStarred(activity)
+        activity.findViewById<TextView>(R.id.radio_starred).apply {
+            text = "★ " + activity.getString(R.string.favorite_list)
+            background = Accent.shape(activity, if (only) accent else Accent.mix(activity, activity.getColor(R.color.well), 0.16f), 999f)
+            setTextColor(if (only) -1 else accent)
+        }
+
+        val stations = RadioPlayer.listed(activity)
         list.show(
-            favorites.map { it.name }, favorites.indexOfFirst { it.url == station?.url }, "",
-            favorites.map { favorite -> frequency(favorite)?.let { "  •  $it MHz" }.orEmpty() }
+            stations.map { if (it.favorite && !only) "★ " + it.name else it.name },
+            stations.indexOfFirst { it.url == station?.url },
+            if (only) activity.getString(R.string.radio_no_starred) else "",
+            stations.map { saved -> frequency(saved)?.let { "  •  $it MHz" }.orEmpty() }
         )
     }
 
@@ -101,13 +120,26 @@ class RadioPage(private val activity: Activity) {
     }
 
     private fun menu(station: Station) {
-        val items = listOf(activity.getString(R.string.set_frequency), activity.getString(R.string.delete))
+        val items = listOf(
+            activity.getString(if (station.favorite) R.string.radio_unstar else R.string.radio_star),
+            activity.getString(R.string.set_frequency), activity.getString(R.string.delete)
+        )
         AlertDialog.Builder(activity)
             .setTitle(station.name)
             .setItems(items.toTypedArray()) { _, which ->
-                if (which == 0) askFrequency(station) else {
-                    RadioPlayer.save(activity, RadioPlayer.favorites(activity).filter { it.url != station.url })
-                    show()
+                val all = RadioPlayer.favorites(activity)
+                when (which) {
+                    0 -> {
+                        val changed = station.copy(favorite = !station.favorite)
+                        RadioPlayer.save(activity, all.map { if (it.url == station.url) changed else it })
+                        RadioPlayer.replace(changed)
+                        show()
+                    }
+                    1 -> askFrequency(station)
+                    else -> {
+                        RadioPlayer.save(activity, all.filter { it.url != station.url })
+                        show()
+                    }
                 }
             }
             .show()
@@ -197,7 +229,9 @@ class RadioPage(private val activity: Activity) {
             val station = found[it].second
             val favorites = RadioPlayer.favorites(activity)
             if (favorites.none { f -> f.url == station.url }) RadioPlayer.save(activity, favorites + station)
-            RadioPlayer.play(activity, station)
+            val saved = RadioPlayer.favorites(activity).firstOrNull { f -> f.url == station.url } ?: station
+            if (!saved.favorite) RadioPlayer.showOnlyStarred(activity, false)
+            RadioPlayer.play(activity, saved)
             show()
         }
     }

@@ -463,4 +463,7 @@
     <string name="voice_call">Звоню: %s</string>
     <string name="voice_contacts">Разрешите контакты и повторите</string>
     <string name="voice_help">Можно сказать:\n«который час», «погода», «поездка», «запас хода», «обслуживание»\n«позвони маме», «поехали в аэропорт», «открой YouTube»\n«следующая песня», «тише»</string>
+    <string name="radio_star">В избранное</string>
+    <string name="radio_unstar">Убрать из избранного</string>
+    <string name="radio_no_starred">Удерживайте станцию, чтобы добавить</string>
 </resources>

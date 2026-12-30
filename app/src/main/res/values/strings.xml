@@ -463,4 +463,7 @@
     <string name="voice_call">Calling %s</string>
     <string name="voice_contacts">Allow contacts, then say it again</string>
     <string name="voice_help">You can say:\n“what time is it”, “weather”, “trip info”, “range”, “maintenance”\n“call Mum”, “take me to the airport”, “open YouTube”\n“next song”, “volume down”, “night mode”</string>
+    <string name="radio_star">Add to favorites</string>
+    <string name="radio_unstar">Remove from favorites</string>
+    <string name="radio_no_starred">Hold a station to add it to favorites</string>
 </resources>
