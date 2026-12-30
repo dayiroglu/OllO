@@ -13,6 +13,7 @@
 - **Kokpit:** GPS hız göstergesi, analog saat, pusula, yol bilgisayarı, gün doğumu ve batımı
 - **Müzik:** müzik uygulamanızı yönetir ya da cihazdaki ve USB’deki şarkıları kendi oynatıcısıyla çalar
 - **İnternet radyosu** ve favori istasyonlar
+- Kokpit içinde **web tarayıcı**, kısayollar ve yakınlaştırma
 - **Harita:** yol tarifli çevrimiçi harita ve çevrimdışı `.map` dosyaları
 - **Telefon:** son aramalar, favoriler ve tuş takımı. Araç ekranı kendisi arayamıyorsa numara aracın telefon uygulamasına gönderilir
 - **Araç bakımı:** tarihe veya kilometreye göre hatırlatma, yakıt takibi ve menzil
@@ -51,7 +52,7 @@ Renkli ve Sahne yatay ekran içindir.
 | ![Klasik tema](docs/screenshots/classic.jpg) | ![Tema ayarları](docs/screenshots/themes.jpg) |
 | ![Radyo](docs/screenshots/radio.jpg) | ![Radyo, açık mod](docs/screenshots/radio-light.jpg) |
 | ![Müzik](docs/screenshots/music.jpg) | ![Bakımlar](docs/screenshots/maintenance.jpg) |
-| ![Uygulama çubuğu ayarı](docs/screenshots/app-bar.jpg) | |
+| ![Uygulama çubuğu ayarı](docs/screenshots/app-bar.jpg) | ![Sahne temasında tarayıcı](docs/screenshots/browser.jpg) |
 
 ## Kurulum
 

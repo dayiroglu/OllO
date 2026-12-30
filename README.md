@@ -13,6 +13,7 @@ English · [Türkçe](README.tr.md)
 - **Cockpit:** GPS speedometer, analog clock, compass, trip computer, sunrise and sunset
 - **Music:** controls your music app, or plays songs from the device and USB with its own player
 - **Internet radio** with favourite stations
+- **Web browser** inside the cockpit, with shortcuts and zoom
 - **Map:** online map with directions, and offline `.map` files
 - **Phone:** recent calls, favourites and keypad. If the head unit cannot call by itself, the number goes to the car's phone app
 - **Vehicle care:** maintenance reminders by date or distance, fuel log and range
@@ -51,7 +52,7 @@ Colorful and Scene are for landscape screens.
 | ![Classic theme](docs/screenshots/classic.jpg) | ![Theme settings](docs/screenshots/themes.jpg) |
 | ![Radio](docs/screenshots/radio.jpg) | ![Radio, light mode](docs/screenshots/radio-light.jpg) |
 | ![Music](docs/screenshots/music.jpg) | ![Maintenance](docs/screenshots/maintenance.jpg) |
-| ![App bar settings](docs/screenshots/app-bar.jpg) | |
+| ![App bar settings](docs/screenshots/app-bar.jpg) | ![Browser in the Scene theme](docs/screenshots/browser.jpg) |
 
 ## Install
 
