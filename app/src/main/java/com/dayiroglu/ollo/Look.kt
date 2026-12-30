@@ -19,7 +19,7 @@ object Look {
     const val LANGUAGE = "language"
 
     /** The languages of the app after "as the device". */
-    val LANGUAGES = listOf("", "en", "tr", "es", "hi", "ru", "fr", "de", "ar")
+    val LANGUAGES = listOf("", "en", "tr", "es", "hi", "ru", "fr", "de", "ar", "it")
 
     fun language(context: Context) = prefs(context).getString(LANGUAGE, "").orEmpty()
 

@@ -14,4 +14,4 @@ GPL-3.0
 
 ## Diller / Languages
 
-English (default), Türkçe, Español, हिन्दी, Русский, Français, Deutsch, العربية
+English (default), Türkçe, Español, हिन्दी, Русский, Français, Deutsch, العربية, Italiano

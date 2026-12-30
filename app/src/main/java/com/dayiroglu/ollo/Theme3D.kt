@@ -220,7 +220,11 @@ object Theme3D {
                 setImageResource(item.icon)
                 imageTintList = ColorStateList.valueOf(color)
             }
-            row.findViewById<TextView>(R.id.title).text = item.title(context)
+            row.findViewById<TextView>(R.id.title).apply {
+                text = item.title(context)
+                // The scene's cards are narrow: the name gets the room, the bar stays short.
+                if (Scene.on) (layoutParams as LinearLayout.LayoutParams).weight = 14f
+            }
             row.findViewById<TextView>(R.id.left).text = item.left(context)
             row.findViewById<ProgressBar>(R.id.bar).apply {
                 progress = (100 * item.remaining(context)).toInt()

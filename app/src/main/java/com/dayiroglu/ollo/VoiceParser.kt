@@ -88,13 +88,23 @@ object VoiceParser {
             "open" to "افتح فتح اعرض", "volume" to "صوت", "up" to "ارفع رفع زد$ اعلي عالي",
             "down" to "اخفض خفض قلل وطي$", "mute" to "كتم اكتم صامت", "night" to "ليل مظلم داكن",
             "day" to "نهار$ فاتح"
+        ),
+        "it" to mapOf(
+            "radio" to "radio", "music" to "musica", "song" to "canzone brano",
+            "station" to "stazione emittente canale", "map" to "mappa navigazione cartina", "phone" to "telefono contatt rubrica",
+            "fuel" to "carburante benzina gasolio", "browser" to "browser internet web$", "home" to "home$ orologio cruscotto",
+            "settings" to "impostazion", "apps" to "applicazion app$", "next" to "successiv prossim avanti",
+            "previous" to "precedente indietro", "play" to "suona riproduci metti avvia riprendi", "stop" to "stop$ ferma pausa spegni chiudi",
+            "open" to "apri aprire mostra", "volume" to "volume", "up" to "alza aumenta",
+            "down" to "abbassa diminuisci riduci", "mute" to "muto silenzio silenzia", "night" to "notte scuro",
+            "day" to "giorno$ chiaro"
         )
     )
 
     fun normalize(text: String, language: String): String {
         var result = text.lowercase(Locale(language))
         for ((from, to) in listOf('ç' to 'c', 'ğ' to 'g', 'ı' to 'i', 'ö' to 'o', 'ş' to 's', 'ü' to 'u', 'â' to 'a',
-            'á' to 'a', 'é' to 'e', 'í' to 'i', 'ó' to 'o', 'ú' to 'u', 'ñ' to 'n', 'ё' to 'е',
+            'á' to 'a', 'é' to 'e', 'í' to 'i', 'ó' to 'o', 'ú' to 'u', 'ñ' to 'n', 'ё' to 'е', 'ì' to 'i', 'ò' to 'o',
             'ä' to 'a', 'è' to 'e', 'ê' to 'e', 'à' to 'a', 'î' to 'i', 'ï' to 'i', 'ô' to 'o', 'û' to 'u', 'ù' to 'u',
             'أ' to 'ا', 'إ' to 'ا', 'آ' to 'ا', 'ة' to 'ه', 'ى' to 'ي')) {
             result = result.replace(from, to)

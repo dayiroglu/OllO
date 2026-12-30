@@ -33,7 +33,10 @@ object VoiceMore {
             "रखरखाव|सर्विस", "मदद|क्या कर सकते", "वाईफाई|वाई फाई", "ब्लूटूथ"),
         "ar" to listOf("كم الساعة|الوقت", "أي يوم|التاريخ", "الطقس|درجة الحرارة", "السرعة|سرعتي",
             "صفر الرحلة|إعادة ضبط الرحلة", "الرحلة|المسافة المقطوعة", "عداد المسافة|الكيلومترات", "المدى|كم الوقود|كم البنزين",
-            "الصيانة", "مساعدة|ماذا يمكنك|الأوامر", "واي فاي", "بلوتوث")
+            "الصيانة", "مساعدة|ماذا يمكنك|الأوامر", "واي فاي", "بلوتوث"),
+        "it" to listOf("che ora|che ore", "che giorno|la data", "meteo|che tempo|temperatura", "velocità|quanto vado",
+            "azzera il trip|azzera il viaggio", "il mio viaggio|dati del viaggio|quanta strada", "chilometraggio|contachilometri", "autonomia|quanto carburante|quanta benzina",
+            "manutenzione|tagliando", "aiuto|cosa puoi fare|comandi", "wifi|wi fi", "bluetooth")
     )
 
     private val CALL = mapOf(
@@ -44,7 +47,8 @@ object VoiceMore {
         "de" to listOf("^(?:rufe?) (.+) an$", "^(.+) anrufen$"),
         "ru" to listOf("^(?:позвони|набери) (.+)$"),
         "hi" to listOf("^(.+?) को (?:कॉल|फोन|फ़ोन)(?: .+)?$"),
-        "ar" to listOf("^(?:اتصل بـ|اتصل ب|كلم) ?(.+)$")
+        "ar" to listOf("^(?:اتصل بـ|اتصل ب|كلم) ?(.+)$"),
+        "it" to listOf("^(?:chiama|telefona a) (.+)$")
     )
 
     private val NAVIGATE = mapOf(
@@ -55,7 +59,8 @@ object VoiceMore {
         "de" to listOf("^(?:navigiere|fahre?|bring mich|route) (?:mich )?(?:nach|zur|zum|zu) (.+)$"),
         "ru" to listOf("^(?:поехали в|поехали на|маршрут до|маршрут в|отвези меня в|навигация до) (.+)$"),
         "hi" to listOf("^(.+?) (?:ले चलो|ले चलें|का रास्ता(?: .+)?)$"),
-        "ar" to listOf("^(?:خذني إلى|خذني الى|اذهب إلى|اذهب الى|الطريق إلى|الطريق الى) (.+)$")
+        "ar" to listOf("^(?:خذني إلى|خذني الى|اذهب إلى|اذهب الى|الطريق إلى|الطريق الى) (.+)$"),
+        "it" to listOf("^(?:portami a|portami al|portami all['’]|portami in|naviga verso|indicazioni per|vai a) ?(.+)$")
     )
 
     fun parse(spoken: String, language: String): Ask? {
