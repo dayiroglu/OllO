@@ -259,18 +259,7 @@ class PhonePage(private val activity: Activity) {
         show()
     }
 
-    private fun call() {
-        val target = typed.ifEmpty { selected.orEmpty() }.takeIf { it.isNotEmpty() }?.let { Uri.fromParts("tel", it, null) }
-        val direct = activity.checkSelfPermission(Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
-        val action = if (target != null && direct) Intent.ACTION_CALL else Intent.ACTION_DIAL
-        try {
-            activity.startActivity(Intent(action, target))
-        } catch (e: ActivityNotFoundException) {
-            Toast.makeText(activity, R.string.not_found, Toast.LENGTH_SHORT).show()
-        } catch (e: SecurityException) {
-            Toast.makeText(activity, R.string.not_found, Toast.LENGTH_SHORT).show()
-        }
-    }
+    private fun call() = Dialer.call(activity, typed.ifEmpty { selected.orEmpty() })
 
     companion object {
         const val PICK_CONTACT = 3

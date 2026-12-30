@@ -124,8 +124,7 @@ class VoiceActions(private val activity: Activity, private val fuel: () -> FuelP
         val (name, number) = best ?: return null
         // Held a little longer: there is time to close it if the wrong person was heard.
         return VoiceDialog.Outcome(text(R.string.voice_call, name) + "\n" + number, hold = 2500) {
-            val direct = activity.checkSelfPermission(Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
-            launch(Intent(if (direct) Intent.ACTION_CALL else Intent.ACTION_DIAL, Uri.fromParts("tel", number, null)))
+            Dialer.call(activity, number)
         }
     }
 

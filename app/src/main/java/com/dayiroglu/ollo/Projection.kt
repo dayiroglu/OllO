@@ -15,6 +15,9 @@ object Projection {
     private fun intent(context: Context, key: String = "projection") = prefs(context).getString(key, null)
         ?.let { context.packageManager.getLaunchIntentForPackage(it) }
 
+    /** The package picked for this job, if it is still installed. */
+    fun chosen(context: Context, key: String = "projection"): String? = intent(context, key)?.component?.packageName
+
     fun label(context: Context, key: String = "projection"): String? = intent(context, key)?.component?.let {
         context.packageManager.getActivityInfo(it, 0).loadLabel(context.packageManager).toString()
     }

@@ -282,10 +282,10 @@ class SceneView(context: Context) : View(context) {
     private fun plate(canvas: Canvas, left: Float, top: Float, wide: Float, high: Float) {
         val (x1, y1, x2, y2) = car.plate.toList()
         val across = (x2 - x1) * wide * 0.97f
-        val down = across / 4.5f * 0.92f
+        val down = across / 4.5f * 0.95f
         val middle = left + (x1 + x2) / 2 * wide
         val start = top + (y1 + y2) / 2 * high - down / 2
-        val narrow = across * 0.95f
+        val narrow = across * 0.975f
         val corners = floatArrayOf(
             middle - across / 2, start, middle + across / 2, start,
             middle + narrow / 2, start + down, middle - narrow / 2, start + down
