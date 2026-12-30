@@ -522,4 +522,5 @@
     <string name="obd_p0172">Mezcla demasiado rica</string>
     <string name="obd_p0300">Fallos de encendido aleatorios</string>
     <string name="obd_p0420">Baja eficiencia del catalizador</string>
+    <string name="scene_weather">Efecto del tiempo</string>
 </resources>

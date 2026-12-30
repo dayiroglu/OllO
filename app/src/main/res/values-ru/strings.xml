@@ -522,4 +522,5 @@
     <string name="obd_p0172">Богатая смесь</string>
     <string name="obd_p0300">Случайные пропуски зажигания</string>
     <string name="obd_p0420">Низкая эффективность катализатора</string>
+    <string name="scene_weather">Эффект погоды</string>
 </resources>

@@ -22,6 +22,7 @@ object Scene {
     const val TIME = "scene_time"
     const val PLATE = "scene_plate"
     const val COLOR = "scene_color"
+    const val WEATHER = "scene_weather"
 
     const val DAY = 0
     const val DUSK = 1
@@ -248,6 +249,30 @@ object Scene {
 
     fun plate(context: Context) = Look.prefs(context).getString(PLATE, "").orEmpty()
 
+    /** 0 follows the forecast, 1 is off, the others keep one kind of weather. */
+    fun weatherChoice(context: Context) = Look.prefs(context).getInt(WEATHER, 0).coerceIn(0, 5)
+
+    /** The weather to draw, one of the kinds of [SceneSky]. */
+    fun sky(context: Context): Int {
+        val choice = weatherChoice(context)
+        if (choice > 0) return (choice - 1).let { if (it == 0) SceneSky.CLEAR else it }
+        if (!Weather.enabled(context)) return SceneSky.CLEAR
+        return try {
+            val store = context.getSharedPreferences("weather", Context.MODE_PRIVATE)
+            // An old forecast says nothing about the sky now.
+            if (System.currentTimeMillis() - store.getLong("time", 0L) > 3 * 3_600_000L) return SceneSky.CLEAR
+            when (JSONObject(store.getString("data", null)!!).getJSONObject("current").getInt("weather_code")) {
+                3 -> SceneSky.CLOUD
+                45, 48 -> SceneSky.FOG
+                in 71..77, 85, 86 -> SceneSky.SNOW
+                in 51..67, in 80..82, in 95..99 -> SceneSky.RAIN
+                else -> SceneSky.CLEAR
+            }
+        } catch (e: Exception) {
+            SceneSky.CLEAR
+        }
+    }
+
     /** 0 follows the sun; the others keep one picture. */
     fun timeChoice(context: Context) = Look.prefs(context).getInt(TIME, 0).coerceIn(0, 3)
 
@@ -276,7 +301,7 @@ object Scene {
     }
 
     fun signature(context: Context) =
-        "${chosen(context)} ${place(context).name} ${car(context).picture} ${paint(context).name} ${timeChoice(context)} ${plate(context)}"
+        "${chosen(context)} ${place(context).name} ${car(context).picture} ${paint(context).name} ${timeChoice(context)} ${plate(context)} ${weatherChoice(context)}"
 
     /**
      * Lays the bottom layout over the road: the column moves right, the speed gauge goes to the

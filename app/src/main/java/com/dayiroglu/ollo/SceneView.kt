@@ -45,6 +45,8 @@ class SceneView(context: Context) : View(context) {
     private var time = -1
     private var looked = 0L
     private var road: Bitmap? = null
+    private var weather = -1
+    private var sky = SceneSky(SceneSky.CLEAR, 0)
     private val car = Scene.car(context)
     private val body: Bitmap = painted()
 
@@ -90,10 +92,14 @@ class SceneView(context: Context) : View(context) {
         if (time >= 0 && now - looked < 60_000) return
         looked = now
         val next = Scene.time(context)
-        if (next == time) return
+        val kind = Scene.sky(context)
+        if (next == time && kind == weather) return
         time = next
-        road = BitmapFactory.decodeResource(resources, Scene.place(context).pictures[next])
-        onPicture(next)
+        weather = kind
+        sky = SceneSky(kind, next)
+        road = sky.bake(BitmapFactory.decodeResource(resources, Scene.place(context).pictures[next]))
+        // A rain sky is dark even by day, so the words on it need light ink.
+        onPicture(if (kind == SceneSky.RAIN && next == Scene.DAY) Scene.DUSK else next)
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -109,15 +115,20 @@ class SceneView(context: Context) : View(context) {
         canvas.scale(scale, scale)
         box.set(0f, 0f, 2400f, 1080f)
         road?.let { canvas.drawBitmap(it, null, box, paint) }
+        sky.clouds(canvas, now)
         lanes(canvas)
         signs(canvas)
+        sky.veil(canvas, now)
+        if (sky.wet) reflection(canvas)
         shadow(canvas)
         car(canvas, now)
+        sky.falling(canvas, now)
         canvas.restore()
 
-        if (pace > 0) postInvalidateDelayed(25)
-        else if (now < brakeUntil) postInvalidateDelayed(brakeUntil - now)
-        else postInvalidateDelayed(60_000)
+        var wait = sky.frame
+        if (pace > 0) wait = min(wait, 25L)
+        if (now < brakeUntil) wait = min(wait, brakeUntil - now)
+        postInvalidateDelayed(wait)
     }
 
     private fun lanes(canvas: Canvas) {
@@ -248,9 +259,7 @@ class SceneView(context: Context) : View(context) {
         val top = BOTTOM - high
         box.set(left, top, left + wide, BOTTOM)
         paint.color = -1
-        if (time != Scene.DAY) paint.colorFilter = ColorMatrixColorFilter(ColorMatrix().apply {
-            if (time == Scene.NIGHT) setScale(0.55f, 0.62f, 0.82f, 1f) else setScale(0.86f, 0.72f, 0.72f, 1f)
-        })
+        paint.colorFilter = sky.carFilter()
         canvas.drawBitmap(body, null, box, paint)
         paint.colorFilter = null
 
@@ -276,6 +285,18 @@ class SceneView(context: Context) : View(context) {
             paint.style = Paint.Style.FILL
         }
         plate(canvas, left, top, wide, high)
+    }
+
+    private fun reflection(canvas: Canvas) {
+        val high = WIDE * body.height / body.width
+        canvas.save()
+        canvas.clipRect(0f, BOTTOM - 6, 2400f, BOTTOM + 120)
+        canvas.scale(1f, -1f, CENTRE, BOTTOM - 6)
+        box.set(CENTRE - WIDE / 2, BOTTOM - high, CENTRE + WIDE / 2, BOTTOM)
+        paint.color = 0x40FFFFFF
+        canvas.drawBitmap(body, null, box, paint)
+        paint.color = -1
+        canvas.restore()
     }
 
     /** The plate leans a little towards the road: its top edge is the nearer, wider one. */

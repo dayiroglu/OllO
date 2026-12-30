@@ -93,6 +93,10 @@ object ThemePicker {
         row(R.id.scene_time, R.string.scene_time, activity.getString(times[Scene.timeChoice(activity)])) {
             choose(R.string.scene_time, Scene.TIME, times)
         }
+        val skies = listOf(R.string.auto, R.string.off, R.string.w_cloudy, R.string.w_rain, R.string.w_snow, R.string.w_fog)
+        row(R.id.scene_weather, R.string.scene_weather, activity.getString(skies[Scene.weatherChoice(activity)])) {
+            choose(R.string.scene_weather, Scene.WEATHER, skies)
+        }
         row(R.id.scene_plate, R.string.scene_plate, Scene.plate(activity).ifEmpty { "—" }) { askPlate(activity) }
     }
 

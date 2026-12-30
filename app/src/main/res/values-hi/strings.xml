@@ -522,4 +522,5 @@
     <string name="obd_p0172">ईंधन मिश्रण बहुत गाढ़ा</string>
     <string name="obd_p0300">अनियमित मिसफ़ायर</string>
     <string name="obd_p0420">कैटेलिटिक कन्वर्टर की क्षमता कम</string>
+    <string name="scene_weather">मौसम प्रभाव</string>
 </resources>
