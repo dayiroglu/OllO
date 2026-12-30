@@ -13,11 +13,14 @@ class SceneStage(context: Context) : FrameLayout(context) {
         val high = MeasureSpec.getSize(heightMeasureSpec)
         gauge?.let {
             val scale = maxOf(wide / 2400f, high / 1080f)
-            val side = (477 * scale).toInt()
+            // A squarer screen enlarges the picture, but the cards stay put: the gauge stops short of them.
+            val dp = resources.displayMetrics.density
+            val side = minOf((477 * scale).toInt(), (238 * dp).toInt())
+            val cards = (322 * dp).toInt()
             val place = it.layoutParams as LayoutParams
             place.width = side
             place.height = side
-            place.leftMargin = (392 * scale).toInt() - side / 2
+            place.leftMargin = minOf((392 * scale).toInt() - side / 2, cards - side)
             place.topMargin = ((high - 1080 * scale) * 0.6f + 292 * scale).toInt() - side / 2
         }
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
