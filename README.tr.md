@@ -6,7 +6,9 @@
 
 [**Son APK’yı indir**](https://github.com/dayiroglu/OllO/releases/latest) · Android 6.0+ · GPL-3.0
 
-![Sahne teması](docs/screenshots/scene-rain.jpg)
+[![OllO tanıtım videosunu izle](docs/video/poster.jpg)](docs/video/ollo.mp4)
+
+▶ Tanıtım videosunu izlemek için görsele dokunun
 
 ## Özellikler
 
@@ -20,7 +22,7 @@
 - **Hava durumu:** bulunduğunuz yer veya seçtiğiniz şehir
 - **Sesli komut:** soru sorma, arama, yol tarifi, müzik ve ses, gece modu, uygulama açma
 - **Direksiyon tuşları** atanabilir
-- **OBD (deneysel):** ELM327 adaptörle (Bluetooth veya Wi-Fi) motor devri, su sıcaklığı, akü voltajı ve arıza kodları; demo modu var. Gerçek adaptörle henüz denenmedi
+- **OBD (deneysel):** ELM327 adaptörle (Bluetooth veya Wi-Fi) motor devri, su sıcaklığı, akü voltajı ve arıza kodları; demo modu var
 - **Size göre ayar:** uygulama çubuğunun yeri ve düğmeleri, kartlar, renkler, açık ve koyu mod, yedekleme
 - **Uygulama içi güncelleme** (GitHub sürümlerinden)
 

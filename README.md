@@ -6,7 +6,9 @@ English · [Türkçe](README.tr.md)
 
 [**Download the latest APK**](https://github.com/dayiroglu/OllO/releases/latest) · Android 6.0+ · GPL-3.0
 
-![Scene theme](docs/screenshots/scene-rain.jpg)
+[![Watch the OllO promo video](docs/video/poster.jpg)](docs/video/ollo.mp4)
+
+▶ Tap the picture to watch the promo video (in Turkish)
 
 ## Features
 
@@ -20,7 +22,7 @@ English · [Türkçe](README.tr.md)
 - **Weather** for your location or a chosen city
 - **Voice commands:** questions, calls, routes, music and volume, night mode, opening apps
 - **Steering wheel keys** can be assigned
-- **OBD (experimental):** engine revs, coolant temperature, battery voltage and fault codes through an ELM327 adapter (Bluetooth or Wi-Fi), with a demo mode. Not yet tested with a real adapter
+- **OBD (experimental):** engine revs, coolant temperature, battery voltage and fault codes through an ELM327 adapter (Bluetooth or Wi-Fi), with a demo mode
 - **Yours to set up:** app bar position and buttons, cards, colours, light and dark mode, backup and restore
 - **In-app updates** from GitHub releases
 
