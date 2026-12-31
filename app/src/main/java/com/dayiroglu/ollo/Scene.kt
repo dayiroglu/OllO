@@ -362,6 +362,7 @@ object Scene {
             (child.layoutParams as LinearLayout.LayoutParams).marginStart = dp(ROOM)
         }
         gauge.onSpeed = { road.speed = it }
+        road.onCar = { ThemePicker.quick(activity) }
 
         // Words that lie straight on the picture take their colour from it, not from light and dark mode.
         val clock = activity.findViewById<TextView>(R.id.top_clock)

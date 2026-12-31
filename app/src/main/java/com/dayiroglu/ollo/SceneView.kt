@@ -31,6 +31,34 @@ class SceneView(context: Context) : View(context) {
             invalidate()
         }
 
+    /** Told when the car is touched. */
+    var onCar: () -> Unit = {}
+    private var onTheCar = false
+
+    /** Whether a point of the view lies on the car, with some room for a finger. */
+    private fun atCar(x: Float, y: Float): Boolean {
+        val scale = max(width / (2400f - Scene.SHIFT), height / 1080f)
+        val across = x / scale + Scene.SHIFT
+        val down = (y - (height - 1080 * scale) * 0.6f) / scale
+        val high = WIDE * body.height / body.width
+        return across in CENTRE - WIDE / 2 - 20..CENTRE + WIDE / 2 + 20 && down in BOTTOM - high - 20..BOTTOM + 30
+    }
+
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
+    override fun onTouchEvent(event: android.view.MotionEvent): Boolean {
+        when (event.actionMasked) {
+            android.view.MotionEvent.ACTION_DOWN -> onTheCar = atCar(event.x, event.y)
+            android.view.MotionEvent.ACTION_UP -> if (onTheCar && atCar(event.x, event.y)) performClick()
+        }
+        return onTheCar
+    }
+
+    override fun performClick(): Boolean {
+        super.performClick()
+        onCar()
+        return true
+    }
+
     /** Told when the picture changes with the time of day. */
     var onPicture: (Int) -> Unit = {}
 

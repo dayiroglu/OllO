@@ -35,6 +35,31 @@ object ThemePicker {
         options(activity, scene)
     }
 
+    /** The settings of the scene in a window of their own, opened from the car on the home screen. */
+    fun quick(activity: Activity) {
+        val window = Dialog(activity)
+        window.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        window.setContentView(R.layout.dialog_scene)
+        window.window?.setBackgroundDrawableResource(R.drawable.dialog)
+        var changed = false
+        fun fill() {
+            rows(activity, { window.findViewById(it) }) {
+                changed = true
+                fill()
+            }
+        }
+        fill()
+        window.findViewById<View>(R.id.ok).apply {
+            background = Accent.shape(activity, Accent.color(activity), 30f)
+            setOnClickListener { window.dismiss() }
+        }
+        // The road is built again only once, when the window closes.
+        window.setOnDismissListener { if (changed && !activity.isFinishing) activity.recreate() }
+        window.show()
+        val screen = activity.resources.displayMetrics
+        window.window?.setLayout(minOf(screen.widthPixels * 0.9f, 520 * screen.density).toInt(), -2)
+    }
+
     private fun status(activity: Activity, id: Int, selected: Boolean, other: Int) {
         activity.findViewById<TextView>(id).apply {
             setText(if (selected) R.string.theme_selected else other)
@@ -60,9 +85,13 @@ object ThemePicker {
         val wide = activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         activity.findViewById<View>(R.id.scene_options).visibility =
             if (shown) View.VISIBLE else if (wide) View.INVISIBLE else View.GONE
-        if (!shown) return
+        if (shown) rows(activity, { activity.findViewById(it) }) { show(activity) }
+    }
+
+    /** Fills the six rows found by [find]; [changed] is called after a choice. */
+    private fun rows(activity: Activity, find: (Int) -> TextView, changed: () -> Unit) {
         fun row(id: Int, label: Int, value: String, action: () -> Unit) {
-            activity.findViewById<TextView>(id).apply {
+            find(id).apply {
                 text = activity.getString(label) + "  ·  " + value
                 background = Accent.shape(activity, activity.getColor(R.color.card_fill), 14f, activity.getColor(R.color.line_card), 1f)
                 setOnClickListener { action() }
@@ -71,7 +100,7 @@ object ThemePicker {
         fun choose(label: Int, key: String, names: List<Int>) {
             ListDialog.show(activity, label, names.map { activity.getString(it) }) {
                 Look.prefs(activity).edit().putInt(key, it).apply()
-                show(activity)
+                changed()
             }
         }
         val times = listOf(R.string.time_auto, R.string.time_day, R.string.time_dusk, R.string.time_night)
@@ -84,7 +113,7 @@ object ThemePicker {
             val order = Scene.CARS.indices.sortedWith(compareBy({ kinds.indexOf(Scene.CARS[it].kind) }, { Scene.CARS[it].number }))
             ListDialog.show(activity, R.string.scene_car, order.map { Scene.CARS[it].name(activity) }) {
                 Look.prefs(activity).edit().putInt(Scene.CAR, order[it]).apply()
-                show(activity)
+                changed()
             }
         }
         row(R.id.scene_color, R.string.scene_color, activity.getString(Scene.paint(activity).name)) {
@@ -97,10 +126,10 @@ object ThemePicker {
         row(R.id.scene_weather, R.string.scene_weather, activity.getString(skies[Scene.weatherChoice(activity)])) {
             choose(R.string.scene_weather, Scene.WEATHER, skies)
         }
-        row(R.id.scene_plate, R.string.scene_plate, Scene.plate(activity).ifEmpty { "—" }) { askPlate(activity) }
+        row(R.id.scene_plate, R.string.scene_plate, Scene.plate(activity).ifEmpty { "—" }) { askPlate(activity, changed) }
     }
 
-    private fun askPlate(activity: Activity) {
+    private fun askPlate(activity: Activity, changed: () -> Unit) {
         val input = EditText(activity).apply {
             isSingleLine = true
             filters = arrayOf(InputFilter.LengthFilter(12), InputFilter.AllCaps())
@@ -112,7 +141,7 @@ object ThemePicker {
             .setView(input)
             .setPositiveButton(R.string.save) { _, _ ->
                 Look.prefs(activity).edit().putString(Scene.PLATE, input.text.toString().trim()).apply()
-                show(activity)
+                changed()
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
