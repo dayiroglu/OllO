@@ -111,7 +111,10 @@ map.on('style.load', function () {
 function loadStyle() {
   fetch('https://tiles.openfreemap.org/styles/bright')
     .then(function (r) { return r.json(); })
-    .then(function (style) { map.setStyle(paintStyle(style), {diff: false}); })
+    .then(function (style) {
+      map.setStyle(paintStyle(style), {diff: false});
+      if (options.intro) { options.intro = false; approach(); }
+    })
     .catch(function () { setTimeout(loadStyle, 5000); });
 }
 loadStyle();
@@ -131,11 +134,28 @@ function camera(extra) {
   for (var key in extra) view[key] = extra[key];
   map.easeTo(view);
 }
+// The approach: far out first, then down to the car. [rest] is the zoom to come back to.
+var rest = null, busy = 0, landing = [];
+window.wide = function () {
+  if (!position) return;
+  landing.forEach(clearTimeout);
+  if (rest === null) rest = map.getZoom() >= 12 ? map.getZoom() : 16;
+  busy = Date.now() + 3000;
+  map.jumpTo({center: position, zoom: rest - 6, pitch: 0, bearing: 0});
+};
+window.approach = function () {
+  if (!position) return;
+  wide();
+  follow = true;
+  // A short wait lets the wide view be drawn.
+  landing = [setTimeout(function () { camera({zoom: rest, duration: 1800}); }, 400),
+    setTimeout(function () { rest = null; busy = 0; }, 2300)];
+};
 window.move = function (lon, lat, bearing, speed) {
   position = [lon, lat];
   if (bearing !== null) heading = bearing;
   marker.setLngLat(position).setRotation(heading).addTo(map);
-  if (!follow) return;
+  if (!follow || Date.now() < busy) return;
   var fast = Math.min(speed / 100, 1), extra = {};
   if (options.zoom === 0 && speed > 50) extra.zoom = 16 - fast;
   else if (options.zoom === 1) extra.zoom = 17 - 2.5 * fast;

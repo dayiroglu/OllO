@@ -532,4 +532,5 @@
     <string name="motion_depth">Profundidad</string>
     <string name="motion_drum">Cilindro</string>
     <string name="map_reveal">Animación al abrir el mapa</string>
+    <string name="card_motion_hint">Cómo cambian las tarjetas</string>
 </resources>

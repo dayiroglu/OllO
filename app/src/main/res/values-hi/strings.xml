@@ -532,4 +532,5 @@
     <string name="motion_depth">गहराई</string>
     <string name="motion_drum">सिलेंडर</string>
     <string name="map_reveal">मानचित्र खुलने का एनिमेशन</string>
+    <string name="card_motion_hint">कॉकपिट कार्ड कैसे बदलते हैं</string>
 </resources>

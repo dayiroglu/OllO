@@ -17,7 +17,7 @@ import org.json.JSONObject
 
 /** OpenStreetMap drawn by assets/map.html; made when the page is first opened. */
 class MapPage(private val activity: Activity) {
-    private val frame = activity.findViewById<RevealFrame>(R.id.map_frame)
+    private val frame = activity.findViewById<FrameLayout>(R.id.map_frame)
     private var web: WebView? = null
     private var offline: OfflineMapView? = null
     /** The map file the page was made for. */
@@ -28,12 +28,19 @@ class MapPage(private val activity: Activity) {
 
     private fun animated() = prefs.getInt(REVEAL, 1) == 1
 
-    fun cover() {
-        if (animated()) frame.cover()
+    /** Takes the map far out while it is not yet looked at. */
+    fun wide() {
+        if (!animated()) return
+        web?.evaluateJavascript("window.wide&&wide()", null)
+        offline?.wide()
     }
 
-    fun reveal(delay: Long) {
-        if (animated()) frame.reveal(delay)
+    /** Comes from a wide view down to the car. */
+    fun approach() {
+        if (!animated()) return
+        // A page still loading ignores this; it was told in its options.
+        web?.evaluateJavascript("window.approach&&approach()", null)
+        offline?.approach()
     }
 
     /** Makes the map before it is asked for, so that its card opens with the map already there. */
@@ -120,7 +127,8 @@ class MapPage(private val activity: Activity) {
         .put("street", prefs.getInt(STREET, 1) == 1)
         .put("hidden", (hidden / activity.resources.displayMetrics.density).toDouble())
 
-    fun open() {
+    /** [asked] when the card is being opened, not made ahead. */
+    fun open(asked: Boolean = false) {
         wanted = true
         if (broken) destroy()
         if (shown() != null) return
@@ -156,7 +164,7 @@ class MapPage(private val activity: Activity) {
         val html = activity.assets.open("map.html").bufferedReader().use { it.readText() }
             .replace("/*WORDS*/null", words.toString())
             .replace("/*START*/null", first)
-            .replace("/*OPTIONS*/null", options().toString())
+            .replace("/*OPTIONS*/null", options().put("intro", asked && animated()).toString())
         view.loadDataWithBaseURL("https://ollo.invalid/", html, "text/html", "utf-8", null)
     }
 

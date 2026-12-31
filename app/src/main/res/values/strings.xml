@@ -533,4 +533,5 @@
     <string name="motion_depth">Depth</string>
     <string name="motion_drum">Cylinder</string>
     <string name="map_reveal">Map opening animation</string>
+    <string name="card_motion_hint">How cockpit cards change</string>
 </resources>

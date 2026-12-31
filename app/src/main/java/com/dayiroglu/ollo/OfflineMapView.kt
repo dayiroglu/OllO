@@ -29,6 +29,31 @@ class OfflineMapView(private val activity: Activity, private val source: String,
     private val car: Marker
     private var touched = 0L
     private var anchor = 0.5f
+    /** The zoom to come back to while the map approaches, else null. */
+    private var rest: Int? = null
+    private val landing = ArrayList<Runnable>()
+
+    fun wide() {
+        landing.forEach { view.removeCallbacks(it) }
+        landing.clear()
+        val to = rest ?: view.model.mapViewPosition.zoomLevel.toInt()
+        rest = to
+        view.setZoomLevel((to - STEPS).coerceAtLeast(2).toByte())
+    }
+
+    /** Comes down level by level, each one eased by the map itself. */
+    fun approach() {
+        wide()
+        val to = rest ?: return
+        for (i in 1..STEPS) {
+            val step = Runnable {
+                view.model.mapViewPosition.setZoomLevel((to - STEPS + i).coerceAtLeast(2).toByte(), true)
+                if (i == STEPS) rest = null
+            }
+            landing.add(step)
+            view.postDelayed(step, 300L + i * 280L)
+        }
+    }
 
     init {
         if (prefs.getInt(MapPage.LOW, 0) == 1) anchor = 0.7f
@@ -120,7 +145,7 @@ class OfflineMapView(private val activity: Activity, private val source: String,
                 else -> 15
             }
             val zoom = prefs.getInt(MapPage.ZOOM, 0)
-            if (zoom == 1 || (zoom == 0 && speed > 10)) view.setZoomLevel(auto.toByte())
+            if (rest == null && (zoom == 1 || (zoom == 0 && speed > 10))) view.setZoomLevel(auto.toByte())
             val turn = prefs.getInt(MapPage.HEADING, 1) == 1
             if (!turn) {
                 view.rotate(Rotation(0f, view.width * 0.5f, view.height * anchor))
@@ -132,7 +157,12 @@ class OfflineMapView(private val activity: Activity, private val source: String,
     }
 
     fun destroy() {
+        landing.forEach { view.removeCallbacks(it) }
         view.destroyAll()
         map.close()
+    }
+
+    private companion object {
+        const val STEPS = 5
     }
 }

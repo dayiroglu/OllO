@@ -103,7 +103,7 @@ class MainActivity : Activity() {
         pager.enabled = cards
         // The ways of changing cards belong to the Colorful and Scene themes.
         pager.motion = if (Theme3D.on) Look.motion(this) else 0
-        pager.onPeek = { if (it == MAP) map.cover() }
+        pager.onPeek = { if (it == MAP) map.wide() }
         dots.count = cards.count { it }
         music = MusicPage(this) {
             Accent.paint(this)
@@ -134,8 +134,8 @@ class MainActivity : Activity() {
                 PHONE -> phone.load()
                 BROWSER -> browser.open()
                 MAP -> {
-                    map.open()
-                    map.reveal(if (pager.motion != 0) 250L else 80L)
+                    map.open(asked = true)
+                    map.approach()
                 }
             }
         }

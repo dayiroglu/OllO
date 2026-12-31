@@ -132,6 +132,13 @@ class SettingsActivity : Activity() {
         rows.value(R.string.card_settings, R.string.card_settings_hint, "${on.count { it }}/${on.size}") {
             CardDialog.show(this) { refresh() }
         }
+        // Classic changes its cards plainly.
+        if (Theme3D.chosen(this) || Scene.chosen(this)) {
+            rows.choice(R.string.card_motion, R.string.card_motion_hint, Look.MOTIONS, Look.motion(this)) {
+                Look.setMotion(this, it)
+                refresh()
+            }
+        }
         rows.toggle(R.string.welcome, R.string.welcome_hint, Welcome.enabled(this)) {
             prefs.edit().putBoolean(Welcome.KEY, it).apply()
         }
