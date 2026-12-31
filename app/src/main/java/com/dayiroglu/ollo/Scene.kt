@@ -3,7 +3,6 @@ package com.dayiroglu.ollo
 import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
-import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -330,31 +329,21 @@ object Scene {
         "${chosen(context)} ${place(context).name} ${car(context).picture} ${paint(context).name} ${timeChoice(context)} ${plate(context)} ${weatherChoice(context)}"
 
     /**
-     * Lays the bottom layout over the road: the column moves right, the speed gauge goes to the
-     * sky above the car and the compass takes its place in the cockpit.
+     * Lays the bottom layout over the road: the column moves right and the range card takes
+     * the sky above the car.
      */
     fun install(activity: Activity) {
         fun dp(value: Float) = (value * activity.resources.displayMetrics.density).toInt()
         val column = activity.findViewById<View>(R.id.cluster).parent as LinearLayout
         val screen = column.parent as ViewGroup
         val gauge = activity.findViewById<SpeedGaugeView>(R.id.gauge)
-        val home = gauge.parent as ViewGroup
-        val slot = home.indexOfChild(gauge)
-        val size = gauge.layoutParams
-        home.removeView(gauge)
-        home.addView(AnalogClockView(activity, null).apply {
-            id = R.id.compass_left
-            tag = "left"
-            alwaysCompass = true
-        }, slot, size)
-
         val road = SceneView(activity)
         val whole = SceneStage(activity)
         screen.removeView(column)
         whole.addView(road, FrameLayout.LayoutParams(-1, -1))
         whole.addView(column, FrameLayout.LayoutParams(-1, -1))
-        whole.addView(gauge, FrameLayout.LayoutParams(dp(238f), dp(238f), Gravity.TOP or Gravity.START))
-        whole.gauge = gauge
+        whole.cards = activity.findViewById<View>(R.id.card_maintenance).parent.parent as View
+        RangeCard.install(activity, whole)
         screen.addView(whole)
         column.background = null
         for (i in 0 until column.childCount) {
@@ -368,7 +357,6 @@ object Scene {
         val clock = activity.findViewById<TextView>(R.id.top_clock)
         val date = activity.findViewById<TextView>(R.id.top_date)
         fun inks(day: Boolean) {
-            gauge.daylight = day
             val halo = if (day) 0xC0FFFFFF.toInt() else 0xC0000000.toInt()
             clock.setTextColor(if (day) 0xFF15181F.toInt() else -1)
             screen.rootView.findViewWithTag<android.widget.ImageButton>(ThemeSwitch.TAG)?.imageTintList =

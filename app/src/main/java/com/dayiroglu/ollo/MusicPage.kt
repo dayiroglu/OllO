@@ -369,8 +369,22 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         // What the home buttons control: the radio's song or station, else the music.
         val radio = RadioPlayer.on || RadioPlayer.last
         val now = if (radio) RadioPlayer.title ?: RadioPlayer.station?.name else song
-        homeSong.text = now.orEmpty()
-        homeSong.visibility = if (now.isNullOrEmpty()) View.INVISIBLE else View.VISIBLE
+        val card = activity.findViewById<View>(R.id.home_artist) != null
+        // The card shows the song and its artist on their own lines.
+        homeSong.text = if (card && !radio) title.text else now.orEmpty()
+        homeSong.visibility = if (homeSong.text.isNullOrEmpty()) View.INVISIBLE else View.VISIBLE
+        if (card) {
+            val station = RadioPlayer.station?.name
+            val timed = !radio && progress.visibility == View.VISIBLE
+            HomeMiddle.song(
+                activity,
+                if (radio) station?.takeIf { it != now }.orEmpty() else artist.text,
+                if (radio) null else dial.art,
+                if (timed) seek.progress / seek.max.toFloat() else null,
+                if (timed) clock(duration * seek.progress / seek.max) else "",
+                if (timed) clock(duration) else ""
+            )
+        }
         dial.playing = music
         disc.playing = music
     }

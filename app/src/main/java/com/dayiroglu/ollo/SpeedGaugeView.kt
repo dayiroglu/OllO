@@ -3,11 +3,16 @@ package com.dayiroglu.ollo
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.LinearGradient
+import android.graphics.Path
+import android.graphics.Shader
 import android.graphics.Paint
 import android.util.AttributeSet
 import android.view.View
 import java.util.Locale
 import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.sin
 import kotlin.math.roundToInt
 
 class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
@@ -31,16 +36,6 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
             invalidate()
         }
 
-    /** Whether the scene behind the half circle is a day picture: its ink is dark then, white otherwise. */
-    var daylight = false
-        set(value) {
-            field = value
-            invalidate()
-        }
-
-    private val sceneInk get() = if (daylight) 0xFF15181F.toInt() else 0xFFFFFFFF.toInt()
-    private val sceneMuted get() = if (daylight) 0xFF454B5A.toInt() else 0xD9FFFFFF.toInt()
-
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
 
     /** The part of the ring that is filled; it glides towards the speed. */
@@ -53,12 +48,17 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
     init {
         setOnClickListener { if (Theme3D.on) showTrip(!trip) }
         // Holding the trip page starts the trip from zero.
+        // Holding the dial itself changes between the two faces.
         setOnLongClickListener {
+            if (!Theme3D.on) return@setOnLongClickListener false
             if (trip) {
                 resetTrip()
                 showTrip(true)
+            } else {
+                Look.prefs(context).edit().putBoolean(NEON, !neon()).apply()
+                invalidate()
             }
-            trip
+            true
         }
     }
 
@@ -71,6 +71,8 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
             .putLong("trip_from_millis", store.getLong("millis", 0L))
             .apply()
     }
+
+    private fun neon() = Look.prefs(context).getBoolean(NEON, false)
 
     private fun showTrip(value: Boolean) {
         trip = value
@@ -182,103 +184,128 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         paint.isFakeBoldText = false
     }
 
-    /** The half circle of the scene theme: nothing inside, so the sky shows through. */
-    private fun drawArch(canvas: Canvas, lit: Int) {
-        val accent = Accent.color(context)
-        val light = daylight
-        val cool = if (light) 0xFF2F9BDB.toInt() else 0xFF56BEF5.toInt()
-        val ink = sceneInk and 0x00FFFFFF
-        fun ring(radius: Float, width: Float, color: Int) {
-            paint.style = Paint.Style.STROKE
-            paint.strokeCap = Paint.Cap.BUTT
-            paint.strokeWidth = width
-            paint.color = color
-            canvas.drawArc(145f - radius, 145f - radius, 145f + radius, 145f + radius, 180f, 180f, false, paint)
-        }
-        ring(135f, 1.8f, ink or 0x80000000.toInt())
-        ring(84f, 1.2f, ink or 0x50000000)
-        val step = 180f / BARS
-        for (i in 0 until BARS) {
-            val color = if (warning) LOW_RED else Theme3D.mix(cool, accent, i / (BARS - 1f))
-            paint.style = Paint.Style.STROKE
-            paint.strokeWidth = 22f
-            paint.color = if (i < lit) color else (color and 0x00FFFFFF) or 0x55000000
-            canvas.drawArc(27f, 27f, 263f, 263f, 180f + i * step + 0.6f, step - 1.2f, false, paint)
-        }
-        paint.color = ink or 0xC0000000.toInt()
-        paint.strokeWidth = 1.8f
-        for (i in 0..11) {
-            canvas.save()
-            canvas.rotate(180f + i * 180f / 11, 145f, 145f)
-            canvas.drawLine(248f, 145f, 274f, 145f, paint)
-            canvas.restore()
-        }
+    /** Kilometres since the trip was last zeroed. */
+    private fun tripKm(): Float {
+        Tracker.rollOver(context)
+        val store = Tracker.store(context)
+        return (store.getFloat("meters", 0f) - store.getFloat("trip_from_meters", 0f)) / 1000
     }
 
-    /** Words without a face behind them need a soft shadow to stay readable on the sky. */
-    private fun word(canvas: Canvas, value: String, x: Float, y: Float, size: Float, color: Int) {
-        paint.style = Paint.Style.FILL
-        paint.color = color
-        paint.textSize = size
-        paint.isFakeBoldText = true
-        paint.setShadowLayer(5f, 0f, 1f, if (daylight) 0xC0FFFFFF.toInt() else 0xC0000000.toInt())
-        canvas.drawText(value, x, y, paint)
-        paint.clearShadowLayer()
-        paint.isFakeBoldText = false
-    }
-
-    private fun drawScene(canvas: Canvas) {
+    /** The second face: a neon ring numbered up to 240, a needle and the drive letters. */
+    private fun drawNeon(canvas: Canvas) {
         val accent = Accent.color(context)
-        val light = daylight
-        val top = if (Units.mph(context)) 140f else 220f
+        val light = Look.isLight(context)
+        val cool = if (light) 0xFF2F7FDB.toInt() else 0xFF56BEF5.toInt()
+        val ink = context.getColor(R.color.text)
+        val top = if (Units.mph(context)) 160f else 240f
         val target = ((speed ?: 0) / top).coerceIn(0f, 1f)
         filled += (target - filled) * 0.15f
         if (abs(target - filled) < 0.002f) filled = target else postInvalidateOnAnimation()
-        drawArch(canvas, (filled * BARS).roundToInt())
+        val hot = if (warning) LOW_RED else accent
 
-        val text = if (warning) LOW_RED else sceneInk
+        paint.style = Paint.Style.FILL
+        paint.shader = null
+        paint.color = if (light) 0xE6F4F6FA.toInt() else 0xE60B101C.toInt()
+        canvas.drawCircle(145f, 145f, 143f, paint)
+
+        fun ring(radius: Float, width: Float, color: Int, start: Float = 0f, sweep: Float = 360f) {
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = width
+            paint.color = color
+            canvas.drawArc(145f - radius, 145f - radius, 145f + radius, 145f + radius, start, sweep, false, paint)
+        }
+        paint.strokeCap = Paint.Cap.ROUND
+        paint.shader = LinearGradient(0f, 145f, 290f, 145f, accent, cool, Shader.TileMode.CLAMP)
+        ring(142f, 2.4f, -1)
+        paint.shader = null
+        ring(133f, 1f, (ink and 0x00FFFFFF) or 0x40000000)
+        // The glow that runs along the left side.
+        ring(137f, 9f, (accent and 0x00FFFFFF) or 0x30000000, 135f, 105f)
+        ring(137f, 3.4f, accent, 135f, 105f)
+
+        paint.strokeCap = Paint.Cap.BUTT
+        for (i in 0..80) {
+            val major = i % 10 == 0
+            val angle = Math.toRadians(135.0 + i * 270.0 / 80)
+            val x = cos(angle).toFloat()
+            val y = sin(angle).toFloat()
+            val from = if (major) 118f else 125f
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = if (major) 2.8f else 1.1f
+            paint.color = if (major) ink else (ink and 0x00FFFFFF) or 0x80000000.toInt()
+            canvas.drawLine(145f + x * from, 145f + y * from, 145f + x * 132f, 145f + y * 132f, paint)
+        }
+        paint.style = Paint.Style.FILL
+        paint.color = ink
+        paint.textSize = 17f
+        paint.isFakeBoldText = true
+        for (i in 0..8) {
+            val angle = Math.toRadians(135.0 + i * 270.0 / 8)
+            canvas.drawText(
+                (i * top.toInt() / 8).toString(),
+                145f + cos(angle).toFloat() * 100f, 151f + sin(angle).toFloat() * 100f, paint
+            )
+        }
+
+        // The inner ring and the needle that starts from it.
+        ring(75f, 9f, (hot and 0x00FFFFFF) or 0x38000000)
+        ring(75f, 3f, hot)
+        paint.strokeCap = Paint.Cap.ROUND
+        val needle = Math.toRadians(135.0 + filled * 270.0)
+        val x = cos(needle).toFloat()
+        val y = sin(needle).toFloat()
+        paint.strokeWidth = 5f
+        paint.color = hot
+        canvas.drawLine(145f + x * 77f, 145f + y * 77f, 145f + x * 128f, 145f + y * 128f, paint)
+
+        paint.style = Paint.Style.FILL
+        paint.color = if (warning) LOW_RED else ink
         paint.textSkewX = -0.18f
-        word(canvas, speed?.toString() ?: "--", 145f, 141f, 76f, text)
+        paint.textSize = 68f
+        canvas.drawText(speed?.toString() ?: "--", 145f, 153f, paint)
         paint.textSkewX = 0f
-        word(canvas, if (Units.mph(context)) "mph" else "km/h", 145f, 173f, 23f, text)
+        paint.textSize = 20f
+        canvas.drawText(if (Units.mph(context)) "mph" else "km/h", 145f, 181f, paint)
 
-        // N while standing, D while moving; outlines only.
+        // The tab at the foot of the dial: drive letters and the trip.
+        val tab = Path().apply {
+            moveTo(58f, 254f)
+            cubicTo(76f, 240f, 76f, 224f, 98f, 224f)
+            lineTo(192f, 224f)
+            cubicTo(214f, 224f, 214f, 240f, 232f, 254f)
+            cubicTo(182f, 294f, 108f, 294f, 58f, 254f)
+            close()
+        }
+        paint.color = if (light) 0xFFE4E8F0.toInt() else 0xFF1B2233.toInt()
+        canvas.drawPath(tab, paint)
         val moving = (speed ?: 0) > 0
-        val off = if (light) 0xFF6E7585.toInt() else 0x99FFFFFF.toInt()
-        paint.style = Paint.Style.STROKE
-        paint.strokeWidth = 1.4f
-        paint.color = if (light) 0x59000000 else 0x66FFFFFF
-        canvas.drawRoundRect(104f, 184f, 186f, 217f, 16.5f, 16.5f, paint)
-        canvas.drawCircle(if (moving) 166f else 124f, 200.5f, 13f, paint)
-        word(canvas, "N", 124f, 207f, 18f, if (moving) off else accent)
-        word(canvas, "D", 166f, 207f, 18f, if (moving) accent else off)
-    }
-
-    private fun drawSceneTrip(canvas: Canvas) {
-        drawArch(canvas, 0)
-        Tracker.rollOver(context)
-        val store = Tracker.store(context)
-        val km = (store.getFloat("meters", 0f) - store.getFloat("trip_from_meters", 0f)) / 1000
-        val millis = store.getLong("millis", 0L) - store.getLong("trip_from_millis", 0L)
-        val minutes = millis / 60_000
-        val average = if (millis > 0) Units.trip(context, km * 3_600_000f / millis).roundToInt() else 0
-        val locale = Locale.getDefault()
-        val text = sceneInk
-        val muted = sceneMuted
-        word(canvas, "TRIP", 145f, 88f, 17f, muted)
-        word(canvas, String.format(locale, "%.1f", Units.trip(context, km)), 145f, 131f, 46f, text)
-        word(canvas, Units.distance(context), 145f, 154f, 18f, Accent.color(context))
-        val pace = "$average ${if (Units.mph(context)) "mph" else "km/h"}"
-        word(canvas, String.format(locale, "%d:%02d", minutes / 60, minutes % 60) + "  ·  " + pace, 145f, 182f, 18f, text)
-        val odometer = Car.odometer(context)?.let { String.format(locale, "%,d", it) } ?: "--"
-        word(canvas, "ODO  $odometer ${Units.care(context)}", 145f, 208f, 14f, muted)
+        val letters = listOf("P", "R", "N", "D", "S")
+        val chosen = if (moving) 3 else 2
+        paint.textSize = 17f
+        for ((i, letter) in letters.withIndex()) {
+            val at = 97f + i * 24f
+            if (i == chosen) {
+                paint.style = Paint.Style.STROKE
+                paint.strokeWidth = 1.8f
+                paint.color = accent
+                canvas.drawRoundRect(at - 11f, 228f, at + 11f, 251f, 5f, 5f, paint)
+                paint.style = Paint.Style.FILL
+            }
+            paint.color = if (i == chosen) accent else context.getColor(R.color.muted)
+            canvas.drawText(letter, at, 246f, paint)
+        }
+        paint.isFakeBoldText = false
+        paint.color = context.getColor(R.color.muted)
+        paint.textSize = 16f
+        canvas.drawText(
+            "\u21BA ${Units.trip(context, tripKm()).roundToInt()} ${Units.distance(context)}", 145f, 270f, paint
+        )
     }
 
     override fun onDraw(canvas: Canvas) {
         // Drawn on a 290 x 290 grid.
         canvas.scale(width / 290f, height / 290f)
-        if (Scene.on) return if (trip) drawSceneTrip(canvas) else drawScene(canvas)
-        if (Theme3D.on) return if (trip) drawTrip(canvas) else drawThree(canvas)
+        if (Theme3D.on) return if (trip) drawTrip(canvas) else if (neon()) drawNeon(canvas) else drawThree(canvas)
         paint.style = Paint.Style.STROKE
         paint.strokeCap = Paint.Cap.ROUND
         paint.color = context.getColor(R.color.track)
@@ -314,6 +341,6 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
     }
 
     private companion object {
-        const val BARS = 36
+        const val NEON = "gauge_neon"
     }
 }

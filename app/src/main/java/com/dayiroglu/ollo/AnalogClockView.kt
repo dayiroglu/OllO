@@ -25,25 +25,17 @@ class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, at
     /** The radius of the 3D dial on the 302 grid. */
     private val R3 = 150f
 
-    /** A tap turns the 3D clock into a compass until it is tapped again. */
-    private var compass = false
-
-    /** The compass of the scene theme, which never turns into a clock. */
-    var alwaysCompass = false
-        set(value) {
-            field = value
-            compass = value
-            invalidate()
-        }
+    /** In the 3D themes the dial is a compass; a tap swaps it with the clock and back. */
+    private var compass = Look.prefs(context).getBoolean(COMPASS, true)
 
     /** Where the car is heading, in degrees from north; known only after it has moved. */
     private var heading: Float? = null
 
     init {
         setOnClickListener {
-            // With a compass of its own beside it, the scene theme keeps the clock a clock.
-            if (Theme3D.on && !Scene.on) {
+            if (Theme3D.on) {
                 compass = !compass
+                Look.prefs(context).edit().putBoolean(COMPASS, compass).apply()
                 invalidate()
             }
         }
@@ -269,5 +261,9 @@ class AnalogClockView(context: Context, attrs: AttributeSet?) : View(context, at
         // A negative tail (tick marks) starts the line out near the rim.
         canvas.drawLine(151f, 151f + tail, 151f, 151f - length, paint)
         canvas.restore()
+    }
+
+    private companion object {
+        const val COMPASS = "home_compass"
     }
 }

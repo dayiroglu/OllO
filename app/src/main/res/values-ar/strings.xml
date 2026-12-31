@@ -533,4 +533,5 @@
     <string name="motion_drum">أسطوانة</string>
     <string name="map_reveal">حركة فتح الخريطة</string>
     <string name="card_motion_hint">طريقة تبديل البطاقات</string>
+    <string name="range_card_use">الاستهلاك</string>
 </resources>

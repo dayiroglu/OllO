@@ -154,9 +154,7 @@ class MainActivity : Activity() {
         }
         trip = TripComputer(this, findViewById(R.id.gauge), findViewById(R.id.trip))
         val clock = findViewById<AnalogClockView?>(R.id.clock)
-        val compass = findViewById<AnalogClockView?>(R.id.compass_left)
         trip.onFix = {
-            compass?.fix(it)
             map.move(it)
             clock?.fix(it)
         }
@@ -247,6 +245,7 @@ class MainActivity : Activity() {
 
     /** The greeting and the car above the date of the home page. */
     private fun showNames() {
+        if (HomeMiddle.greet(this)) return
         val column = findViewById<View>(R.id.sunrise).parent.parent as LinearLayout
         fun add(index: Int, value: String, size: Float, color: Int) = column.addView(TextView(this).apply {
             text = value

@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <item name="compass_left" type="id" />
+    <item name="home_greeting" type="id" />
+    <item name="home_art" type="id" />
+    <item name="home_artist" type="id" />
+    <item name="home_bar" type="id" />
+    <item name="range_card" type="id" />
 </resources>

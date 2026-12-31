@@ -18,15 +18,18 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 /** Consumption between full fills, and the level and range that follow from it. */
-class FuelPage(private val activity: Activity) {
+class FuelPage(private val activity: Activity, buttons: Boolean = true) {
     private val store = activity.getSharedPreferences("fuel", Context.MODE_PRIVATE)
 
     /** True while this is the cockpit page on screen; a low tank then turns the cockpit red. */
     var active = false
 
     init {
-        activity.findViewById<View>(R.id.add_fill).setOnClickListener { askFill() }
-        activity.findViewById<View>(R.id.tank_edit).setOnClickListener { askTank() }
+        // A second reader, such as the range card, leaves the buttons to the page itself.
+        if (buttons) {
+            activity.findViewById<View>(R.id.add_fill).setOnClickListener { askFill() }
+            activity.findViewById<View>(R.id.tank_edit).setOnClickListener { askTank() }
+        }
     }
 
     private fun tank() = store.getFloat("tank", 0f).takeIf { it > 0 } ?: 55f
@@ -50,7 +53,14 @@ class FuelPage(private val activity: Activity) {
         return if (consumption > 0) (left * 100 / consumption).roundToInt() else null
     }
 
+    /** Litres per 100 km between the last two full fills, or null. */
+    fun consumption(): Float? = store.getFloat("consumption", 0f).takeIf { it > 0 }
+
+    /** The share of the tank that is full, or null. */
+    fun level(): Float? = left()?.let { (it / tank()).coerceIn(0f, 1f) }
+
     fun show() {
+        activity.findViewById<View>(R.id.range_card)?.invalidate()
         val filled = store.getFloat("after", -1f) >= 0
         val consumption = store.getFloat("consumption", 0f)
         val tank = tank()

@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.res.ColorStateList
 import android.content.res.Configuration
-import android.view.Gravity
 import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.View
@@ -105,7 +104,7 @@ object Theme3D {
             ?.setBackgroundColor(activity.getColor(R.color.three_background))
         view(R.id.dock)?.background = frame(activity, 33f)
         for (id in intArrayOf(R.id.btn_nav, R.id.btn_theme)) view(id)?.background = frame(activity, 999f)
-        for (id in intArrayOf(R.id.card_maintenance, R.id.card_weather)) view(id)?.background = frame(activity, 28f)
+        for (id in intArrayOf(R.id.card_maintenance, R.id.card_weather)) view(id)?.background = frame(activity, if (Scene.on) 46f else 28f)
         for (id in intArrayOf(R.id.btn_wifi, R.id.btn_bluetooth, R.id.btn_voice, R.id.btn_settings)) {
             view(id)?.background = key(activity, 999f, 0x14FFFFFF)
         }
@@ -116,66 +115,12 @@ object Theme3D {
             }
         }
         view(R.id.home_play)?.background = box(activity, 999f, accent)
+        HomeMiddle.paint(activity)
         dock(activity)
     }
 
-    /**
-     * The date, the song and the track buttons are see-through pills of one length. The column is
-     * narrow enough not to be shrunk much, and the buttons are sized to fit inside it.
-     */
-    fun shape(activity: Activity) {
-        fun size(value: Float) = dp(activity, value).toInt()
-        for ((id, width, height) in listOf(
-            Triple(R.id.home_prev, 78f, 44f), Triple(R.id.home_next, 78f, 44f), Triple(R.id.home_play, 102f, 53f)
-        )) {
-            val button = activity.findViewById<View>(id) ?: continue
-            button.layoutParams = (button.layoutParams as LinearLayout.LayoutParams).also {
-                it.width = size(width)
-                it.height = size(height)
-                if (id == R.id.home_play) {
-                    it.marginStart = size(12f)
-                    it.marginEnd = size(12f)
-                }
-            }
-        }
-        val row = activity.findViewById<View>(R.id.home_play)?.parent as? LinearLayout ?: return
-        val column = row.parent as? ViewGroup ?: return
-        column.layoutParams = column.layoutParams.also { it.width = size(342f) }
-
-        // Boxes of one width; the same gap between them.
-        fun place(view: View?, height: Int, gap: Float) {
-            view ?: return
-            view.layoutParams = (view.layoutParams as LinearLayout.LayoutParams).also {
-                it.width = ViewGroup.LayoutParams.MATCH_PARENT
-                it.height = height
-                it.topMargin = size(gap)
-            }
-        }
-        (column.getChildAt(0) as? TextView)?.let {
-            it.maxLines = 1
-            it.textSize = 20f
-            it.gravity = Gravity.CENTER
-            it.background = box(activity, 26f)
-            it.setPadding(size(8f), 0, size(8f), 0)
-            // The car's name above the date already brings some room of its own.
-            place(it, size(44f), 10f)
-        }
-        (activity.findViewById<View>(R.id.sunrise)?.parent as? View)?.let {
-            it.layoutParams = (it.layoutParams as LinearLayout.LayoutParams).also { at -> at.topMargin = size(14f) }
-        }
-        activity.findViewById<TextView>(R.id.home_song)?.let {
-            it.background = box(activity, 26f)
-            it.setPadding(size(18f), 0, size(18f), 0)
-            place(it, size(46f), 18f)
-        }
-        row.gravity = Gravity.CENTER
-        row.background = box(activity, 31f)
-        row.setPadding(0, 0, 0, 0)
-        place(row, size(74f), 20f)
-
-        // A larger sign on the play and pause button.
-        activity.findViewById<View>(R.id.home_play)?.setPadding(size(12f), size(12f), size(12f), size(12f))
-    }
+    /** The middle of the home page: greeting, song and track buttons. */
+    fun shape(activity: Activity) = HomeMiddle.install(activity)
 
     /** Coloured icons on raised keys; the key of the page on screen is framed. */
     private fun dock(activity: Activity) {
