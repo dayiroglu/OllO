@@ -18,8 +18,15 @@ class SceneStage(context: Context) : FrameLayout(context) {
             val dp = resources.displayMetrics.density
             val car = ((RIGHT - Scene.SHIFT) * scale).toInt()
             val column = it.parent as View
-            (it.layoutParams as ViewGroup.MarginLayoutParams).marginStart =
-                maxOf(((Scene.ROOM + 8) * dp).toInt(), car + (10 * dp).toInt() - column.paddingLeft)
+            val start = maxOf(((Scene.ROOM + 8) * dp).toInt(), car + (10 * dp).toInt() - column.paddingLeft)
+            val params = it.layoutParams as ViewGroup.MarginLayoutParams
+            if (params.marginStart != start || params.leftMargin != start) {
+                params.marginStart = start
+                // A new start margin only counts once it is turned into left and right again.
+                params.resolveLayoutDirection(it.layoutDirection)
+                it.forceLayout()
+                column.forceLayout()
+            }
         }
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
     }
