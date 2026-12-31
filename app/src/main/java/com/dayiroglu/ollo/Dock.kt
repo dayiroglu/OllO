@@ -23,6 +23,7 @@ import android.widget.Toast
 object Dock {
     const val MIN = 4
     const val MAX = 10
+    private const val SIDE = "side_button"
 
     /** Something OllO can do; [page] is the cockpit page it shows, or -1. */
     class Function(val id: String, val label: Int, val icon: Int, val page: Int = -1)
@@ -88,10 +89,16 @@ object Dock {
     fun isApp(context: Context, slot: Int) = app(context, slot) != null
 
     fun signature(context: Context) =
-        (0 until count(context)).joinToString { action(context, it) + name(context, it) }
+        (0 until count(context)).joinToString { action(context, it) + name(context, it) } + sideAction(context)
 
     private fun glyph(context: Context, icon: Int): Drawable =
         context.getDrawable(icon)!!.mutate().apply { setTint(context.getColor(R.color.text)) }
+
+    /** The icon of a function in a list: coloured, as on the dock, in the Colorful and Scene themes. */
+    private fun listed(context: Context, function: Function): Drawable {
+        val colored = if (Theme3D.on) Theme3D.icon(function.id) else 0
+        return if (colored != 0) context.getDrawable(colored)!! else glyph(context, function.icon)
+    }
 
     /** Fills the bar of the home screen. */
     fun build(activity: Activity, bar: LinearLayout, open: (Function) -> Unit, changed: () -> Unit) {
@@ -191,7 +198,13 @@ object Dock {
         )
         ListDialog.show(activity, title(activity, slot), items, null) {
             when (it) {
-                0 -> chooseApp(activity, slot, changed)
+                0 -> chooseApp(
+                    activity, activity.getString(R.string.dock_opens, slot + 1),
+                    activity.getString(R.string.dock_function_of, slot + 1)
+                ) { action ->
+                    assign(activity, slot, action)
+                    changed()
+                }
                 1 -> rename(activity, slot, changed)
                 else -> {
                     prefs(activity).edit().remove("dock_$slot").remove("dock_name_$slot").apply()
@@ -204,7 +217,7 @@ object Dock {
     private fun assign(context: Context, slot: Int, action: String) =
         prefs(context).edit().putString("dock_$slot", action).remove("dock_name_$slot").apply()
 
-    private fun chooseApp(activity: Activity, slot: Int, changed: () -> Unit) {
+    private fun chooseApp(activity: Activity, title: String, functionTitle: String, assign: (String) -> Unit) {
         val manager = activity.packageManager
         val apps = manager
             .queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
@@ -213,22 +226,73 @@ object Dock {
             .map { Triple(it.activityInfo.packageName, it.loadLabel(manager).toString(), it) }
             .sortedBy { it.second.lowercase() }
         val names = listOf("★  " + activity.getString(R.string.dock_functions)) + apps.map { it.second }
-        val icons = listOf(glyph(activity, R.drawable.ic_apps)) + apps.map { it.third.loadIcon(manager) }
-        ListDialog.show(activity, activity.getString(R.string.dock_opens, slot + 1), names, icons) {
-            if (it == 0) chooseFunction(activity, slot, changed) else {
-                assign(activity, slot, "app:" + apps[it - 1].first)
-                changed()
-            }
+        val icons = listOf(listed(activity, FUNCTIONS.first { it.id == "apps" })) + apps.map { it.third.loadIcon(manager) }
+        ListDialog.show(activity, title, names, icons) {
+            if (it == 0) chooseFunction(activity, functionTitle, assign) else assign("app:" + apps[it - 1].first)
         }
     }
 
-    private fun chooseFunction(activity: Activity, slot: Int, changed: () -> Unit) {
+    private fun chooseFunction(activity: Activity, title: String, assign: (String) -> Unit) {
         ListDialog.show(
-            activity, activity.getString(R.string.dock_function_of, slot + 1),
-            FUNCTIONS.map { activity.getString(it.label) }, FUNCTIONS.map { glyph(activity, it.icon) }
-        ) {
-            assign(activity, slot, "fn:" + FUNCTIONS[it].id)
-            changed()
+            activity, title,
+            FUNCTIONS.map { activity.getString(it.label) }, FUNCTIONS.map { listed(activity, it) }
+        ) { assign("fn:" + FUNCTIONS[it].id) }
+    }
+
+    // The round button beside the dock. Until something is chosen it opens Android Auto or CarPlay.
+
+    private fun sideAction(context: Context) = prefs(context).getString(SIDE, null)
+
+    private fun sideApp(context: Context): String? = sideAction(context)?.takeIf { it.startsWith("app:") }
+        ?.removePrefix("app:")?.takeIf { context.packageManager.getLaunchIntentForPackage(it) != null }
+
+    private fun sideFunction(context: Context): Function? =
+        sideAction(context)?.removePrefix("fn:")?.let { id -> FUNCTIONS.firstOrNull { it.id == id } }
+
+    fun sideIsApp(context: Context) = sideApp(context) != null
+
+    fun sideName(context: Context): String = sideApp(context)?.let { appName(context, it) }
+        ?: context.getString(sideFunction(context)?.label ?: R.string.fn_android_auto)
+
+    /** Draws the side button: its app, its function or the arrow it began with. */
+    fun side(activity: Activity, button: ImageButton) {
+        val app = sideApp(activity)
+        val function = sideFunction(activity)
+        val colored = if (Theme3D.on && function != null) Theme3D.icon(function.id) else 0
+        button.contentDescription = sideName(activity)
+        when {
+            app != null -> button.setImageDrawable(activity.packageManager.getApplicationIcon(app))
+            colored != 0 -> button.setImageResource(colored)
+            else -> button.setImageResource(function?.icon ?: R.drawable.ic_nav)
+        }
+        button.imageTintList =
+            if (app != null || colored != 0) null else ColorStateList.valueOf(Accent.color(activity))
+    }
+
+    fun openSide(activity: Activity, open: (Function) -> Unit) {
+        val app = sideApp(activity)
+        val function = sideFunction(activity)
+        when {
+            app != null -> start(activity, activity.packageManager.getLaunchIntentForPackage(app))
+            function != null -> open(function)
+            else -> Projection.open(activity)
+        }
+    }
+
+    fun sideMenu(activity: Activity, changed: () -> Unit) {
+        val title = activity.getString(R.string.side_button)
+        val items = listOf(
+            activity.getString(R.string.dock_change),
+            activity.getString(R.string.dock_reset, activity.getString(R.string.fn_android_auto))
+        )
+        ListDialog.show(activity, title + "  ·  " + sideName(activity), items, null) {
+            if (it == 0) chooseApp(activity, title, title) { action ->
+                prefs(activity).edit().putString(SIDE, action).apply()
+                changed()
+            } else {
+                prefs(activity).edit().remove(SIDE).apply()
+                changed()
+            }
         }
     }
 

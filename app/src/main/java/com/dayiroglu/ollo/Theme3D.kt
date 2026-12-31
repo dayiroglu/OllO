@@ -44,6 +44,15 @@ object Theme3D {
         "map" -> R.drawable.three_map
         "web" -> R.drawable.three_web
         "apps" -> R.drawable.three_apps
+        "settings" -> R.drawable.three_settings
+        "voice" -> R.drawable.three_voice
+        "wifi" -> R.drawable.three_wifi
+        "bluetooth" -> R.drawable.three_bluetooth
+        "files" -> R.drawable.three_files
+        "camera" -> R.drawable.three_camera
+        "carplay" -> R.drawable.three_carplay
+        "android_auto" -> R.drawable.three_android_auto
+        "navigation" -> R.drawable.three_navigation
         else -> 0
     }
 

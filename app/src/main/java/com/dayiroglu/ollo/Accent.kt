@@ -122,7 +122,7 @@ object Accent {
         for (id in intArrayOf(R.id.music_play, R.id.radio_play, R.id.home_play)) {
             on<View>(id) { it.background = shape(activity, accent, 999f) }
         }
-        on<ImageButton>(R.id.btn_nav) { it.imageTintList = ColorStateList.valueOf(accent) }
+        on<ImageButton>(R.id.btn_nav) { Dock.side(activity, it) }
         on<TextView>(R.id.add_radio) {
             it.background = shape(activity, mix(activity, well, 0.16f), 999f)
             it.setTextColor(accent)

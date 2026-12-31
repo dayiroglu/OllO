@@ -166,10 +166,18 @@ class MainActivity : Activity() {
             )
         }
 
-        findViewById<View>(R.id.btn_nav).setOnClickListener { Projection.open(this) }
-        Dock.build(this, findViewById(R.id.dock), { function ->
+        val openFunction: (Dock.Function) -> Unit = { function ->
             if (function.page >= 0) pager.show(function.page) else Dock.run(this, function)
-        }) { recreate() }
+        }
+        findViewById<ImageButton>(R.id.btn_nav).apply {
+            Dock.side(this@MainActivity, this)
+            setOnClickListener { Dock.openSide(this@MainActivity, openFunction) }
+            setOnLongClickListener {
+                Dock.sideMenu(this@MainActivity) { recreate() }
+                true
+            }
+        }
+        Dock.build(this, findViewById(R.id.dock), openFunction) { recreate() }
         if (Theme3D.on) {
             Theme3D.paint(this)
             Theme3D.page(this, pager.page)

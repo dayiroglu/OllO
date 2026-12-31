@@ -534,4 +534,5 @@
     <string name="map_reveal">मानचित्र खुलने का एनिमेशन</string>
     <string name="card_motion_hint">कॉकपिट कार्ड कैसे बदलते हैं</string>
     <string name="range_card_use">खपत</string>
+    <string name="side_button">नेविगेशन बटन</string>
 </resources>

@@ -534,4 +534,5 @@
     <string name="map_reveal">Animation beim Öffnen der Karte</string>
     <string name="card_motion_hint">Wie die Karten wechseln</string>
     <string name="range_card_use">Verbrauch</string>
+    <string name="side_button">Navigationstaste</string>
 </resources>

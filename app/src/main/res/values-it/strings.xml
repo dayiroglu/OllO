@@ -534,4 +534,5 @@
     <string name="map_reveal">Animazione di apertura mappa</string>
     <string name="card_motion_hint">Come cambiano le schede</string>
     <string name="range_card_use">Consumo</string>
+    <string name="side_button">Tasto di navigazione</string>
 </resources>

@@ -189,6 +189,10 @@ class SettingsActivity : Activity() {
         }
         rows.heading(R.string.dock_assign)
         rows.startGroup()
+        rows.item(
+            getString(R.string.side_button),
+            getString(if (Dock.sideIsApp(this)) R.string.dock_is_app else R.string.dock_is_function, Dock.sideName(this))
+        ) { Dock.sideMenu(this) { refresh() } }
         for (slot in 0 until count) {
             val line = if (Dock.isApp(this, slot)) R.string.dock_is_app else R.string.dock_is_function
             rows.item(

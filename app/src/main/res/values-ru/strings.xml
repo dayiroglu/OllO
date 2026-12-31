@@ -534,4 +534,5 @@
     <string name="map_reveal">Анимация открытия карты</string>
     <string name="card_motion_hint">Как сменяются карточки</string>
     <string name="range_card_use">Расход</string>
+    <string name="side_button">Кнопка навигации</string>
 </resources>

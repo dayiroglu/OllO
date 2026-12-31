@@ -535,4 +535,5 @@
     <string name="map_reveal">Map opening animation</string>
     <string name="card_motion_hint">How cockpit cards change</string>
     <string name="range_card_use">Consumption</string>
+    <string name="side_button">Navigation button</string>
 </resources>
