@@ -342,7 +342,8 @@ object Scene {
         screen.removeView(column)
         whole.addView(road, FrameLayout.LayoutParams(-1, -1))
         whole.addView(column, FrameLayout.LayoutParams(-1, -1))
-        whole.cards = activity.findViewById<View>(R.id.card_maintenance).parent.parent as View
+        // The column is off the screen for the moment, so it is searched itself.
+        whole.cards = column.findViewById<View>(R.id.card_maintenance).parent.parent as View
         RangeCard.install(activity, whole)
         screen.addView(whole)
         column.background = null
