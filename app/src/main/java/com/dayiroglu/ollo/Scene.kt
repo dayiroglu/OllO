@@ -72,6 +72,12 @@ object Scene {
         Paint(R.string.color_grey, 0x585D66, 1f)
     )
 
+    /** The width left to the road and the car, in dp; the cockpit begins after it. */
+    const val ROOM = 250f
+
+    /** The road picture stands this far to the left, in its own 2400 wide measure, so the car fits there. */
+    const val SHIFT = 68f
+
     private fun place(name: Int, day: Int, dusk: Int, night: Int) = Place(name, intArrayOf(day, dusk, night))
 
     /** In all of them the road meets the horizon at the same point; SceneView draws by it. */
@@ -353,7 +359,7 @@ object Scene {
         column.background = null
         for (i in 0 until column.childCount) {
             val child = column.getChildAt(i)
-            (child.layoutParams as LinearLayout.LayoutParams).marginStart = dp(318f)
+            (child.layoutParams as LinearLayout.LayoutParams).marginStart = dp(ROOM)
         }
         gauge.onSpeed = { road.speed = it }
 

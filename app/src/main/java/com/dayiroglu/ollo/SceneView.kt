@@ -110,9 +110,10 @@ class SceneView(context: Context) : View(context) {
         if (drawn != 0L && pace > 0) travel = (travel + min(now - drawn, 100L) / 1000f * min(pace / 8f, 14f)) % LAP
         drawn = now
 
-        val scale = max(width / 2400f, height / 1080f)
+        // Moved left, the picture must still reach the right edge.
+        val scale = max(width / (2400f - Scene.SHIFT), height / 1080f)
         canvas.save()
-        canvas.translate(0f, (height - 1080 * scale) * 0.6f)
+        canvas.translate(-Scene.SHIFT * scale, (height - 1080 * scale) * 0.6f)
         canvas.scale(scale, scale)
         box.set(0f, 0f, 2400f, 1080f)
         road?.let { canvas.drawBitmap(it, null, box, paint) }
@@ -395,7 +396,7 @@ class SceneView(context: Context) : View(context) {
         const val CENTRE = 392f
 
         /** How wide every car is drawn, mirrors included. */
-        const val WIDE = 350f
+        const val WIDE = 322f
         const val BOTTOM = 915f
 
         const val PLATE_WIDE = 400
