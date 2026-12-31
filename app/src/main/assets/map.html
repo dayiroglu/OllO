@@ -41,7 +41,10 @@ if (options.light) document.body.className = 'light';
 document.documentElement.style.setProperty('--accent', options.accent);
 $('query').placeholder = words.search;
 $('credit').textContent = words.credit;
-if (!window.maplibregl) document.body.textContent = words.offline;
+if (!window.maplibregl) {
+  document.body.textContent = words.offline;
+  if (window.ollo) ollo.failed();
+}
 var map = new maplibregl.Map({
   container: 'map',
   style: {version: 8, sources: {}, layers: [{id: 'blank', type: 'background', paint: {'background-color': options.light ? '#f7f6ef' : '#323231'}}]},

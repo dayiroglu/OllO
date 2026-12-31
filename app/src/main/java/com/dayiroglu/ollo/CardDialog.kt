@@ -6,6 +6,8 @@ import android.content.res.ColorStateList
 import android.view.View
 import android.view.Window
 import android.widget.LinearLayout
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
@@ -47,6 +49,44 @@ object CardDialog {
             }
             rows.addView(row, LinearLayout.LayoutParams(-1, -2))
         }
+
+        fun title(text: Int) = rows.addView(TextView(activity).apply {
+            setText(text)
+            textSize = 12f
+            setTextColor(activity.getColor(R.color.muted))
+            setPadding(0, (14 * density).toInt(), 0, (4 * density).toInt())
+        })
+        if (Theme3D.chosen(activity) || Scene.chosen(activity)) {
+            title(R.string.card_motion)
+            val group = RadioGroup(activity)
+            Look.MOTIONS.forEachIndexed { index, name ->
+                group.addView(RadioButton(activity).apply {
+                    id = View.generateViewId()
+                    setText(name)
+                    textSize = 14f
+                    setTextColor(activity.getColor(R.color.text))
+                    buttonTintList = tint
+                    minHeight = (40 * density).toInt()
+                    isChecked = Look.motion(activity) == index
+                    setOnClickListener { Look.setMotion(activity, index) }
+                }, RadioGroup.LayoutParams(-1, -2))
+            }
+            rows.addView(group, LinearLayout.LayoutParams(-1, -2))
+        }
+
+        title(R.string.card_map)
+        rows.addView(Switch(activity).apply {
+            setText(R.string.map_reveal)
+            textSize = 14f
+            setTextColor(activity.getColor(R.color.text))
+            isChecked = Look.prefs(activity).getInt(MapPage.REVEAL, 1) == 1
+            thumbTintList = tint
+            trackTintList = tint
+            minHeight = (44 * density).toInt()
+            setOnCheckedChangeListener { _, checked ->
+                Look.prefs(activity).edit().putInt(MapPage.REVEAL, if (checked) 1 else 0).apply()
+            }
+        }, LinearLayout.LayoutParams(-1, -2))
 
         dialog.findViewById<TextView>(R.id.ok).apply {
             background = Accent.shape(activity, accent, 30f)

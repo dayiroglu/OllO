@@ -526,4 +526,10 @@
     <string name="scene_village">Деревня</string>
     <string name="scene_forest">Лес</string>
     <string name="scene_switch">Переключить тему «Сцена»</string>
+    <string name="card_motion">Анимация карточек</string>
+    <string name="motion_plain">Простая</string>
+    <string name="motion_slide">Сдвиг</string>
+    <string name="motion_depth">Глубина</string>
+    <string name="motion_drum">Цилиндр</string>
+    <string name="map_reveal">Анимация открытия карты</string>
 </resources>

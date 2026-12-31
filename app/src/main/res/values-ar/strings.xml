@@ -526,4 +526,10 @@
     <string name="scene_village">القرية</string>
     <string name="scene_forest">الغابة</string>
     <string name="scene_switch">تبديل سمة المشهد</string>
+    <string name="card_motion">حركة البطاقات</string>
+    <string name="motion_plain">بسيطة</string>
+    <string name="motion_slide">انزلاق</string>
+    <string name="motion_depth">عمق</string>
+    <string name="motion_drum">أسطوانة</string>
+    <string name="map_reveal">حركة فتح الخريطة</string>
 </resources>

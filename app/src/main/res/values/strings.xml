@@ -527,4 +527,10 @@
     <string name="scene_village">Village</string>
     <string name="scene_forest">Forest</string>
     <string name="scene_switch">Switch scene theme</string>
+    <string name="card_motion">Card animation</string>
+    <string name="motion_plain">Simple</string>
+    <string name="motion_slide">Slide</string>
+    <string name="motion_depth">Depth</string>
+    <string name="motion_drum">Cylinder</string>
+    <string name="map_reveal">Map opening animation</string>
 </resources>

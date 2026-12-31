@@ -526,4 +526,10 @@
     <string name="scene_village">Village</string>
     <string name="scene_forest">Forêt</string>
     <string name="scene_switch">Activer ou quitter le thème Scène</string>
+    <string name="card_motion">Animation des cartes</string>
+    <string name="motion_plain">Simple</string>
+    <string name="motion_slide">Glissement</string>
+    <string name="motion_depth">Profondeur</string>
+    <string name="motion_drum">Cylindre</string>
+    <string name="map_reveal">Animation d’ouverture de la carte</string>
 </resources>

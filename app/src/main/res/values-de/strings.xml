@@ -526,4 +526,10 @@
     <string name="scene_village">Dorf</string>
     <string name="scene_forest">Wald</string>
     <string name="scene_switch">Szenen-Design umschalten</string>
+    <string name="card_motion">Kartenwechsel-Animation</string>
+    <string name="motion_plain">Schlicht</string>
+    <string name="motion_slide">Schieben</string>
+    <string name="motion_depth">Tiefe</string>
+    <string name="motion_drum">Zylinder</string>
+    <string name="map_reveal">Animation beim Öffnen der Karte</string>
 </resources>

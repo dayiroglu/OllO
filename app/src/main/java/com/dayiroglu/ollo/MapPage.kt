@@ -17,12 +17,33 @@ import org.json.JSONObject
 
 /** OpenStreetMap drawn by assets/map.html; made when the page is first opened. */
 class MapPage(private val activity: Activity) {
-    private val frame = activity.findViewById<FrameLayout>(R.id.map_frame)
+    private val frame = activity.findViewById<RevealFrame>(R.id.map_frame)
     private var web: WebView? = null
     private var offline: OfflineMapView? = null
     /** The map file the page was made for. */
     private var source: String? = null
     private var last: Location? = null
+    /** The page could not load its parts, so it is made again next time. */
+    private var broken = false
+
+    private fun animated() = prefs.getInt(REVEAL, 1) == 1
+
+    fun cover() {
+        if (animated()) frame.cover()
+    }
+
+    fun reveal(delay: Long) {
+        if (animated()) frame.reveal(delay)
+    }
+
+    /** Makes the map before it is asked for, so that its card opens with the map already there. */
+    fun preload() {
+        if (shown() != null || !live()) return
+        val network = activity.getSystemService(Activity.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+        @Suppress("DEPRECATION")
+        val online = network.activeNetworkInfo?.isConnected == true
+        if (online || OfflineMaps.chosen(activity) != null) open()
+    }
 
     /**
      * The part of the map that the lower cards hide, in pixels. The map is always as tall
@@ -101,6 +122,7 @@ class MapPage(private val activity: Activity) {
 
     fun open() {
         wanted = true
+        if (broken) destroy()
         if (shown() != null) return
         hidden = 0
         frame.post { fit() }
@@ -182,6 +204,7 @@ class MapPage(private val activity: Activity) {
     }
     fun pause() = web?.onPause()
     fun destroy() {
+        broken = false
         hidden = 0
         narrow = 0
         frame.removeAllViews()
@@ -199,9 +222,13 @@ class MapPage(private val activity: Activity) {
         const val LOW = "map_low"
         const val STREET = "map_street"
         const val LIVE = "map_live"
+        const val REVEAL = "map_reveal"
     }
 
     private inner class Bridge {
+        @JavascriptInterface
+        fun failed() = activity.runOnUiThread { broken = true }
+
         /** Hands the destination to the navigation app of the device. */
         @JavascriptInterface
         fun navigate(latitude: Double, longitude: Double) = activity.runOnUiThread {

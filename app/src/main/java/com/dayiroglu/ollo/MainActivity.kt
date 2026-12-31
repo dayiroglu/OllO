@@ -58,6 +58,9 @@ class MainActivity : Activity() {
     private var look = ""
     private var light = false
 
+    /** The map is made a little after the start, ahead of its card. */
+    private val mapAhead = Runnable { map.preload() }
+
     // Checks once a minute; Weather itself decides whether a new forecast is due.
     private val weatherTick = object : Runnable {
         override fun run() {
@@ -98,6 +101,9 @@ class MainActivity : Activity() {
         val dots = findViewById<DotsView>(R.id.dots)
         val cards = Look.cards(this)
         pager.enabled = cards
+        // The ways of changing cards belong to the Colorful and Scene themes.
+        pager.motion = if (Theme3D.on) Look.motion(this) else 0
+        pager.onPeek = { if (it == MAP) map.cover() }
         dots.count = cards.count { it }
         music = MusicPage(this) {
             Accent.paint(this)
@@ -127,7 +133,10 @@ class MainActivity : Activity() {
             when (it) {
                 PHONE -> phone.load()
                 BROWSER -> browser.open()
-                MAP -> map.open()
+                MAP -> {
+                    map.open()
+                    map.reveal(if (pager.motion != 0) 250L else 80L)
+                }
             }
         }
         setUpPull(R.id.pull_browser)
@@ -350,8 +359,11 @@ class MainActivity : Activity() {
         fuel.show()
         if (LocalPlayer.tracks.isEmpty() && LocalPlayer.allowed(this)) LocalPlayer.load(this)
         if (pager.page == PHONE) phone.load()
+        // May have been changed in the settings.
+        pager.motion = if (Theme3D.on) Look.motion(this) else 0
         browser.resume()
         map.resume()
+        if (Look.cards(this)[MAP]) pager.postDelayed(mapAhead, 2000)
         pager.removeCallbacks(weatherTick)
         // Give GPS a moment to deliver a first position.
         pager.postDelayed(weatherTick, 3000)
@@ -375,6 +387,7 @@ class MainActivity : Activity() {
         radio.stop()
         browser.pause()
         map.pause()
+        pager.removeCallbacks(mapAhead)
         pager.removeCallbacks(weatherTick)
         trip.stop()
         super.onStop()

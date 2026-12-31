@@ -526,4 +526,10 @@
     <string name="scene_village">गाँव</string>
     <string name="scene_forest">जंगल</string>
     <string name="scene_switch">सीन थीम चालू या बंद करें</string>
+    <string name="card_motion">कार्ड एनिमेशन</string>
+    <string name="motion_plain">साधारण</string>
+    <string name="motion_slide">स्लाइड</string>
+    <string name="motion_depth">गहराई</string>
+    <string name="motion_drum">सिलेंडर</string>
+    <string name="map_reveal">मानचित्र खुलने का एनिमेशन</string>
 </resources>

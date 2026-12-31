@@ -526,4 +526,10 @@
     <string name="scene_village">Köy</string>
     <string name="scene_forest">Orman</string>
     <string name="scene_switch">Sahne temasını aç veya kapat</string>
+    <string name="card_motion">Kart geçiş animasyonu</string>
+    <string name="motion_plain">Sade</string>
+    <string name="motion_slide">Kayma</string>
+    <string name="motion_depth">Derinlik</string>
+    <string name="motion_drum">Silindir</string>
+    <string name="map_reveal">Harita açılış animasyonu</string>
 </resources>

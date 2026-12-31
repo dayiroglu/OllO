@@ -28,6 +28,14 @@ object Look {
     const val AUTO = 2
 
     /** The cockpit pages in their order. */
+    private const val MOTION = "card_motion"
+    /** Ways of changing cards; the place in the list is what [CockpitPager.motion] takes. */
+    val MOTIONS = listOf(R.string.motion_plain, R.string.motion_slide, R.string.motion_depth, R.string.motion_drum)
+
+    fun motion(context: Context) = prefs(context).getInt(MOTION, CockpitPager.SLIDE).coerceIn(0, MOTIONS.size - 1)
+
+    fun setMotion(context: Context, value: Int) = prefs(context).edit().putInt(MOTION, value).apply()
+
     val CARDS = listOf(
         R.string.card_clock, R.string.card_music, R.string.card_radio, R.string.card_phone,
         R.string.card_fuel, R.string.card_web, R.string.card_map

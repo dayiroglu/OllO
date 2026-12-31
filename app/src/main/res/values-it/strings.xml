@@ -526,4 +526,10 @@
     <string name="scene_village">Villaggio</string>
     <string name="scene_forest">Foresta</string>
     <string name="scene_switch">Attiva o chiudi il tema Scena</string>
+    <string name="card_motion">Animazione delle schede</string>
+    <string name="motion_plain">Semplice</string>
+    <string name="motion_slide">Scorrimento</string>
+    <string name="motion_depth">Profondità</string>
+    <string name="motion_drum">Cilindro</string>
+    <string name="map_reveal">Animazione di apertura mappa</string>
 </resources>

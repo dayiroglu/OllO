@@ -526,4 +526,10 @@
     <string name="scene_village">Pueblo</string>
     <string name="scene_forest">Bosque</string>
     <string name="scene_switch">Cambiar tema de escena</string>
+    <string name="card_motion">Animación de tarjetas</string>
+    <string name="motion_plain">Simple</string>
+    <string name="motion_slide">Deslizar</string>
+    <string name="motion_depth">Profundidad</string>
+    <string name="motion_drum">Cilindro</string>
+    <string name="map_reveal">Animación al abrir el mapa</string>
 </resources>
