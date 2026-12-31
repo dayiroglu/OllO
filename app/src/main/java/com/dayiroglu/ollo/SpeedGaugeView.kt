@@ -182,36 +182,28 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         paint.isFakeBoldText = false
     }
 
-    /** The half circle of the scene theme: nothing inside, so the sky shows through. */
+    /** The upper half of the 3D dial without its face and chrome: two thin lines and the bars between them. */
     private fun drawArch(canvas: Canvas, lit: Int) {
         val accent = Accent.color(context)
-        val light = daylight
-        val cool = if (light) 0xFF2F9BDB.toInt() else 0xFF56BEF5.toInt()
+        val cool = if (daylight) 0xFF2F9BDB.toInt() else 0xFF56BEF5.toInt()
         val ink = sceneInk and 0x00FFFFFF
+        paint.style = Paint.Style.STROKE
+        paint.strokeCap = Paint.Cap.BUTT
         fun ring(radius: Float, width: Float, color: Int) {
-            paint.style = Paint.Style.STROKE
-            paint.strokeCap = Paint.Cap.BUTT
             paint.strokeWidth = width
             paint.color = color
             canvas.drawArc(145f - radius, 145f - radius, 145f + radius, 145f + radius, 180f, 180f, false, paint)
         }
-        ring(135f, 1.8f, ink or 0x80000000.toInt())
-        ring(84f, 1.2f, ink or 0x50000000)
+        ring(138f, 1.8f, ink or 0x70000000)
+        ring(88f, 1.5f, ink or 0x50000000)
         val step = 180f / BARS
         for (i in 0 until BARS) {
             val color = if (warning) LOW_RED else Theme3D.mix(cool, accent, i / (BARS - 1f))
-            paint.style = Paint.Style.STROKE
-            paint.strokeWidth = 22f
-            paint.color = if (i < lit) color else (color and 0x00FFFFFF) or 0x55000000
-            canvas.drawArc(27f, 27f, 263f, 263f, 180f + i * step + 0.6f, step - 1.2f, false, paint)
-        }
-        paint.color = ink or 0xC0000000.toInt()
-        paint.strokeWidth = 1.8f
-        for (i in 0..11) {
-            canvas.save()
-            canvas.rotate(180f + i * 180f / 11, 145f, 145f)
-            canvas.drawLine(248f, 145f, 274f, 145f, paint)
-            canvas.restore()
+            // The bars not reached stay faint; a day sky needs them a little stronger.
+            val faint = (color and 0x00FFFFFF) or (if (daylight) 0x66000000 else 0x45000000)
+            paint.strokeWidth = 23f
+            paint.color = if (i < lit) color else faint
+            canvas.drawArc(37f, 37f, 253f, 253f, 180f + i * step + 0.5f, step - 1f, false, paint)
         }
     }
 
@@ -237,10 +229,8 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         drawArch(canvas, (filled * BARS).roundToInt())
 
         val text = if (warning) LOW_RED else sceneInk
-        paint.textSkewX = -0.18f
-        word(canvas, speed?.toString() ?: "--", 145f, 141f, 76f, text)
-        paint.textSkewX = 0f
-        word(canvas, if (Units.mph(context)) "mph" else "km/h", 145f, 173f, 23f, text)
+        word(canvas, speed?.toString() ?: "--", 145f, 140f, 72f, text)
+        word(canvas, if (Units.mph(context)) "mph" else "km/h", 145f, 170f, 23f, if (warning) LOW_RED else accent)
 
         // N while standing, D while moving; outlines only.
         val moving = (speed ?: 0) > 0
@@ -314,6 +304,6 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
     }
 
     private companion object {
-        const val BARS = 36
+        const val BARS = 40
     }
 }
