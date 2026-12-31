@@ -128,6 +128,8 @@ class SettingsActivity : Activity() {
             prefs.edit().putInt(key, value).apply()
             recreate()
         }
+        // The colours stand right under the themes they belong with.
+        rows.colors(R.string.accent, R.string.accent_hint, prefs.getInt(Accent.KEY, 0)) { put(Accent.KEY, it) }
         val on = Look.cards(this)
         rows.value(R.string.card_settings, R.string.card_settings_hint, "${on.count { it }}/${on.size}") {
             CardDialog.show(this) { refresh() }
@@ -155,7 +157,6 @@ class SettingsActivity : Activity() {
         }
         rows.choice(R.string.theme_mode, R.string.theme_mode_hint,
             listOf(R.string.dark, R.string.light, R.string.auto, R.string.system), Look.mode(this)) { put(Look.MODE, it) }
-        rows.colors(R.string.accent, R.string.accent_hint, prefs.getInt(Accent.KEY, 0)) { put(Accent.KEY, it) }
         rows.choice(R.string.text_size, R.string.text_size_hint,
             listOf(R.string.size_s, R.string.size_m, R.string.size_l, R.string.size_xl), prefs.getInt(Look.TEXT, 1)) { put(Look.TEXT, it) }
     }
