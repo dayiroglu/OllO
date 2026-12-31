@@ -161,16 +161,6 @@ object Weather {
             activity.getString(R.string.rain) + ": %" + daily.getJSONArray("precipitation_probability_max").optInt(0))
         activity.findViewById<ImageView>(R.id.weather_icon)
             ?.setImageResource(if (Theme3D.on) Theme3D.weatherIcon(code) else icon(code))
-        // Only the 3D card has these.
-        if (current.has("apparent_temperature")) {
-            text(R.id.w_feels, degrees(activity, current.getDouble("apparent_temperature")))
-        }
-        text(R.id.w_humidity, "%" + current.getInt("relative_humidity_2m"))
-        text(R.id.w_rain, "%" + daily.getJSONArray("precipitation_probability_max").optInt(0))
-        if (current.has("wind_speed_10m")) {
-            text(R.id.w_wind, Units.speed(activity,
-                Units.trip(activity, current.getDouble("wind_speed_10m").toFloat()).roundToInt().toString()))
-        }
         text(R.id.sunrise, daily.getJSONArray("sunrise").getString(0).takeLast(5))
         text(R.id.sunset, daily.getJSONArray("sunset").getString(0).takeLast(5))
     }
