@@ -160,7 +160,7 @@ object Theme3D {
     fun weatherCard(activity: Activity) {
         val card = activity.findViewById<ViewGroup>(R.id.card_weather) ?: return
         card.removeAllViews()
-        card.setPadding(dp(activity, 22f).toInt(), dp(activity, 10f).toInt(), dp(activity, 12f).toInt(), dp(activity, 8f).toInt())
+        card.setPadding(dp(activity, 22f).toInt(), dp(activity, 10f).toInt(), dp(activity, 22f).toInt(), dp(activity, 8f).toInt())
         LayoutInflater.from(activity).inflate(R.layout.card_weather_3d, card)
     }
 

@@ -67,10 +67,19 @@ object HomeMiddle {
         card.addView(CoverView(activity).apply { id = R.id.home_art },
             LinearLayout.LayoutParams(dp(activity, 98f), dp(activity, 98f)))
         val words = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
-        words.addView(text(18f, R.color.text, true).apply { id = R.id.home_song })
-        words.addView(text(13f, R.color.muted).apply { id = R.id.home_artist },
+        words.addView(text(18f, R.color.text, true).apply {
+            id = R.id.home_song
+            gravity = Gravity.CENTER_HORIZONTAL
+        })
+        words.addView(text(13f, R.color.muted).apply {
+            id = R.id.home_artist
+            gravity = Gravity.CENTER_HORIZONTAL
+        },
             LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(activity, 6f) })
-        words.addView(SongBar(activity).apply { id = R.id.home_bar },
+        words.addView(SongBar(activity).apply {
+            id = R.id.home_bar
+            visibility = View.GONE
+        },
             LinearLayout.LayoutParams(-1, dp(activity, 34f)).apply { topMargin = dp(activity, 10f) })
         card.addView(words, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(activity, 16f) })
         column.addView(card, LinearLayout.LayoutParams(-1, dp(activity, 136f)).apply { topMargin = dp(activity, 8f) })
@@ -136,7 +145,14 @@ object HomeMiddle {
     }
 
     fun song(activity: Activity, artist: CharSequence, art: Bitmap?, share: Float?, position: String, length: String) {
-        activity.findViewById<TextView>(R.id.home_artist)?.text = artist
+        // Without a time line the two lines of words stand in the middle beside the cover.
+        val side = if (share == null) Gravity.CENTER_HORIZONTAL else Gravity.START
+        activity.findViewById<TextView>(R.id.home_song)?.gravity = side
+        activity.findViewById<TextView>(R.id.home_artist)?.apply {
+            text = artist
+            gravity = side
+        }
+        activity.findViewById<View>(R.id.home_bar)?.visibility = if (share == null) View.GONE else View.VISIBLE
         activity.findViewById<CoverView>(R.id.home_art)?.art = art
         activity.findViewById<SongBar>(R.id.home_bar)?.show(share, position, length)
     }

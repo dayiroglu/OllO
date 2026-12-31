@@ -1,28 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical">
-    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical">
-        <TextView android:id="@+id/city" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="110dp" android:maxLines="1" android:ellipsize="end" android:text="@string/weather" android:textSize="12sp" android:textColor="@color/muted" android:includeFontPadding="false" />
-        <TextView android:id="@+id/temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="--°" android:textSize="42sp" android:textStyle="bold" android:textColor="@color/text" android:includeFontPadding="false" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/city" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:text="@string/weather" android:textSize="12sp" android:textColor="@color/muted" android:includeFontPadding="false" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical">
+            <TextView android:id="@+id/temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--°" android:textSize="42sp" android:textStyle="bold" android:textColor="@color/text" android:includeFontPadding="false" />
+            <TextView android:id="@+id/condition" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:maxLines="2" android:ellipsize="end" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/text" />
+        </LinearLayout>
         <TextView android:id="@+id/range" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--° / --°" android:textSize="11sp" android:textColor="@color/muted" android:includeFontPadding="false" />
     </LinearLayout>
-    <ImageView android:id="@+id/weather_icon" android:layout_width="54dp" android:layout_height="58dp" android:layout_marginStart="14dp" android:importantForAccessibility="no" />
-    <TextView android:id="@+id/condition" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:maxLines="2" android:ellipsize="end" android:textSize="13sp" android:textColor="@color/text" />
-    <LinearLayout android:layout_width="140dp" android:layout_height="wrap_content" android:orientation="vertical">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="19dp" android:layout_marginBottom="2dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:gravity="center_vertical" android:background="@drawable/song_stat">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/feels" android:maxLines="1" android:textSize="10sp" android:textColor="@color/muted" android:includeFontPadding="false" />
-            <TextView android:id="@+id/w_feels" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textSize="11sp" android:textStyle="bold" android:textColor="@color/text" android:includeFontPadding="false" />
-        </LinearLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="19dp" android:layout_marginBottom="2dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:gravity="center_vertical" android:background="@drawable/song_stat">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/humidity" android:maxLines="1" android:textSize="10sp" android:textColor="@color/muted" android:includeFontPadding="false" />
-            <TextView android:id="@+id/w_humidity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textSize="11sp" android:textStyle="bold" android:textColor="@color/text" android:includeFontPadding="false" />
-        </LinearLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="19dp" android:layout_marginBottom="2dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:gravity="center_vertical" android:background="@drawable/song_stat">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/wind" android:maxLines="1" android:textSize="10sp" android:textColor="@color/muted" android:includeFontPadding="false" />
-            <TextView android:id="@+id/w_wind" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textSize="11sp" android:textStyle="bold" android:textColor="@color/text" android:includeFontPadding="false" />
-        </LinearLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="19dp" android:layout_marginBottom="2dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:gravity="center_vertical" android:background="@drawable/song_stat">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/rain" android:maxLines="1" android:textSize="10sp" android:textColor="@color/muted" android:includeFontPadding="false" />
-            <TextView android:id="@+id/w_rain" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textSize="11sp" android:textStyle="bold" android:textColor="@color/text" android:includeFontPadding="false" />
-        </LinearLayout>
-    </LinearLayout>
+    <ImageView android:id="@+id/weather_icon" android:layout_width="78dp" android:layout_height="78dp" android:layout_marginStart="10dp" android:importantForAccessibility="no" />
 </LinearLayout>
