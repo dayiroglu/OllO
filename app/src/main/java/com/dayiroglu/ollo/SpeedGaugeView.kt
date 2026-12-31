@@ -184,13 +184,6 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         paint.isFakeBoldText = false
     }
 
-    /** Kilometres since the trip was last zeroed. */
-    private fun tripKm(): Float {
-        Tracker.rollOver(context)
-        val store = Tracker.store(context)
-        return (store.getFloat("meters", 0f) - store.getFloat("trip_from_meters", 0f)) / 1000
-    }
-
     /** The second face: a neon ring numbered up to 240, a needle and the drive letters. */
     private fun drawNeon(canvas: Canvas) {
         val accent = Accent.color(context)
@@ -219,10 +212,6 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         ring(142f, 2.4f, -1)
         paint.shader = null
         ring(133f, 1f, (ink and 0x00FFFFFF) or 0x40000000)
-        // The glow that runs along the left side.
-        ring(137f, 9f, (accent and 0x00FFFFFF) or 0x30000000, 135f, 105f)
-        ring(137f, 3.4f, accent, 135f, 105f)
-
         paint.strokeCap = Paint.Cap.BUTT
         for (i in 0..80) {
             val major = i % 10 == 0
@@ -267,7 +256,7 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         paint.textSize = 20f
         canvas.drawText(if (Units.mph(context)) "mph" else "km/h", 145f, 181f, paint)
 
-        // The tab at the foot of the dial: drive letters and the trip.
+        // The tab at the foot of the dial: drive letters.
         val tab = Path().apply {
             moveTo(58f, 254f)
             cubicTo(76f, 240f, 76f, 224f, 98f, 224f)
@@ -281,25 +270,20 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         val moving = (speed ?: 0) > 0
         val letters = listOf("P", "R", "N", "D", "S")
         val chosen = if (moving) 3 else 2
-        paint.textSize = 17f
+        paint.textSize = 24f
         for ((i, letter) in letters.withIndex()) {
-            val at = 97f + i * 24f
+            val at = 85f + i * 30f
             if (i == chosen) {
                 paint.style = Paint.Style.STROKE
-                paint.strokeWidth = 1.8f
+                paint.strokeWidth = 2.2f
                 paint.color = accent
-                canvas.drawRoundRect(at - 11f, 228f, at + 11f, 251f, 5f, 5f, paint)
+                canvas.drawRoundRect(at - 14f, 235f, at + 14f, 268f, 7f, 7f, paint)
                 paint.style = Paint.Style.FILL
             }
             paint.color = if (i == chosen) accent else context.getColor(R.color.muted)
-            canvas.drawText(letter, at, 246f, paint)
+            canvas.drawText(letter, at, 260f, paint)
         }
         paint.isFakeBoldText = false
-        paint.color = context.getColor(R.color.muted)
-        paint.textSize = 16f
-        canvas.drawText(
-            "\u21BA ${Units.trip(context, tripKm()).roundToInt()} ${Units.distance(context)}", 145f, 270f, paint
-        )
     }
 
     override fun onDraw(canvas: Canvas) {

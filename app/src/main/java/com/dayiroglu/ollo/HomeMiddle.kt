@@ -57,7 +57,7 @@ object HomeMiddle {
             setPadding(dp(activity, 14f), 0, dp(activity, 14f), 0)
             visibility = View.GONE
         }
-        column.addView(greeting, LinearLayout.LayoutParams(-1, dp(activity, 34f)))
+        column.addView(greeting, LinearLayout.LayoutParams(-1, dp(activity, 34f)).apply { topMargin = dp(activity, 14f) })
 
         val card = LinearLayout(activity).apply {
             gravity = Gravity.CENTER_VERTICAL
@@ -73,7 +73,7 @@ object HomeMiddle {
         words.addView(SongBar(activity).apply { id = R.id.home_bar },
             LinearLayout.LayoutParams(-1, dp(activity, 34f)).apply { topMargin = dp(activity, 10f) })
         card.addView(words, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(activity, 16f) })
-        column.addView(card, LinearLayout.LayoutParams(-1, dp(activity, 140f)).apply { topMargin = dp(activity, 14f) })
+        column.addView(card, LinearLayout.LayoutParams(-1, dp(activity, 136f)).apply { topMargin = dp(activity, 8f) })
 
         val keys = LinearLayout(activity).apply {
             gravity = Gravity.CENTER
@@ -95,7 +95,7 @@ object HomeMiddle {
         key(R.id.home_prev, R.drawable.ic_prev, 76f, 40f, 11f, 0f, R.string.previous)
         key(R.id.home_play, R.drawable.ic_play, 108f, 46f, 11f, 16f, R.string.play)
         key(R.id.home_next, R.drawable.ic_next, 76f, 40f, 11f, 16f, R.string.next)
-        column.addView(keys, LinearLayout.LayoutParams(-1, dp(activity, 68f)).apply { topMargin = dp(activity, 16f) })
+        column.addView(keys, LinearLayout.LayoutParams(-1, dp(activity, 68f)).apply { topMargin = dp(activity, 12f) })
     }
 
     /** The frames from blue to the accent colour, again after every change of colour. */
