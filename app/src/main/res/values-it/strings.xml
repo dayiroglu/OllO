@@ -437,6 +437,7 @@
     <string name="time_dusk">Tramonto</string>
     <string name="time_night">Notte</string>
     <string name="scene_steppe">Steppa</string>
+    <string name="scene_steppe2">Steppa 2</string>
     <string name="car_hatch">Hatchback %1$d</string>
     <string name="car_sedan">Berlina %1$d</string>
     <string name="car_suv">SUV %1$d</string>
@@ -450,6 +451,7 @@
     <string name="color_silver">Argento</string>
     <string name="color_grey">Grigio</string>
     <string name="scene_city">Città</string>
+    <string name="scene_city2">Città 2</string>
     <string name="scene_nature">Natura</string>
     <string name="theme_classic_about">OllO classico, tutte le schede aperte.</string>
     <string name="theme_three_about">Il classico a colori, con trip e bussola.</string>

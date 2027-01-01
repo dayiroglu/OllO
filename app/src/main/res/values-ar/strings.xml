@@ -437,6 +437,7 @@
     <string name="time_dusk">غروب</string>
     <string name="time_night">ليل</string>
     <string name="scene_steppe">السهوب</string>
+    <string name="scene_steppe2">السهوب 2</string>
     <string name="car_hatch">هاتشباك %1$d</string>
     <string name="car_sedan">سيدان %1$d</string>
     <string name="car_suv">SUV %1$d</string>
@@ -450,6 +451,7 @@
     <string name="color_silver">فضي</string>
     <string name="color_grey">رمادي</string>
     <string name="scene_city">المدينة</string>
+    <string name="scene_city2">المدينة 2</string>
     <string name="scene_nature">الطبيعة</string>
     <string name="theme_classic_about">OllO الكلاسيكي، كل بطاقات القمرة مفتوحة.</string>
     <string name="theme_three_about">الكلاسيكي بالألوان، مع الرحلة والبوصلة.</string>

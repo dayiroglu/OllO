@@ -437,6 +437,7 @@
     <string name="time_dusk">Закат</string>
     <string name="time_night">Ночь</string>
     <string name="scene_steppe">Степь</string>
+    <string name="scene_steppe2">Степь 2</string>
     <string name="car_hatch">Хэтчбек %1$d</string>
     <string name="car_sedan">Седан %1$d</string>
     <string name="car_suv">Внедорожник %1$d</string>
@@ -450,6 +451,7 @@
     <string name="color_silver">Серебристый</string>
     <string name="color_grey">Серый</string>
     <string name="scene_city">Город</string>
+    <string name="scene_city2">Город 2</string>
     <string name="scene_nature">Природа</string>
     <string name="theme_classic_about">Классический OllO, все карточки открыты.</string>
     <string name="theme_three_about">Классика в цвете, плюс поездка и компас.</string>

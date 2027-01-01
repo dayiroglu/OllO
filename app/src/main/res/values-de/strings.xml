@@ -437,6 +437,7 @@
     <string name="time_dusk">Sonnenuntergang</string>
     <string name="time_night">Nacht</string>
     <string name="scene_steppe">Steppe</string>
+    <string name="scene_steppe2">Steppe 2</string>
     <string name="car_hatch">Schrägheck %1$d</string>
     <string name="car_sedan">Limousine %1$d</string>
     <string name="car_suv">SUV %1$d</string>
@@ -450,6 +451,7 @@
     <string name="color_silver">Silber</string>
     <string name="color_grey">Grau</string>
     <string name="scene_city">Stadt</string>
+    <string name="scene_city2">Stadt 2</string>
     <string name="scene_nature">Natur</string>
     <string name="theme_classic_about">Klassisches OllO, alle Cockpit-Karten offen.</string>
     <string name="theme_three_about">Das Klassische in Farbe, mit Trip und Kompass.</string>

@@ -19,6 +19,8 @@ class VoiceChangeTest {
         assertEquals(Change(Kind.WEATHER, 0), tr("havayı otomatik yap"))
         assertEquals(Change(Kind.TIME, 3), tr("sahneyi gece yap"))
         assertEquals(Change(Kind.PLACE, 1), tr("yolu şehir yap"))
+        assertEquals(Change(Kind.PLACE, 5), tr("yolu bozkır 2 yap"))
+        assertEquals(Change(Kind.PLACE, 6), tr("yolu şehir iki yap"))
         assertEquals(Change(Kind.THEME, 1), tr("renkli temaya geç"))
         assertEquals(Change(Kind.THEME, 2), tr("sahne temasını aç"))
     }

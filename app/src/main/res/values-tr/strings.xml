@@ -437,6 +437,7 @@
     <string name="time_dusk">Gün batımı</string>
     <string name="time_night">Gece</string>
     <string name="scene_steppe">Bozkır</string>
+    <string name="scene_steppe2">Bozkır 2</string>
     <string name="car_hatch">Hatchback %1$d</string>
     <string name="car_sedan">Sedan %1$d</string>
     <string name="car_suv">SUV %1$d</string>
@@ -450,6 +451,7 @@
     <string name="color_silver">Gümüş</string>
     <string name="color_grey">Gri</string>
     <string name="scene_city">Şehir</string>
+    <string name="scene_city2">Şehir 2</string>
     <string name="scene_nature">Doğa</string>
     <string name="theme_classic_about">Klasik OllO, tüm kokpit kartları açık.</string>
     <string name="theme_three_about">Klasik renklendi; trip ve pusula geldi.</string>

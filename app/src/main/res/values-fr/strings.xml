@@ -437,6 +437,7 @@
     <string name="time_dusk">Coucher du soleil</string>
     <string name="time_night">Nuit</string>
     <string name="scene_steppe">Steppe</string>
+    <string name="scene_steppe2">Steppe 2</string>
     <string name="car_hatch">Hatchback %1$d</string>
     <string name="car_sedan">Berline %1$d</string>
     <string name="car_suv">SUV %1$d</string>
@@ -450,6 +451,7 @@
     <string name="color_silver">Argent</string>
     <string name="color_grey">Gris</string>
     <string name="scene_city">Ville</string>
+    <string name="scene_city2">Ville 2</string>
     <string name="scene_nature">Nature</string>
     <string name="theme_classic_about">OllO classique, toutes les cartes ouvertes.</string>
     <string name="theme_three_about">Le classique en couleur, avec trajet et boussole.</string>

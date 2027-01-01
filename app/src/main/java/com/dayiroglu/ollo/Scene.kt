@@ -102,6 +102,17 @@ object Scene {
             R.string.scene_forest,
             intArrayOf(R.drawable.scene_forest_day, R.drawable.scene_forest_dusk, R.drawable.scene_forest_night),
             1.91f, 1.97f, 1650f
+        ),
+        // Added later, so they stand last: the chosen place is saved by its position.
+        Place(
+            R.string.scene_steppe2,
+            intArrayOf(R.drawable.scene_steppe2_day, R.drawable.scene_steppe2_dusk, R.drawable.scene_steppe2_night),
+            1.91f, 1.97f
+        ),
+        Place(
+            R.string.scene_city2,
+            intArrayOf(R.drawable.scene_city2_day, R.drawable.scene_city2_dusk, R.drawable.scene_city2_night),
+            1.91f, 1.97f
         )
     )
 

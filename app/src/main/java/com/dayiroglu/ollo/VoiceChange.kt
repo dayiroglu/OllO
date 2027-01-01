@@ -164,6 +164,10 @@ object VoiceChange {
             if (it.endsWith("$")) word == stem else word.startsWith(stem)
         }
         fun has(stems: String) = words.any { matches(it, stems) }
+        /** A number said among the words, 0 for "one". */
+        fun number() = words.firstNotNullOfOrNull { word ->
+            NUMBERS.indexOfFirst { names -> word in names.split(' ') }.takeIf { at -> at >= 0 }
+        }
         /** The first word that names one of the choices. */
         fun choice(list: String): Int? {
             val choices = list.split('|')
@@ -178,16 +182,14 @@ object VoiceChange {
         if (has(table.car)) {
             choice(table.colors)?.let { return Change(Kind.COLOR, it) }
             choice("hatchback hecbek хэтчбек हैचबैक هاتشباك|sedan седан सेडान سيدان|suv$ suvu$ джип एसयूवी")?.let {
-                val number = words.firstNotNullOfOrNull { word ->
-                    NUMBERS.indexOfFirst { names -> word in names.split(' ') }.takeIf { at -> at >= 0 }
-                }
-                return Change(Kind.CAR, it, (number ?: 0) + 1)
+                return Change(Kind.CAR, it, (number() ?: 0) + 1)
             }
         }
         val change = has(table.verb)
         if (change && has(table.weather)) choice(table.skies)?.let { return Change(Kind.WEATHER, it) }
         if (has(table.scene)) {
-            choice(table.places)?.let { return Change(Kind.PLACE, it) }
+            // "Steppe 2" and "city 2" stand after the first five places.
+            choice(table.places)?.let { return Change(Kind.PLACE, if (it < 2 && number() == 1) it + 5 else it) }
             if (change) choice(table.times)?.let { return Change(Kind.TIME, it) }
         }
         return null

@@ -437,6 +437,7 @@
     <string name="time_dusk">Atardecer</string>
     <string name="time_night">Noche</string>
     <string name="scene_steppe">Estepa</string>
+    <string name="scene_steppe2">Estepa 2</string>
     <string name="car_hatch">Compacto %1$d</string>
     <string name="car_sedan">Sedán %1$d</string>
     <string name="car_suv">SUV %1$d</string>
@@ -450,6 +451,7 @@
     <string name="color_silver">Plata</string>
     <string name="color_grey">Gris</string>
     <string name="scene_city">Ciudad</string>
+    <string name="scene_city2">Ciudad 2</string>
     <string name="scene_nature">Naturaleza</string>
     <string name="theme_classic_about">OllO clásico, todas las tarjetas a la vista.</string>
     <string name="theme_three_about">El clásico a color, con trip y brújula.</string>

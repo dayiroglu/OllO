@@ -437,6 +437,7 @@
     <string name="time_dusk">Sunset</string>
     <string name="time_night">Night</string>
     <string name="scene_steppe">Steppe</string>
+    <string name="scene_steppe2">Steppe 2</string>
     <string name="car_hatch">Hatchback %1$d</string>
     <string name="car_sedan">Sedan %1$d</string>
     <string name="car_suv">SUV %1$d</string>
@@ -450,6 +451,7 @@
     <string name="color_silver">Silver</string>
     <string name="color_grey">Grey</string>
     <string name="scene_city">City</string>
+    <string name="scene_city2">City 2</string>
     <string name="scene_nature">Nature</string>
     <string name="theme_classic_about">Classic OllO, all cockpit cards open.</string>
     <string name="theme_three_about">Classic in colour, with trip and compass.</string>
