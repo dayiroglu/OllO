@@ -6,6 +6,8 @@ English · [Türkçe](README.tr.md)
 
 [**Download the latest APK**](https://github.com/dayiroglu/OllO/releases/latest) · Android 6.0+ · GPL-3.0
 
+![Scene theme](docs/screenshots/scene.jpg)
+
 ## Features
 
 - **Cockpit:** GPS speedometer, analog clock, compass, trip computer, sunrise and sunset

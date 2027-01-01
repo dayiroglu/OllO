@@ -6,6 +6,8 @@
 
 [**Son APK’yı indir**](https://github.com/dayiroglu/OllO/releases/latest) · Android 6.0+ · GPL-3.0
 
+![Sahne teması](docs/screenshots/scene.jpg)
+
 ## Özellikler
 
 - **Kokpit:** GPS hız göstergesi, analog saat, pusula, yol bilgisayarı, gün doğumu ve batımı
