@@ -156,7 +156,7 @@ class SceneSky(private val kind: Int, private val time: Int, private val place: 
         return Bitmap.createBitmap(pixels, CLOUD_WIDE, CLOUD_HIGH, Bitmap.Config.ARGB_8888)
     }
 
-    /** The clouds, very slowly on their way: one screen takes about ten minutes. */
+    /** The clouds, very slowly on their way: one screen takes about five minutes. */
     fun clouds(canvas: Canvas, now: Long) {
         val picture = clouds ?: return
         val shift = (now % (2400_000L / CLOUD_PACE)) * CLOUD_PACE / 1000f
@@ -325,6 +325,6 @@ class SceneSky(private val kind: Int, private val time: Int, private val place: 
         private const val CLOUD_HIGH = 160
 
         /** Design points a second. */
-        private const val CLOUD_PACE = 4L
+        private const val CLOUD_PACE = 8L
     }
 }

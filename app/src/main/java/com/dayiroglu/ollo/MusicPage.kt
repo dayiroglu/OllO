@@ -22,6 +22,7 @@ import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.SeekBar
 import android.widget.TextView
+import android.widget.Toast
 import java.util.Locale
 
 /**
@@ -91,11 +92,12 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         for (id in intArrayOf(R.id.music_middle, R.id.song)) {
             activity.findViewById<View>(id).apply {
                 setOnClickListener {
-                    // Another app's song can only be read once OllO may see it.
-                    if (allowed || LocalPlayer.last) choosePlayer() else try {
+                    // Another app's song can only be read once OllO may see it. The music app
+                    // itself is picked in the settings.
+                    if (!allowed && !LocalPlayer.last) try {
                         activity.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
                     } catch (e: Exception) {
-                        choosePlayer()
+                        Toast.makeText(activity, R.string.not_found, Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -247,33 +249,6 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
 
     private fun launch(app: String) {
         activity.packageManager.getLaunchIntentForPackage(app)?.let { activity.startActivity(it) }
-    }
-
-    /** Offers the installed music apps, or every app if [all]. */
-    private fun choosePlayer(all: Boolean = false) {
-        val manager = activity.packageManager
-        val players = manager.queryIntentServices(Intent("android.media.browse.MediaBrowserService"), 0)
-            .map { it.serviceInfo.packageName } +
-            manager.queryIntentActivities(
-                Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_MUSIC), 0
-            ).map { it.activityInfo.packageName }
-        val apps = manager
-            .queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
-            .map { it.activityInfo.packageName to it.loadLabel(manager).toString() }
-            .filter { it.first != activity.packageName && (all || it.first in players) }
-            .distinctBy { it.first }
-            .sortedBy { it.second.lowercase() }
-        if (apps.isEmpty() && !all) return choosePlayer(true)
-        val names = apps.map { it.second } +
-            if (all) emptyList() else listOf(activity.getString(R.string.btn_apps))
-        ListDialog.show(activity, R.string.choose_app, names) {
-            if (it == apps.size) {
-                choosePlayer(true)
-            } else {
-                prefs().edit().putString("player", apps[it].first).apply()
-                launch(apps[it].first)
-            }
-        }
     }
 
     private fun key(code: Int) {
