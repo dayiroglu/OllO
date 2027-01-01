@@ -41,6 +41,19 @@ object HomeMiddle {
         for (i in 0 until column.childCount) column.getChildAt(i).visibility = View.GONE
         column.layoutParams = column.layoutParams.also { it.width = dp(activity, 330f) }
 
+        // A squarer screen, as a head unit has, leaves height to spare between the dials: the
+        // greeting moves up and the keys down, and both may reach a little over the column,
+        // where the round dials have already drawn back. Not in the Scene theme.
+        val screen = activity.resources.displayMetrics
+        val roomy = !Scene.on && screen.widthPixels < screen.heightPixels * 1.95f
+        val reach = if (roomy) -dp(activity, 24f) else 0
+        if (roomy) column.clipChildren = false
+        fun wide(height: Float, top: Float) = LinearLayout.LayoutParams(-1, dp(activity, height)).apply {
+            topMargin = dp(activity, top)
+            marginStart = reach
+            marginEnd = reach
+        }
+
         fun text(size: Float, color: Int, bold: Boolean = false) = TextView(activity).apply {
             textSize = size
             maxLines = 1
@@ -57,7 +70,7 @@ object HomeMiddle {
             setPadding(dp(activity, 14f), 0, dp(activity, 14f), 0)
             visibility = View.GONE
         }
-        column.addView(greeting, LinearLayout.LayoutParams(-1, dp(activity, 34f)).apply { topMargin = dp(activity, 14f) })
+        column.addView(greeting, wide(34f, 14f))
 
         val card = LinearLayout(activity).apply {
             gravity = Gravity.CENTER_VERTICAL
@@ -82,7 +95,9 @@ object HomeMiddle {
         },
             LinearLayout.LayoutParams(-1, dp(activity, 34f)).apply { topMargin = dp(activity, 10f) })
         card.addView(words, LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(activity, 16f) })
-        column.addView(card, LinearLayout.LayoutParams(-1, dp(activity, 136f)).apply { topMargin = dp(activity, 8f) })
+        column.addView(card, LinearLayout.LayoutParams(-1, dp(activity, 136f)).apply {
+            topMargin = dp(activity, if (roomy) 51f else 8f)
+        })
 
         val keys = LinearLayout(activity).apply {
             gravity = Gravity.CENTER
@@ -104,7 +119,7 @@ object HomeMiddle {
         key(R.id.home_prev, R.drawable.ic_prev, 76f, 40f, 11f, 0f, R.string.previous)
         key(R.id.home_play, R.drawable.ic_play, 108f, 46f, 11f, 16f, R.string.play)
         key(R.id.home_next, R.drawable.ic_next, 76f, 40f, 11f, 16f, R.string.next)
-        column.addView(keys, LinearLayout.LayoutParams(-1, dp(activity, 68f)).apply { topMargin = dp(activity, 12f) })
+        column.addView(keys, wide(68f, if (roomy) 56f else 12f))
     }
 
     /** The frames from blue to the accent colour, again after every change of colour. */
