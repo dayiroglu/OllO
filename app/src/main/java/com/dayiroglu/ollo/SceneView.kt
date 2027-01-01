@@ -4,6 +4,10 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
+import android.graphics.PorterDuffXfermode
+import android.graphics.PorterDuff
+import android.graphics.ComposeShader
+import android.graphics.BitmapShader
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.LinearGradient
@@ -73,6 +77,10 @@ class SceneView(context: Context) : View(context) {
     private var time = -1
     private var looked = 0L
     private var road: Bitmap? = null
+    private var lit: Shader? = null
+    private var tone: Shader? = null
+    private var litLines: Shader? = null
+    private val add = PorterDuffXfermode(PorterDuff.Mode.ADD)
     private var weather = -1
     private var sky = SceneSky(SceneSky.CLEAR, 0)
     private val car = Scene.car(context)
@@ -127,6 +135,7 @@ class SceneView(context: Context) : View(context) {
         val place = Scene.place(context)
         sky = SceneSky(kind, next, place)
         road = sky.bake(BitmapFactory.decodeResource(resources, place.pictures[next]))
+        lamps(if (next == Scene.NIGHT) road else null)
         // A rain sky is dark even by day, so the words on it need light ink.
         onPicture(if (kind == SceneSky.RAIN && next == Scene.DAY) Scene.DUSK else next)
     }
@@ -146,6 +155,7 @@ class SceneView(context: Context) : View(context) {
         box.set(0f, 0f, 2400f, 1080f)
         road?.let { canvas.drawBitmap(it, null, box, paint) }
         sky.clouds(canvas, now)
+        headlights(canvas)
         lanes(canvas)
         signs(canvas)
         sky.veil(canvas, now)
@@ -161,10 +171,53 @@ class SceneView(context: Context) : View(context) {
         postInvalidateDelayed(wait)
     }
 
+    /**
+     * The headlights at night: the road picture added to itself just ahead of the car, which
+     * keeps its grain, a faint warm tone over it, and bright lane lines within the light.
+     */
+    private fun lamps(picture: Bitmap?) {
+        lit = null
+        tone = null
+        litLines = null
+        if (picture == null) return
+        fun pool(center: Int): Shader {
+            val clear = center and 0xFFFFFF
+            return RadialGradient(
+                0f, 0f, 100f, intArrayOf(center, center, clear), floatArrayOf(0f, 0.3f, 1f), Shader.TileMode.CLAMP
+            ).apply {
+                setLocalMatrix(Matrix().apply {
+                    setScale(BEAM_ACROSS / 100f, BEAM_DOWN / 100f)
+                    postTranslate(BEAM_X, BEAM_Y)
+                })
+            }
+        }
+        val grain = BitmapShader(picture, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
+            setLocalMatrix(Matrix().apply { setScale(2400f / picture.width, 1080f / picture.height) })
+        }
+        lit = ComposeShader(grain, pool(0xFFFFEBC8.toInt()), PorterDuff.Mode.MULTIPLY)
+        tone = pool(0x0AFFEBC8)
+        litLines = pool(0xF0F6F2E6.toInt())
+    }
+
+    private fun headlights(canvas: Canvas) {
+        val grain = lit ?: return
+        paint.style = Paint.Style.FILL
+        paint.color = -1
+        paint.xfermode = add
+        paint.alpha = 0x73
+        paint.shader = grain
+        canvas.drawRect(BEAM_X - BEAM_ACROSS, BEAM_Y - BEAM_DOWN, BEAM_X + BEAM_ACROSS, BEAM_Y + BEAM_DOWN, paint)
+        paint.alpha = 255
+        paint.shader = tone
+        canvas.drawRect(BEAM_X - BEAM_ACROSS, BEAM_Y - BEAM_DOWN, BEAM_X + BEAM_ACROSS, BEAM_Y + BEAM_DOWN, paint)
+        paint.shader = null
+        paint.xfermode = null
+    }
+
     private fun lanes(canvas: Canvas) {
         paint.style = Paint.Style.FILL
         paint.color = when (time) {
-            Scene.NIGHT -> 0xD7BEC8DE.toInt()
+            Scene.NIGHT -> 0x78A8B4CC
             Scene.DUSK -> 0xE1ECCEC8.toInt()
             else -> 0xF0FAFAFA.toInt()
         }
@@ -185,6 +238,14 @@ class SceneView(context: Context) : View(context) {
                 path.lineTo(x(near, -1f), y(near))
                 path.close()
                 canvas.drawPath(path, paint)
+                litLines?.let {
+                    val faint = paint.color
+                    paint.color = -1
+                    paint.shader = it
+                    canvas.drawPath(path, paint)
+                    paint.shader = null
+                    paint.color = faint
+                }
             }
         }
     }
@@ -426,6 +487,12 @@ class SceneView(context: Context) : View(context) {
         /** How wide every car is drawn, mirrors included. */
         const val WIDE = 322f
         const val BOTTOM = 915f
+
+        /** The pool of light ahead of the car; the car stands on its near half. */
+        const val BEAM_X = 381f
+        const val BEAM_Y = 665f
+        const val BEAM_ACROSS = 215f
+        const val BEAM_DOWN = 140f
 
         const val PLATE_WIDE = 400
         const val PLATE_HIGH = 89
