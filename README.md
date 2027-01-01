@@ -53,7 +53,7 @@ Colorful and Scene are for landscape screens.
 | ![Classic theme](docs/screenshots/classic.jpg) | ![Theme settings](docs/screenshots/themes.jpg) |
 | ![Radio](docs/screenshots/radio.jpg) | ![Radio, light mode](docs/screenshots/radio-light.jpg) |
 | ![Music](docs/screenshots/music.jpg) | ![Maintenance](docs/screenshots/maintenance.jpg) |
-| ![App bar settings](docs/screenshots/app-bar.jpg) |  |
+| ![App bar settings](docs/screenshots/app-bar.jpg) | ![Browser in the Scene theme](docs/screenshots/scene-browser.jpg) |
 
 ## Install
 

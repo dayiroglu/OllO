@@ -53,7 +53,7 @@ Renkli ve Sahne yatay ekran içindir.
 | ![Klasik tema](docs/screenshots/classic.jpg) | ![Tema ayarları](docs/screenshots/themes.jpg) |
 | ![Radyo](docs/screenshots/radio.jpg) | ![Radyo, açık mod](docs/screenshots/radio-light.jpg) |
 | ![Müzik](docs/screenshots/music.jpg) | ![Bakımlar](docs/screenshots/maintenance.jpg) |
-| ![Uygulama çubuğu ayarı](docs/screenshots/app-bar.jpg) |  |
+| ![Uygulama çubuğu ayarı](docs/screenshots/app-bar.jpg) | ![Sahne temasında tarayıcı](docs/screenshots/scene-browser.jpg) |
 
 ## Kurulum
 
