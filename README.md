@@ -6,10 +6,6 @@ English · [Türkçe](README.tr.md)
 
 [**Download the latest APK**](https://github.com/dayiroglu/OllO/releases/latest) · Android 6.0+ · GPL-3.0
 
-[![Watch the OllO promo video](docs/video/poster.jpg)](docs/video/ollo.mp4)
-
-▶ Tap the picture to watch the promo video (in Turkish)
-
 ## Features
 
 - **Cockpit:** GPS speedometer, analog clock, compass, trip computer, sunrise and sunset
@@ -50,11 +46,12 @@ Colorful and Scene are for landscape screens.
 
 | | |
 |---|---|
-| ![Scene, snow](docs/screenshots/scene-snow.jpg) | ![Colorful theme](docs/screenshots/colorful.jpg) |
+| ![Scene theme](docs/screenshots/scene.jpg) | ![Scene theme in rain](docs/screenshots/scene-rain.jpg) |
+| ![Scene theme, radio](docs/screenshots/scene-radio.jpg) | ![Colorful theme](docs/screenshots/colorful.jpg) |
 | ![Classic theme](docs/screenshots/classic.jpg) | ![Theme settings](docs/screenshots/themes.jpg) |
 | ![Radio](docs/screenshots/radio.jpg) | ![Radio, light mode](docs/screenshots/radio-light.jpg) |
 | ![Music](docs/screenshots/music.jpg) | ![Maintenance](docs/screenshots/maintenance.jpg) |
-| ![App bar settings](docs/screenshots/app-bar.jpg) | ![Browser in the Scene theme](docs/screenshots/browser.jpg) |
+| ![App bar settings](docs/screenshots/app-bar.jpg) |  |
 
 ## Install
 

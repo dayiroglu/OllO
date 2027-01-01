@@ -6,10 +6,6 @@
 
 [**Son APK’yı indir**](https://github.com/dayiroglu/OllO/releases/latest) · Android 6.0+ · GPL-3.0
 
-[![OllO tanıtım videosunu izle](docs/video/poster.jpg)](docs/video/ollo.mp4)
-
-▶ Tanıtım videosunu izlemek için görsele dokunun
-
 ## Özellikler
 
 - **Kokpit:** GPS hız göstergesi, analog saat, pusula, yol bilgisayarı, gün doğumu ve batımı
@@ -50,11 +46,12 @@ Renkli ve Sahne yatay ekran içindir.
 
 | | |
 |---|---|
-| ![Sahne, kar](docs/screenshots/scene-snow.jpg) | ![Renkli tema](docs/screenshots/colorful.jpg) |
+| ![Sahne teması](docs/screenshots/scene.jpg) | ![Sahne teması, yağmur](docs/screenshots/scene-rain.jpg) |
+| ![Sahne teması, radyo](docs/screenshots/scene-radio.jpg) | ![Renkli tema](docs/screenshots/colorful.jpg) |
 | ![Klasik tema](docs/screenshots/classic.jpg) | ![Tema ayarları](docs/screenshots/themes.jpg) |
 | ![Radyo](docs/screenshots/radio.jpg) | ![Radyo, açık mod](docs/screenshots/radio-light.jpg) |
 | ![Müzik](docs/screenshots/music.jpg) | ![Bakımlar](docs/screenshots/maintenance.jpg) |
-| ![Uygulama çubuğu ayarı](docs/screenshots/app-bar.jpg) | ![Sahne temasında tarayıcı](docs/screenshots/browser.jpg) |
+| ![Uygulama çubuğu ayarı](docs/screenshots/app-bar.jpg) |  |
 
 ## Kurulum
 
