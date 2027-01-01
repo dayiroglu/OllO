@@ -462,7 +462,7 @@
     <string name="voice_nav">रास्ता: %s</string>
     <string name="voice_call">कॉल: %s</string>
     <string name="voice_contacts">संपर्क की अनुमति दें, फिर बोलें</string>
-    <string name="voice_help">आप कह सकते हैं:\n“कितने बजे”, “मौसम”, “ट्रिप”, “कितना ईंधन”, “सर्विस”\n“माँ को कॉल करो”, “एयरपोर्ट ले चलो”, “YouTube खोलो”\n“अगला गाना”, “आवाज़ कम”\n“गाड़ी नीली करो”, “मौसम बादल वाला करो”</string>
+    <string name="voice_help">आप कह सकते हैं:\n“कितने बजे”, “मौसम”, “ट्रिप”, “कितना ईंधन”, “सर्विस”\n“माँ को कॉल करो”, “एयरपोर्ट ले चलो”, “YouTube खोलो”\n“अगला गाना”, “आवाज़ कम”\n“गाड़ी नीली करो”, “मौसम बादल वाला करो”\n“YouTube पर … चलाओ”</string>
     <string name="radio_star">पसंदीदा में जोड़ें</string>
     <string name="radio_unstar">पसंदीदा से हटाएँ</string>
     <string name="radio_no_starred">जोड़ने के लिए स्टेशन दबाए रखें</string>

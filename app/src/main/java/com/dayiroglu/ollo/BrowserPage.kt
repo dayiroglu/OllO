@@ -118,6 +118,11 @@ class BrowserPage(private val activity: Activity) {
         }
     }
 
+    fun show(url: String) {
+        open()
+        load(url)
+    }
+
     fun resume() = web?.onResume()
     fun pause() = web?.onPause()
     fun destroy() {

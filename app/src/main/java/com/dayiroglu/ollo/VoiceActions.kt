@@ -17,7 +17,12 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 /** What OllO answers or does for the commands beyond its cards and sound. */
-class VoiceActions(private val activity: Activity, private val fuel: () -> FuelPage) {
+class VoiceActions(
+    private val activity: Activity,
+    private val fuel: () -> FuelPage,
+    /** Opens an address in OllO's own browser. */
+    private val web: (String) -> Unit
+) {
     private fun text(id: Int, vararg values: Any) = activity.getString(id, *values)
 
     private fun answer(value: String) = VoiceDialog.Outcome(value, answer = true) {}
@@ -33,6 +38,14 @@ class VoiceActions(private val activity: Activity, private val fuel: () -> FuelP
     }
 
     fun understand(spoken: String, language: String): VoiceDialog.Outcome? {
+        VoiceChange.youtube(spoken, language)?.let { wanted ->
+            return VoiceDialog.Outcome("YouTube  ·  $wanted", hold = 1200) {
+                if (RadioPlayer.on) RadioPlayer.stop()
+                web("https://m.youtube.com/results?search_query=" + Uri.encode(wanted))
+            }
+        }
+        // Before the changes: "scene settings" must not switch the theme.
+        VoiceChange.settingsPage(spoken, language)?.let { return settings(it) }
         VoiceChange.parse(spoken, language)?.let { return change(it) }
         val ask = VoiceMore.parse(spoken, language)
         // "Go to the map" or "call radio" name a part of OllO, not a place or a person.
@@ -40,6 +53,13 @@ class VoiceActions(private val activity: Activity, private val fuel: () -> FuelP
             VoiceParser.parse(ask.value, language, emptyList(), false) != null
         return (if (ask != null && !own) run(ask) else null)
             ?: song(spoken, language, sure = true) ?: app(spoken, language) ?: song(spoken, language, sure = false)
+    }
+
+    private fun settings(page: Int): VoiceDialog.Outcome {
+        val tabs = listOf(R.id.tab_look, R.id.tab_dock, R.id.tab_music, R.id.tab_vehicle, R.id.tab_obd, R.id.tab_about)
+        return VoiceDialog.Outcome(text(R.string.btn_settings)) {
+            launch(Intent(activity, SettingsActivity::class.java).putExtra(SettingsActivity.PAGE, tabs[page]))
+        }
     }
 
     private fun change(change: VoiceChange.Change): VoiceDialog.Outcome {

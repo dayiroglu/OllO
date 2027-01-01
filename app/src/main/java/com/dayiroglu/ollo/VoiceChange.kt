@@ -103,6 +103,57 @@ object VoiceChange {
         )
     )
 
+    /**
+     * The settings word, then what names each page: looks, dock, music, vehicle, OBD, about.
+     * Word beginnings; a trailing $ means the whole word.
+     */
+    private val SETTINGS = mapOf(
+        "en" to ("setting" to "look appearance theme display|dock bar|music media|vehicle car maintenance|obd|about version update"),
+        "tr" to ("ayar" to "gorunum tema renk ekran|dock cubu|muzik medya|arac araba bakim|obd|hakkinda surum guncelleme"),
+        "es" to ("ajuste configuracion" to "apariencia tema color pantalla|dock barra|musica|vehiculo coche mantenimiento|obd|acerca version actualiza"),
+        "fr" to ("reglage parametre" to "apparence theme couleur affichage|dock barre|musique|vehicule voiture entretien|obd|propos version"),
+        "de" to ("einstellung" to "aussehen darstellung thema farbe|dock leiste|musik|fahrzeug auto$ wartung|obd|uber$ version"),
+        "ru" to ("настройк" to "вид$ внешн тем цвет экран|док панел|музык|машин автомобил обслуживан|obd|программ верси обновлен"),
+        "hi" to ("सेटिंग" to "रूप थीम रंग|डॉक|संगीत म्यूजिक|गाड़ी वाहन|obd|बारे वर्जन अपडेट"),
+        "ar" to ("اعدادات" to "مظهر سمه لون|شريط|موسيقي|سياره صيانه|obd|حول تحديث"),
+        "it" to ("impostazion" to "aspetto tema colore schermo|dock barra|musica|veicolo auto$ macchina manutenzione|obd|informazioni versione aggiorna")
+    )
+
+    /** Which settings page a sentence such as "open the vehicle settings" names. */
+    fun settingsPage(spoken: String, language: String): Int? {
+        val words = VoiceParser.normalize(spoken, language).split(' ').filter { it.isNotEmpty() }
+        val (settings, pages) = SETTINGS[language] ?: SETTINGS.getValue("en")
+        fun matches(word: String, stems: String) = stems.split(' ').any {
+            val stem = VoiceParser.normalize(it.removeSuffix("$"), language)
+            if (it.endsWith("$")) word == stem else word.startsWith(stem)
+        }
+        if (words.none { matches(it, settings) }) return null
+        val found = pages.split('|').indexOfFirst { stems -> words.any { matches(it, stems) } }
+        return found.takeIf { it >= 0 }
+    }
+
+    private val TUBE = listOf("youtube", "ютуб", "यूट्यूब", "يوتيوب")
+    private val PARTICLES = setOf(
+        "dan", "den", "da", "de", "from", "on", "in", "en", "sur", "bei", "auf", "von", "su", "на", "из", "в", "से", "पर", "على", "من", "في"
+    )
+
+    /**
+     * What to look for on YouTube: "play … from YouTube". Null where YouTube is not named or
+     * nothing else is asked for, as in "open YouTube".
+     */
+    fun youtube(spoken: String, language: String): String? {
+        val words = spoken.split(' ', '\'', '’').filter { it.isNotEmpty() }
+        val plain = words.map { VoiceParser.normalize(it, language).replace(" ", "") }
+        val at = plain.indexOfFirst { word -> TUBE.any { word.startsWith(it) } }
+        if (at < 0) return null
+        val skip = mutableSetOf(at)
+        for (near in intArrayOf(at - 1, at + 1)) if (plain.getOrNull(near) in PARTICLES) skip += near
+        val rest = words.filterIndexed { i, _ -> i !in skip }.joinToString(" ")
+        val request = VoiceParser.request(rest, language) ?: return null
+        val wanted = request.words.split(' ').toSet()
+        return words.filterIndexed { i, _ -> i !in skip && plain[i] in wanted }.joinToString(" ").takeIf { it.isNotEmpty() }
+    }
+
     private val NUMBERS = listOf("1 bir one", "2 iki two", "3 uc three", "4 dort four", "5 bes five")
 
     fun parse(spoken: String, language: String): Change? {

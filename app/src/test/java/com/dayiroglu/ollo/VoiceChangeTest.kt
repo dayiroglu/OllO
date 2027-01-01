@@ -31,6 +31,19 @@ class VoiceChangeTest {
     }
 
     @Test
+    fun youtubeAndSettings() {
+        assertEquals("Sarı Gelin", VoiceChange.youtube("YouTube'dan Sarı Gelin şarkısını aç", "tr"))
+        assertEquals("Tarkan", VoiceChange.youtube("YouTube'den Tarkan aç", "tr"))
+        assertNull(VoiceChange.youtube("YouTube aç", "tr"))
+        assertNull(VoiceChange.youtube("müzik aç", "tr"))
+        assertEquals("Yesterday", VoiceChange.youtube("play Yesterday on YouTube", "en"))
+        assertEquals(3, VoiceChange.settingsPage("araç ayarlarını aç", "tr"))
+        assertEquals(0, VoiceChange.settingsPage("görünüm ayarlarını aç", "tr"))
+        assertNull(VoiceChange.settingsPage("ayarları aç", "tr"))
+        assertNull(VoiceChange.settingsPage("wifi ayarlarını aç", "tr"))
+    }
+
+    @Test
     fun english() {
         assertEquals(Change(Kind.COLOR, 1), VoiceChange.parse("make the car blue", "en"))
         assertEquals(Change(Kind.WEATHER, 3), VoiceChange.parse("make the weather rainy", "en"))

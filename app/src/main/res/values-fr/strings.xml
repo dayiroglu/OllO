@@ -462,7 +462,7 @@
     <string name="voice_nav">Itinéraire : %s</string>
     <string name="voice_call">Appel : %s</string>
     <string name="voice_contacts">Autorisez les contacts puis répétez</string>
-    <string name="voice_help">Vous pouvez dire :\n« quelle heure », « météo », « mon trajet », « autonomie », « entretien »\n« appelle maman », « emmène-moi à l’aéroport », « ouvre YouTube »\n« chanson suivante », « baisse le son »\n“mets la voiture en bleu”, “mets le temps nuageux”</string>
+    <string name="voice_help">Vous pouvez dire :\n« quelle heure », « météo », « mon trajet », « autonomie », « entretien »\n« appelle maman », « emmène-moi à l’aéroport », « ouvre YouTube »\n« chanson suivante », « baisse le son »\n“mets la voiture en bleu”, “mets le temps nuageux”\n“mets … sur YouTube”</string>
     <string name="radio_star">Ajouter aux favoris</string>
     <string name="radio_unstar">Retirer des favoris</string>
     <string name="radio_no_starred">Maintenez une station pour l’ajouter</string>
