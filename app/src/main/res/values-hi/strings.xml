@@ -537,4 +537,6 @@
     <string name="card_motion_hint">कॉकपिट कार्ड कैसे बदलते हैं</string>
     <string name="range_card_use">खपत</string>
     <string name="side_button">नेविगेशन बटन</string>
+    <string name="restart">OllO पुनः आरंभ करें</string>
+    <string name="restart_hint">ऐप को बंद करके फिर से खोलता है</string>
 </resources>

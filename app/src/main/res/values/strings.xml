@@ -538,4 +538,6 @@
     <string name="card_motion_hint">How cockpit cards change</string>
     <string name="range_card_use">Consumption</string>
     <string name="side_button">Navigation button</string>
+    <string name="restart">Restart OllO</string>
+    <string name="restart_hint">Closes the app and opens it again</string>
 </resources>

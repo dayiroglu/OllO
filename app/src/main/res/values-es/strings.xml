@@ -537,4 +537,6 @@
     <string name="card_motion_hint">Cómo cambian las tarjetas</string>
     <string name="range_card_use">Consumo</string>
     <string name="side_button">Botón de navegación</string>
+    <string name="restart">Reiniciar OllO</string>
+    <string name="restart_hint">Cierra la aplicación y la vuelve a abrir</string>
 </resources>

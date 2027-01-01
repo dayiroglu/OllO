@@ -537,4 +537,6 @@
     <string name="card_motion_hint">Как сменяются карточки</string>
     <string name="range_card_use">Расход</string>
     <string name="side_button">Кнопка навигации</string>
+    <string name="restart">Перезапустить OllO</string>
+    <string name="restart_hint">Закрывает приложение и открывает снова</string>
 </resources>

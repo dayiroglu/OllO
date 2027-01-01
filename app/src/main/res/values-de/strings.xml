@@ -537,4 +537,6 @@
     <string name="card_motion_hint">Wie die Karten wechseln</string>
     <string name="range_card_use">Verbrauch</string>
     <string name="side_button">Navigationstaste</string>
+    <string name="restart">OllO neu starten</string>
+    <string name="restart_hint">Schließt die App und öffnet sie erneut</string>
 </resources>

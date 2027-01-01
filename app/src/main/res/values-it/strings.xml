@@ -537,4 +537,6 @@
     <string name="card_motion_hint">Come cambiano le schede</string>
     <string name="range_card_use">Consumo</string>
     <string name="side_button">Tasto di navigazione</string>
+    <string name="restart">Riavvia OllO</string>
+    <string name="restart_hint">Chiude l’app e la riapre</string>
 </resources>

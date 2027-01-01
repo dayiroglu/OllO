@@ -324,7 +324,14 @@ class SettingsActivity : Activity() {
         }
         rows.value(R.string.backup, R.string.backup_hint, "") { saveBackup() }
         rows.value(R.string.restore, R.string.restore_hint, "") { loadBackup() }
+        rows.value(R.string.restart, R.string.restart_hint, "") { restart() }
         rows.endGroup()
+    }
+
+    /** Starts OllO afresh: a new task on the home screen, and the old process ends. */
+    private fun restart() {
+        startActivity(Intent.makeRestartActivityTask(android.content.ComponentName(this, MainActivity::class.java)))
+        Runtime.getRuntime().exit(0)
     }
 
     private fun toast(text: String) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()

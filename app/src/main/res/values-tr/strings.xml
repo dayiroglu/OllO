@@ -537,4 +537,6 @@
     <string name="card_motion_hint">Kokpit kartlarının geçiş şekli</string>
     <string name="range_card_use">Tüketim</string>
     <string name="side_button">Navigasyon düğmesi</string>
+    <string name="restart">OllO’yu yeniden başlat</string>
+    <string name="restart_hint">Uygulamayı kapatıp tekrar açar</string>
 </resources>

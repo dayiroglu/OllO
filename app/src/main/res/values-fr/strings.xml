@@ -537,4 +537,6 @@
     <string name="card_motion_hint">Façon de changer de carte</string>
     <string name="range_card_use">Conso</string>
     <string name="side_button">Bouton de navigation</string>
+    <string name="restart">Redémarrer OllO</string>
+    <string name="restart_hint">Ferme l’application et la rouvre</string>
 </resources>

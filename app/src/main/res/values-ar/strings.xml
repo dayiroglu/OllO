@@ -537,4 +537,6 @@
     <string name="card_motion_hint">طريقة تبديل البطاقات</string>
     <string name="range_card_use">الاستهلاك</string>
     <string name="side_button">زر الملاحة</string>
+    <string name="restart">إعادة تشغيل OllO</string>
+    <string name="restart_hint">يغلق التطبيق ويفتحه من جديد</string>
 </resources>
