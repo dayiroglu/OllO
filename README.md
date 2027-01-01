@@ -38,7 +38,7 @@ Colorful and Scene are for landscape screens.
 
 ## Scene theme
 
-- **5 roads:** steppe, city, nature, village, forest, each by day, at dusk and at night
+- **7 roads:** steppe, steppe 2, city, city 2, nature, village, forest, each by day, at dusk and at night
 - **15 cars** (hatchback, sedan, SUV) in **8 colours**, with your own number plate
 - **Weather effects:** rain, snow, fog and overcast, following the forecast automatically or chosen by hand
 - The road moves with your speed

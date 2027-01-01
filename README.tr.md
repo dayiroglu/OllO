@@ -38,7 +38,7 @@ Renkli ve Sahne yatay ekran içindir.
 
 ## Sahne teması
 
-- **5 yol:** bozkır, şehir, doğa, köy, orman; her biri gündüz, gün batımı ve gece
+- **7 yol:** bozkır, bozkır 2, şehir, şehir 2, doğa, köy, orman; her biri gündüz, gün batımı ve gece
 - **15 araç** (hatchback, sedan, SUV), **8 renk** ve kendi plakanız
 - **Hava efektleri:** yağmur, kar, sis ve kapalı hava; hava durumuna göre otomatik ya da elle seçilir
 - Yol, hızınıza göre akar
