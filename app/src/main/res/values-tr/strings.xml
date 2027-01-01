@@ -462,7 +462,7 @@
     <string name="voice_nav">Rota: %s</string>
     <string name="voice_call">Aranıyor: %s</string>
     <string name="voice_contacts">Rehbere izin ver, sonra tekrar söyle</string>
-    <string name="voice_help">Şunları söyleyebilirsin:\n“saat kaç”, “hava durumu”, “yol bilgisi”, “menzil”, “bakım”\n“annemi ara”, “havalimanına götür”, “YouTube aç”\n“sonraki şarkı”, “sesi kıs”, “gece modu”</string>
+    <string name="voice_help">Şunları söyleyebilirsin:\n“saat kaç”, “hava durumu”, “yol bilgisi”, “menzil”, “bakım”\n“annemi ara”, “havalimanına götür”, “YouTube aç”\n“sonraki şarkı”, “sesi kıs”, “gece modu”\n“aracı mavi yap”, “havayı bulutlu yap”, “yolu şehir yap”, “renkli tema”, “… şarkısını aç”</string>
     <string name="radio_star">Favoriye al</string>
     <string name="radio_unstar">Favoriden çıkar</string>
     <string name="radio_no_starred">Favoriye almak için radyoya basılı tut</string>

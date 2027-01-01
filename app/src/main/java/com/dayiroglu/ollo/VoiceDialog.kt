@@ -12,6 +12,7 @@ import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.view.View
 import android.view.Window
 import android.widget.ImageView
@@ -82,13 +83,23 @@ class VoiceDialog(private val activity: Activity, private val meaning: (String) 
         restore()
     }
 
-    /** Reads an answer aloud where the device can; the words stay on screen either way. */
-    private fun say(words: String) {
+    /**
+     * Reads an answer aloud where the device can; the words stay on screen either way. [started]
+     * and [done] tell how far the reading is.
+     */
+    private fun say(words: String, started: () -> Unit, done: () -> Unit) {
         voice?.shutdown()
         voice = TextToSpeech(activity) { status ->
             val speech = voice
             if (status != TextToSpeech.SUCCESS || speech == null) return@TextToSpeech
             speech.language = Locale.forLanguageTag(activity.getString(R.string.voice_language))
+            speech.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                override fun onStart(id: String?) = started()
+                override fun onDone(id: String?) = done()
+
+                @Deprecated("Deprecated in Java")
+                override fun onError(id: String?) = Unit
+            })
             speech.speak(words, TextToSpeech.QUEUE_FLUSH, null, "ollo")
         }
     }
@@ -171,16 +182,35 @@ class VoiceDialog(private val activity: Activity, private val meaning: (String) 
         text(R.id.voice_title, "“$said”")
         if (found.answer) {
             text(R.id.voice_detail, found.label)
-            say(found.label)
         } else text(R.id.voice_detail, "✓  " + found.label)
-        val wait = if (found.answer) (2500 + found.label.length * 80L).coerceAtMost(15_000) else found.hold
-        dialog.findViewById<View>(R.id.voice_mic).postDelayed({
-            if (!dialog.isShowing) return@postDelayed
+        val view = dialog.findViewById<View>(R.id.voice_mic)
+        var finished = false
+        val finish = Runnable {
+            if (finished || !dialog.isShowing) return@Runnable
+            finished = true
             // The old sound comes back first, so the command has the last word.
             restore()
             dialog.dismiss()
             found.action()
-        }, wait)
+        }
+        if (!found.answer) {
+            view.postDelayed(finish, found.hold)
+            return
+        }
+        // Long enough to be read, for a device that cannot speak. While it speaks the window
+        // stays until the last word is said.
+        view.postDelayed(finish, (3000 + found.label.length * 90L).coerceAtMost(20_000))
+        say(found.label, started = {
+            view.post {
+                view.removeCallbacks(finish)
+                view.postDelayed(finish, 90_000)
+            }
+        }, done = {
+            view.post {
+                view.removeCallbacks(finish)
+                view.postDelayed(finish, 900)
+            }
+        })
     }
 
     companion object {

@@ -117,6 +117,26 @@ object VoiceParser {
         return result.replace(Regex("[^\\p{L}\\p{M}\\p{N} ]"), " ").trim().replace(Regex(" +"), " ")
     }
 
+    /**
+     * A wish to hear something. [words] is what is left without the asking words, [song] says
+     * that a song was spoken of and [clear] that it cannot mean opening an app.
+     */
+    data class Request(val words: String, val song: Boolean, val clear: Boolean)
+
+    fun request(spoken: String, language: String): Request? {
+        val table = WORDS[language] ?: WORDS.getValue("en")
+        val words = normalize(spoken, language).split(' ').filter { it.isNotEmpty() }
+        fun matches(word: String, key: String) =
+            table.getValue(key).split(' ').any { if (it.endsWith("$")) word == it.dropLast(1) else word.startsWith(it) }
+        fun has(key: String) = words.any { matches(it, key) }
+        if (has("radio") || has("station") || has("stop") || has("next") || has("previous")) return null
+        if (!has("play") && !has("open")) return null
+        val rest = words.filter {
+            !matches(it, "play") && !matches(it, "open") && !matches(it, "music") && !matches(it, "song")
+        }
+        return Request(rest.joinToString(" "), has("song"), has("play") || has("song"))
+    }
+
     /** [radioOn] decides what "next" and "stop" mean when the sentence does not say. */
     fun parse(spoken: String, language: String, stations: List<String>, radioOn: Boolean): Command? {
         val table = WORDS[language] ?: WORDS.getValue("en")

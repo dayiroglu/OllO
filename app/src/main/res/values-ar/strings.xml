@@ -462,7 +462,7 @@
     <string name="voice_nav">الطريق إلى %s</string>
     <string name="voice_call">جارٍ الاتصال بـ %s</string>
     <string name="voice_contacts">اسمح بجهات الاتصال ثم أعد الأمر</string>
-    <string name="voice_help">يمكنك القول:\n«كم الساعة»، «الطقس»، «الرحلة»، «المدى»، «الصيانة»\n«اتصل بأمي»، «خذني إلى المطار»، «افتح YouTube»\n«الأغنية التالية»، «اخفض الصوت»</string>
+    <string name="voice_help">يمكنك القول:\n«كم الساعة»، «الطقس»، «الرحلة»، «المدى»، «الصيانة»\n«اتصل بأمي»، «خذني إلى المطار»، «افتح YouTube»\n«الأغنية التالية»، «اخفض الصوت»\n“اجعل السيارة زرقاء”، “اجعل الطقس غائما”</string>
     <string name="radio_star">أضف إلى المفضلة</string>
     <string name="radio_unstar">أزل من المفضلة</string>
     <string name="radio_no_starred">اضغط مطولاً على محطة لإضافتها</string>

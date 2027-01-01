@@ -2,11 +2,13 @@ package com.dayiroglu.ollo
 
 import android.Manifest
 import android.app.Activity
+import android.app.SearchManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.ContactsContract.CommonDataKinds.Phone
+import android.provider.MediaStore
 import android.provider.Settings
 import android.text.format.DateFormat
 import android.widget.Toast
@@ -31,11 +33,90 @@ class VoiceActions(private val activity: Activity, private val fuel: () -> FuelP
     }
 
     fun understand(spoken: String, language: String): VoiceDialog.Outcome? {
+        VoiceChange.parse(spoken, language)?.let { return change(it) }
         val ask = VoiceMore.parse(spoken, language)
         // "Go to the map" or "call radio" name a part of OllO, not a place or a person.
         val own = ask != null && ask.value.isNotEmpty() && ask.value.split(' ').size <= 2 &&
             VoiceParser.parse(ask.value, language, emptyList(), false) != null
-        return (if (ask != null && !own) run(ask) else null) ?: app(spoken, language)
+        return (if (ask != null && !own) run(ask) else null)
+            ?: song(spoken, language, sure = true) ?: app(spoken, language) ?: song(spoken, language, sure = false)
+    }
+
+    private fun change(change: VoiceChange.Change): VoiceDialog.Outcome {
+        val prefs = Look.prefs(activity)
+        fun outcome(words: String, action: () -> Unit) = VoiceDialog.Outcome(words, hold = 1600) {
+            action()
+            activity.recreate()
+        }
+        if (change.kind == VoiceChange.Kind.THEME) {
+            val item = listOf(null, License.THREE, License.SCENE)[change.value]
+            val name = text(listOf(R.string.theme_classic, R.string.theme_three, R.string.theme_scene)[change.value])
+            if (item != null && !License.unlocked(activity, item)) return answer(name + ": " + text(R.string.theme_locked))
+            return outcome(name) {
+                Theme3D.choose(activity, item === License.THREE)
+                Scene.choose(activity, item === License.SCENE)
+            }
+        }
+        if (!License.unlocked(activity, License.SCENE)) {
+            return answer(text(R.string.theme_scene) + ": " + text(R.string.theme_locked))
+        }
+        // The change is kept in any theme; the scene's name says where to look for it.
+        val elsewhere = if (Scene.chosen(activity)) "" else "\n" + text(R.string.theme_scene)
+        fun set(label: Int, value: String, key: String, choice: Int) =
+            outcome(text(label) + "  ·  " + value + elsewhere) { prefs.edit().putInt(key, choice).apply() }
+        val at = change.value
+        return when (change.kind) {
+            VoiceChange.Kind.COLOR -> set(R.string.scene_color, text(Scene.PAINTS[at].name), Scene.COLOR, at)
+            VoiceChange.Kind.CAR -> {
+                val kind = listOf(R.string.car_hatch, R.string.car_sedan, R.string.car_suv)[at]
+                val found = Scene.CARS.indexOfFirst { it.kind == kind && it.number == change.number }
+                    .takeIf { it >= 0 } ?: Scene.CARS.indexOfFirst { it.kind == kind }
+                set(R.string.scene_car, Scene.CARS[found].name(activity), Scene.CAR, found)
+            }
+            VoiceChange.Kind.WEATHER -> {
+                val skies = listOf(R.string.auto, R.string.off, R.string.w_cloudy, R.string.w_rain, R.string.w_snow, R.string.w_fog)
+                set(R.string.scene_weather, text(skies[at]), Scene.WEATHER, at)
+            }
+            VoiceChange.Kind.TIME -> {
+                val times = listOf(R.string.time_auto, R.string.time_day, R.string.time_dusk, R.string.time_night)
+                set(R.string.scene_time, text(times[at]), Scene.TIME, at)
+            }
+            else -> set(R.string.scene_place, text(Scene.PLACES[at].name), Scene.PLACE, at)
+        }
+    }
+
+    /**
+     * "Play such a song": a title or a singer among OllO's own songs, else the sentence that
+     * names a song is handed to the chosen music app to search. [sure] asks for a clear "play"
+     * or "song"; "open" alone may also mean an app.
+     */
+    private fun song(spoken: String, language: String, sure: Boolean): VoiceDialog.Outcome? {
+        val request = VoiceParser.request(spoken, language) ?: return null
+        if (sure && !request.clear) return null
+        val said = " " + VoiceParser.normalize(spoken, language) + " "
+        fun named(name: String): Int {
+            val words = VoiceParser.normalize(name.substringBefore('(').substringBefore('['), language)
+            return if (words.length >= 3 && said.contains(" $words")) words.length else 0
+        }
+        val tracks = LocalPlayer.tracks
+        val byTitle = tracks.maxByOrNull { named(it.title) }?.takeIf { named(it.title) > 0 }
+        val track = byTitle ?: tracks.filter { named(it.artist) > 0 }.randomOrNull()
+        if (track != null) {
+            return VoiceDialog.Outcome(listOf(track.title, track.artist).filter { it.isNotEmpty() }.joinToString(" · ")) {
+                LocalPlayer.play(activity, track)
+            }
+        }
+        if (!request.song || request.words.length < 3) return null
+        val player = activity.getSharedPreferences(SettingsActivity.PREFS, Activity.MODE_PRIVATE)
+            .getString("player", null) ?: return null
+        return VoiceDialog.Outcome("♪  " + request.words) {
+            if (RadioPlayer.on) RadioPlayer.stop()
+            launch(
+                Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH).setPackage(player)
+                    .putExtra(MediaStore.EXTRA_MEDIA_FOCUS, "vnd.android.cursor.item/*")
+                    .putExtra(SearchManager.QUERY, request.words)
+            )
+        }
     }
 
     private fun run(ask: VoiceMore.Ask): VoiceDialog.Outcome? {

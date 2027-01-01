@@ -462,7 +462,7 @@
     <string name="voice_nav">Percorso per %s</string>
     <string name="voice_call">Chiamo %s</string>
     <string name="voice_contacts">Consenti i contatti, poi ripeti</string>
-    <string name="voice_help">Puoi dire:\n“che ore sono”, “meteo”, “il mio viaggio”, “autonomia”, “manutenzione”\n“chiama mamma”, “portami all’aeroporto”, “apri YouTube”\n“canzone successiva”, “abbassa il volume”</string>
+    <string name="voice_help">Puoi dire:\n“che ore sono”, “meteo”, “il mio viaggio”, “autonomia”, “manutenzione”\n“chiama mamma”, “portami all’aeroporto”, “apri YouTube”\n“canzone successiva”, “abbassa il volume”\n“rendi l’auto blu”, “rendi il tempo nuvoloso”</string>
     <string name="radio_star">Aggiungi ai preferiti</string>
     <string name="radio_unstar">Rimuovi dai preferiti</string>
     <string name="radio_no_starred">Tieni premuta una radio per aggiungerla</string>
