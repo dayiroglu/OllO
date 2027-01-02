@@ -47,7 +47,16 @@ object HomeMiddle {
         val screen = activity.resources.displayMetrics
         val roomy = !Scene.on && screen.widthPixels < screen.heightPixels * 1.95f
         val reach = if (roomy) -dp(activity, 24f) else 0
-        if (roomy) column.clipChildren = false
+        // The wider greeting and keys stand out of the column, so neither it nor what holds it
+        // up to the cockpit page may cut them off.
+        if (roomy) {
+            var holder: View? = column
+            while (holder is ViewGroup) {
+                holder.clipChildren = false
+                if (holder is CircleFrame) break
+                holder = holder.parent as? View
+            }
+        }
         fun wide(height: Float, top: Float) = LinearLayout.LayoutParams(-1, dp(activity, height)).apply {
             topMargin = dp(activity, top)
             marginStart = reach

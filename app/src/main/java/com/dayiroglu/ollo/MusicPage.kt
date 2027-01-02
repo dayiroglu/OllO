@@ -91,17 +91,11 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
         })
         for (id in intArrayOf(R.id.music_middle, R.id.song)) {
             activity.findViewById<View>(id).apply {
-                setOnClickListener {
-                    // Another app's song can only be read once OllO may see it. The music app
-                    // itself is picked in the settings.
-                    if (!allowed && !LocalPlayer.last) try {
-                        activity.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
-                    } catch (e: Exception) {
-                        Toast.makeText(activity, R.string.not_found, Toast.LENGTH_SHORT).show()
-                    }
-                }
+                setOnClickListener { openPlayer() }
             }
         }
+        // The song card in the middle of the Colorful and Scene home pages.
+        (homeSong.parent?.parent as? View)?.takeIf { it.tag == "home_card" }?.setOnClickListener { openPlayer() }
         // Anywhere on the card, apart from the buttons and the seek bar.
         val card = (activity.findViewById<View>(R.id.page_music) as ViewGroup).getChildAt(0)
         for (view in listOf(card, disc, dial, box, activity.findViewById(R.id.music_middle), activity.findViewById(R.id.song))) {
@@ -147,6 +141,26 @@ class MusicPage(private val activity: Activity, private val recolor: () -> Unit)
             this.play.postDelayed({ update() }, 300)
         }
         activity.findViewById<View>(R.id.music_next).setOnClickListener { skip(1, KeyEvent.KEYCODE_MEDIA_NEXT) }
+    }
+
+    /** A tap in the middle of a music card: the app the driver picked in the settings. */
+    private fun openPlayer() {
+        // Another app's song can only be read once OllO may see it.
+        if (!allowed && !LocalPlayer.last) {
+            try {
+                activity.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+                return
+            } catch (e: Exception) {
+                // A head unit without that screen still gets its music app.
+            }
+        }
+        val chosen = chosenPlayer()
+        if (chosen != null && activity.packageManager.getLaunchIntentForPackage(chosen) != null) {
+            if (RadioPlayer.on) RadioPlayer.stop()
+            launch(chosen)
+        } else activity.startActivity(
+            Intent(activity, SettingsActivity::class.java).putExtra(SettingsActivity.PAGE, R.id.tab_music)
+        )
     }
 
     /** For the voice commands. */
