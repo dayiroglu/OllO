@@ -74,6 +74,8 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // A screen made from nothing, not again for a new look: the gauge greets, even if the process lived on.
+        if (savedInstanceState == null) SpeedGaugeView.greeted = false
         Autoplay.start(this)
         look = Look.signature(this)
         Theme3D.start(this)
@@ -310,6 +312,8 @@ class MainActivity : Activity() {
     }
 
     private var shown = false
+    /** When the screen was switched off with OllO in front, else 0. */
+    private var sleptAt = 0L
     private var steeringAt = 0L
 
     /** Wheel buttons that arrive as a broadcast, also while another app is in front. */
@@ -355,6 +359,12 @@ class MainActivity : Activity() {
     override fun onStart() {
         super.onStart()
         shown = true
+        // A head unit often only sleeps with the ignition off; waking it is a start for the driver.
+        if (sleptAt > 0 && SystemClock.elapsedRealtime() - sleptAt > 60_000) {
+            SpeedGaugeView.greeted = false
+            findViewById<SpeedGaugeView>(R.id.gauge)?.greetAgain()
+        }
+        sleptAt = 0
         trip.start()
         TripService.sync(this)
         Obd.watch(this, this) { state ->
@@ -389,6 +399,8 @@ class MainActivity : Activity() {
 
     override fun onStop() {
         shown = false
+        val power = getSystemService(POWER_SERVICE) as android.os.PowerManager
+        if (!power.isInteractive) sleptAt = SystemClock.elapsedRealtime()
         Obd.unwatch(this)
         music.stop()
         radio.stop()

@@ -42,8 +42,15 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
     /** The part of the ring that is filled; it glides towards the speed. */
     private var filled = 0f
 
-    /** When the greeting sweep began, 0 while it has not. */
-    private var greetingFrom = 0L
+    /** How far the greeting sweep has come, and the frame it was last drawn at. */
+    private var greetingAt = 0L
+    private var greetingFrame = 0L
+
+    fun greetAgain() {
+        greetingAt = 0L
+        greetingFrame = 0L
+        invalidate()
+    }
 
     /**
      * Once after OllO is opened the needle runs up to the end of the dial and back.
@@ -58,9 +65,11 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         }
         // Not behind a dialog or the opening animation of the system.
         if (!hasWindowFocus()) return 0f
+        // Counted frame by frame: while a slow start holds the screen up, the sweep waits.
         val now = SystemClock.uptimeMillis()
-        if (greetingFrom == 0L) greetingFrom = now
-        val at = now - greetingFrom - GREET_WAIT
+        if (greetingFrame > 0L) greetingAt += (now - greetingFrame).coerceAtMost(50L)
+        greetingFrame = now
+        val at = greetingAt - GREET_WAIT
         postInvalidateOnAnimation()
         return when {
             at < 0 -> 0f
@@ -372,7 +381,7 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
 
     private companion object {
         const val NEON = "gauge_neon"
-        const val GREET_WAIT = 600L
+        const val GREET_WAIT = 900L
         const val GREET_UP = 1200L
         const val GREET_HOLD = 250L
         const val GREET_DOWN = 1100L
