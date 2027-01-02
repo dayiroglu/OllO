@@ -9,9 +9,6 @@ object Backup {
     const val NAME = "OllO-backup.json"
     private val FILES = listOf("settings", "car", "maintenance", "fuel", "radio", "phone", "browser", "weather")
 
-    /** These point at files on this device only. */
-    private val LOCAL = setOf("offline_map", "offline_name", "map_download", "map_download_name")
-
     private fun prefs(context: Context, name: String) = context.getSharedPreferences(name, Context.MODE_PRIVATE)
 
     fun write(context: Context): String {
@@ -19,7 +16,6 @@ object Backup {
         for (file in FILES) {
             val values = JSONObject()
             for ((key, value) in prefs(context, file).all) {
-                if (key in LOCAL) continue
                 val (type, stored) = when (value) {
                     is Boolean -> "b" to value
                     is Int -> "i" to value
@@ -46,9 +42,8 @@ object Backup {
             val values = data.getJSONObject(file)
             val current = prefs(context, file)
             val edit = current.edit()
-            current.all.keys.filter { it !in LOCAL }.forEach { edit.remove(it) }
+            current.all.keys.forEach { edit.remove(it) }
             for (key in values.keys()) {
-                if (key in LOCAL) continue
                 val pair = values.getJSONArray(key)
                 when (pair.getString(0)) {
                     "b" -> edit.putBoolean(key, pair.getBoolean(1))

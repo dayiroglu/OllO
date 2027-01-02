@@ -14,7 +14,7 @@
 - **Müzik:** müzik uygulamanızı yönetir ya da cihazdaki ve USB’deki şarkıları kendi oynatıcısıyla çalar
 - **İnternet radyosu** ve favori istasyonlar
 - Kokpit içinde **web tarayıcı**, kısayollar ve yakınlaştırma
-- **Harita:** yol tarifli çevrimiçi harita ve çevrimdışı `.map` dosyaları
+- **Harita:** yol tarifli çevrimiçi harita
 - **Telefon:** son aramalar, favoriler ve tuş takımı. Araç ekranı kendisi arayamıyorsa numara aracın telefon uygulamasına gönderilir
 - **Araç bakımı:** tarihe veya kilometreye göre hatırlatma, yakıt takibi ve menzil
 - **Hava durumu:** bulunduğunuz yer veya seçtiğiniz şehir
@@ -38,7 +38,7 @@ Renkli ve Sahne yatay ekran içindir.
 
 ## Sahne teması
 
-- **7 yol:** bozkır, bozkır 2, şehir, şehir 2, doğa, köy, orman; her biri gündüz, gün batımı ve gece
+- **5 yol:** bozkır, şehir, doğa, köy, orman; her biri gündüz, gün batımı ve gece
 - **15 araç** (hatchback, sedan, SUV), **8 renk** ve kendi plakanız
 - **Hava efektleri:** yağmur, kar, sis ve kapalı hava; hava durumuna göre otomatik ya da elle seçilir
 - Yol, hızınıza göre akar

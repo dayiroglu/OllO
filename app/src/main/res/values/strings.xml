@@ -268,19 +268,7 @@
     <string name="icon_small">Small</string>
     <string name="icon_normal">Normal</string>
     <string name="icon_large">Large</string>
-    <string name="offline_map">Offline map</string>
-    <string name="map_file">Map file</string>
-    <string name="map_file_hint">A .map file on the device or a USB stick: the map then works without internet</string>
     <string name="map_none">None</string>
-    <string name="map_download">Download map</string>
-    <string name="map_download_hint">Pick your country: free OpenStreetMap maps (mapsforge) that work offline</string>
-    <string name="map_where">Where can I get maps?</string>
-    <string name="map_where_hint">Free OpenStreetMap maps by country</string>
-    <string name="map_browse">Choose a file…</string>
-    <string name="map_bad">This map file could not be opened</string>
-    <string name="map_download_failed">The map could not be downloaded</string>
-    <string name="map_cancel">Cancel the download?</string>
-    <string name="map_loading">Loading the list…</string>
     <string name="tab_vehicle">Vehicle</string>
     <string name="section_info">Details</string>
     <string name="section_units">Units</string>
@@ -437,7 +425,6 @@
     <string name="time_dusk">Sunset</string>
     <string name="time_night">Night</string>
     <string name="scene_steppe">Steppe</string>
-    <string name="scene_steppe2">Steppe 2</string>
     <string name="car_hatch">Hatchback %1$d</string>
     <string name="car_sedan">Sedan %1$d</string>
     <string name="car_suv">SUV %1$d</string>
@@ -451,7 +438,6 @@
     <string name="color_silver">Silver</string>
     <string name="color_grey">Grey</string>
     <string name="scene_city">City</string>
-    <string name="scene_city2">City 2</string>
     <string name="scene_nature">Nature</string>
     <string name="theme_classic_about">Classic OllO, all cockpit cards open.</string>
     <string name="theme_three_about">Classic in colour, with trip and compass.</string>

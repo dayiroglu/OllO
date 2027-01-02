@@ -14,7 +14,7 @@ English · [Türkçe](README.tr.md)
 - **Music:** controls your music app, or plays songs from the device and USB with its own player
 - **Internet radio** with favourite stations
 - **Web browser** inside the cockpit, with shortcuts and zoom
-- **Map:** online map with directions, and offline `.map` files
+- **Map:** online map with directions
 - **Phone:** recent calls, favourites and keypad. If the head unit cannot call by itself, the number goes to the car's phone app
 - **Vehicle care:** maintenance reminders by date or distance, fuel log and range
 - **Weather** for your location or a chosen city
@@ -38,7 +38,7 @@ Colorful and Scene are for landscape screens.
 
 ## Scene theme
 
-- **7 roads:** steppe, steppe 2, city, city 2, nature, village, forest, each by day, at dusk and at night
+- **5 roads:** steppe, city, nature, village, forest, each by day, at dusk and at night
 - **15 cars** (hatchback, sedan, SUV) in **8 colours**, with your own number plate
 - **Weather effects:** rain, snow, fog and overcast, following the forecast automatically or chosen by hand
 - The road moves with your speed

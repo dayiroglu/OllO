@@ -268,19 +268,7 @@
     <string name="icon_small">Мелкие</string>
     <string name="icon_normal">Обычные</string>
     <string name="icon_large">Крупные</string>
-    <string name="offline_map">Офлайн-карта</string>
-    <string name="map_file">Файл карты</string>
-    <string name="map_file_hint">Файл .map на устройстве или USB: карта работает без интернета</string>
     <string name="map_none">Нет</string>
-    <string name="map_download">Скачать карту</string>
-    <string name="map_download_hint">Выберите страну: бесплатные офлайн-карты OpenStreetMap (mapsforge)</string>
-    <string name="map_where">Где взять карты?</string>
-    <string name="map_where_hint">Бесплатные карты OpenStreetMap по странам</string>
-    <string name="map_browse">Выбрать файл…</string>
-    <string name="map_bad">Не удалось открыть файл карты</string>
-    <string name="map_download_failed">Не удалось скачать карту</string>
-    <string name="map_cancel">Отменить загрузку?</string>
-    <string name="map_loading">Загрузка списка…</string>
     <string name="tab_vehicle">Автомобиль</string>
     <string name="section_info">Сведения</string>
     <string name="section_units">Единицы</string>
@@ -437,7 +425,6 @@
     <string name="time_dusk">Закат</string>
     <string name="time_night">Ночь</string>
     <string name="scene_steppe">Степь</string>
-    <string name="scene_steppe2">Степь 2</string>
     <string name="car_hatch">Хэтчбек %1$d</string>
     <string name="car_sedan">Седан %1$d</string>
     <string name="car_suv">Внедорожник %1$d</string>
@@ -451,7 +438,6 @@
     <string name="color_silver">Серебристый</string>
     <string name="color_grey">Серый</string>
     <string name="scene_city">Город</string>
-    <string name="scene_city2">Город 2</string>
     <string name="scene_nature">Природа</string>
     <string name="theme_classic_about">Классический OllO, все карточки открыты.</string>
     <string name="theme_three_about">Классика в цвете, плюс поездка и компас.</string>

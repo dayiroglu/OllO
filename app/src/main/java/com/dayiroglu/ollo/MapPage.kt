@@ -19,9 +19,6 @@ import org.json.JSONObject
 class MapPage(private val activity: Activity) {
     private val frame = activity.findViewById<FrameLayout>(R.id.map_frame)
     private var web: WebView? = null
-    private var offline: OfflineMapView? = null
-    /** The map file the page was made for. */
-    private var source: String? = null
     private var last: Location? = null
     /** The page could not load its parts, so it is made again next time. */
     private var broken = false
@@ -32,7 +29,6 @@ class MapPage(private val activity: Activity) {
     fun wide() {
         if (!animated()) return
         web?.evaluateJavascript("window.wide&&wide()", null)
-        offline?.wide()
     }
 
     /** Comes from a wide view down to the car. */
@@ -40,7 +36,6 @@ class MapPage(private val activity: Activity) {
         if (!animated()) return
         // A page still loading ignores this; it was told in its options.
         web?.evaluateJavascript("window.approach&&approach()", null)
-        offline?.approach()
     }
 
     /** Makes the map before it is asked for, so that its card opens with the map already there. */
@@ -49,7 +44,7 @@ class MapPage(private val activity: Activity) {
         val network = activity.getSystemService(Activity.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
         @Suppress("DEPRECATION")
         val online = network.activeNetworkInfo?.isConnected == true
-        if (online || OfflineMaps.chosen(activity) != null) open()
+        if (online) open()
     }
 
     /**
@@ -66,7 +61,6 @@ class MapPage(private val activity: Activity) {
     init {
         Web.round(frame)
         frame.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-            keepInPlace()
             frame.post { fit() }
         }
     }
@@ -80,20 +74,7 @@ class MapPage(private val activity: Activity) {
         narrow = frame.height
         hidden = extra
         view.layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, height)
-        offline?.hide(narrow, height)
-        keepInPlace()
         restyle()
-    }
-
-    /** The native parts over the offline map stay where they were while the cockpit is wider. */
-    private fun keepInPlace() {
-        val overlays = offline?.overlays ?: return
-        if (narrow == 0) return
-        val grown = (frame.height - narrow).coerceAtLeast(0).toFloat()
-        overlays.forEach {
-            val gravity = (it.layoutParams as FrameLayout.LayoutParams).gravity and Gravity.VERTICAL_GRAVITY_MASK
-            it.translationY = if (gravity == Gravity.BOTTOM) -grown else -grown / 2
-        }
     }
 
     /**
@@ -110,7 +91,7 @@ class MapPage(private val activity: Activity) {
         view.scaleY = scale
     }
 
-    private fun shown(): View? = web ?: offline?.view
+    private fun shown(): View? = web
 
     private val prefs = activity.getSharedPreferences(SettingsActivity.PREFS, Activity.MODE_PRIVATE)
     private var wanted = false
@@ -134,7 +115,6 @@ class MapPage(private val activity: Activity) {
         if (shown() != null) return
         hidden = 0
         frame.post { fit() }
-        source = OfflineMaps.chosen(activity)
         if (!live()) {
             frame.removeAllViews()
             frame.addView(TextView(activity).apply {
@@ -144,7 +124,6 @@ class MapPage(private val activity: Activity) {
             })
             return
         }
-        source?.let { if (openOffline(it)) return }
         val view = Web.create(activity) ?: return
         web = view
         view.settings.userAgentString = view.settings.userAgentString + " OllO car launcher"
@@ -168,20 +147,6 @@ class MapPage(private val activity: Activity) {
         view.loadDataWithBaseURL("https://ollo.invalid/", html, "text/html", "utf-8", null)
     }
 
-    private fun openOffline(file: String): Boolean = try {
-        val start = last ?: lastKnown()
-        last = start
-        val made = OfflineMapView(activity, file, start)
-        offline = made
-        frame.removeAllViews()
-        frame.addView(made.view, FrameLayout.LayoutParams(-1, -1))
-        made.overlays.forEach { frame.addView(it) }
-        true
-    } catch (e: Exception) {
-        Toast.makeText(activity, R.string.map_bad, Toast.LENGTH_LONG).show()
-        false
-    }
-
     private fun lastKnown(): Location? = try {
         val manager = activity.getSystemService(Activity.LOCATION_SERVICE) as LocationManager
         manager.getProviders(true).mapNotNull { manager.getLastKnownLocation(it) }.maxByOrNull { it.time }
@@ -191,7 +156,6 @@ class MapPage(private val activity: Activity) {
 
     fun move(location: Location) {
         last = location
-        offline?.move(location)
         val bearing = if (location.hasBearing() && location.speed > 1.5f) location.bearing.toString() else "null"
         val speed = location.speed * 3.6f
         web?.evaluateJavascript("window.move&&move(${location.longitude},${location.latitude},$bearing,$speed)", null)
@@ -203,9 +167,7 @@ class MapPage(private val activity: Activity) {
 
     /** Picks up settings changed meanwhile. */
     fun resume() {
-        OfflineMaps.progress(activity)
-        // Another file or different options: the offline map is simply made again.
-        if (!live() || offline != null || source != OfflineMaps.chosen(activity)) destroy()
+        if (!live()) destroy()
         if (wanted) open()
         web?.onResume()
         web?.evaluateJavascript("window.apply&&apply(${options()})", null)
@@ -218,8 +180,6 @@ class MapPage(private val activity: Activity) {
         frame.removeAllViews()
         web?.destroy()
         web = null
-        offline?.destroy()
-        offline = null
     }
 
     companion object {

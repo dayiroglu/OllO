@@ -188,8 +188,7 @@ object VoiceChange {
         val change = has(table.verb)
         if (change && has(table.weather)) choice(table.skies)?.let { return Change(Kind.WEATHER, it) }
         if (has(table.scene)) {
-            // "Steppe 2" and "city 2" stand after the first five places.
-            choice(table.places)?.let { return Change(Kind.PLACE, if (it < 2 && number() == 1) it + 5 else it) }
+            choice(table.places)?.let { return Change(Kind.PLACE, it) }
             if (change) choice(table.times)?.let { return Change(Kind.TIME, it) }
         }
         return null

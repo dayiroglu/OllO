@@ -268,19 +268,7 @@
     <string name="icon_small">صغير</string>
     <string name="icon_normal">عادي</string>
     <string name="icon_large">كبير</string>
-    <string name="offline_map">خريطة دون إنترنت</string>
-    <string name="map_file">ملف الخريطة</string>
-    <string name="map_file_hint">ملف .map على الجهاز أو USB: تعمل الخريطة دون إنترنت</string>
     <string name="map_none">لا يوجد</string>
-    <string name="map_download">تنزيل خريطة</string>
-    <string name="map_download_hint">اختر بلدك: خرائط OpenStreetMap مجانية (mapsforge) دون إنترنت</string>
-    <string name="map_where">أين أجد الخرائط؟</string>
-    <string name="map_where_hint">خرائط OpenStreetMap مجانية حسب البلد</string>
-    <string name="map_browse">اختر ملفًا…</string>
-    <string name="map_bad">تعذر فتح ملف الخريطة</string>
-    <string name="map_download_failed">تعذر تنزيل الخريطة</string>
-    <string name="map_cancel">إلغاء التنزيل؟</string>
-    <string name="map_loading">جارٍ تحميل القائمة…</string>
     <string name="tab_vehicle">السيارة</string>
     <string name="section_info">التفاصيل</string>
     <string name="section_units">الوحدات</string>
@@ -437,7 +425,6 @@
     <string name="time_dusk">غروب</string>
     <string name="time_night">ليل</string>
     <string name="scene_steppe">السهوب</string>
-    <string name="scene_steppe2">السهوب 2</string>
     <string name="car_hatch">هاتشباك %1$d</string>
     <string name="car_sedan">سيدان %1$d</string>
     <string name="car_suv">SUV %1$d</string>
@@ -451,7 +438,6 @@
     <string name="color_silver">فضي</string>
     <string name="color_grey">رمادي</string>
     <string name="scene_city">المدينة</string>
-    <string name="scene_city2">المدينة 2</string>
     <string name="scene_nature">الطبيعة</string>
     <string name="theme_classic_about">OllO الكلاسيكي، كل بطاقات القمرة مفتوحة.</string>
     <string name="theme_three_about">الكلاسيكي بالألوان، مع الرحلة والبوصلة.</string>

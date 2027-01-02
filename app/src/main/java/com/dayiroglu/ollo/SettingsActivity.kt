@@ -509,93 +509,6 @@ class SettingsActivity : Activity() {
                 }
                 .show()
         }
-        showOffline(rows)
-    }
-
-    private val progress = Runnable { if (page == R.id.tab_music) refresh() }
-
-    private fun showOffline(rows: SettingsRows) {
-        val percent = OfflineMaps.progress(this)
-        rows.heading(R.string.offline_map)
-        rows.startGroup()
-        rows.value(R.string.map_file, R.string.map_file_hint, OfflineMaps.name(this) ?: getString(R.string.map_none)) {
-            val permission = android.Manifest.permission.READ_EXTERNAL_STORAGE
-            if (android.os.Build.VERSION.SDK_INT <= 29 &&
-                checkSelfPermission(permission) != android.content.pm.PackageManager.PERMISSION_GRANTED
-            ) requestPermissions(arrayOf(permission), STORAGE) else chooseMap()
-        }
-        rows.value(R.string.map_download, R.string.map_download_hint, percent?.let { "$it%" } ?: "") {
-            if (percent == null) browseMaps("") else AlertDialog.Builder(this)
-                .setMessage(R.string.map_cancel)
-                .setPositiveButton(android.R.string.ok) { _, _ ->
-                    OfflineMaps.cancel(this)
-                    refresh()
-                }
-                .setNegativeButton(android.R.string.cancel, null)
-                .show()
-        }
-        rows.value(R.string.map_where, R.string.map_where_hint, "") {
-            val address = "https://" + OfflineMaps.SERVER
-            try {
-                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(address)))
-            } catch (e: Exception) {
-                Toast.makeText(this, address, Toast.LENGTH_LONG).show()
-            }
-        }
-        rows.endGroup()
-        val list = findViewById<View>(R.id.page_map_settings)
-        list.removeCallbacks(progress)
-        if (percent != null) list.postDelayed(progress, 2000)
-    }
-
-    private fun chooseMap() {
-        val files = OfflineMaps.files(this)
-        val names = listOf(getString(R.string.map_none)) +
-            files.map { "${it.name}  ·  ${it.length() / 1_000_000} MB" } + getString(R.string.map_browse)
-        ListDialog.show(this, R.string.map_file, names) {
-            when {
-                it == 0 -> OfflineMaps.choose(this, null, null)
-                it <= files.size -> OfflineMaps.choose(this, files[it - 1].path, files[it - 1].name)
-                else -> try {
-                    val pick = Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
-                    startActivityForResult(pick, MAP_FILE)
-                } catch (e: Exception) {
-                    Toast.makeText(this, R.string.not_found, Toast.LENGTH_SHORT).show()
-                }
-            }
-            refresh()
-        }
-    }
-
-    /** Walks the folders of the download server until a map is picked. */
-    private fun browseMaps(folder: String) {
-        Toast.makeText(this, R.string.map_loading, Toast.LENGTH_SHORT).show()
-        Thread {
-            val entries = try {
-                OfflineMaps.list(applicationContext, folder)
-            } catch (e: Exception) {
-                emptyList()
-            }
-            runOnUiThread {
-                if (isFinishing || isDestroyed) return@runOnUiThread
-                if (entries.isEmpty()) {
-                    Toast.makeText(this, R.string.net_error, Toast.LENGTH_SHORT).show()
-                    return@runOnUiThread
-                }
-                val names = entries.map { entry ->
-                    val name = entry.link.removeSuffix("/").removeSuffix(".map").split('-')
-                        .joinToString(" ") { it.replaceFirstChar(Char::uppercase) }
-                    if (entry.link.endsWith("/")) "$name  ›" else "$name  ·  ${entry.size}"
-                }
-                ListDialog.show(this, R.string.map_download, names) {
-                    val link = folder + entries[it].link
-                    if (link.endsWith("/")) browseMaps(link) else {
-                        OfflineMaps.download(this, link)
-                        refresh()
-                    }
-                }
-            }
-        }.start()
     }
 
     override fun onRequestPermissionsResult(request: Int, permissions: Array<out String>, results: IntArray) {
@@ -605,7 +518,6 @@ class SettingsActivity : Activity() {
         }
         val granted = results.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED
         when (request) {
-            STORAGE -> chooseMap()
             // Without the permission the app's own folder still works.
             BACKUP_SAVE -> saveToFolder()
             BACKUP_LOAD -> if (granted) loadFromFolder() else toast(getString(R.string.restore_failed))
@@ -636,17 +548,6 @@ class SettingsActivity : Activity() {
             if (text == null) toast(getString(R.string.restore_failed)) else confirmRestore(text)
             return
         }
-        if (request != MAP_FILE || result != RESULT_OK || uri == null) return
-        try {
-            contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        } catch (e: SecurityException) {
-            // Readable until the device restarts.
-        }
-        val name = contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
-            ?.use { if (it.moveToFirst()) it.getString(0) else null } ?: uri.lastPathSegment ?: "map"
-        if (name.endsWith(".map", true)) OfflineMaps.choose(this, uri.toString(), name)
-        else Toast.makeText(this, R.string.map_bad, Toast.LENGTH_LONG).show()
-        refresh()
     }
 
     private fun showWeather() {
@@ -700,8 +601,6 @@ class SettingsActivity : Activity() {
     }
 
     companion object {
-        private const val STORAGE = 31
-        private const val MAP_FILE = 32
         private const val BACKUP_SAVE = 33
         private const val BACKUP_LOAD = 34
         const val PAGE = "page"
