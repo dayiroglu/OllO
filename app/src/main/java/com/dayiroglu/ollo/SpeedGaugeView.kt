@@ -381,10 +381,10 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
 
     companion object {
         private const val NEON = "gauge_neon"
-        private const val GREET_WAIT = 900L
-        private const val GREET_UP = 1200L
-        private const val GREET_HOLD = 250L
-        private const val GREET_DOWN = 1100L
+        private const val GREET_WAIT = 2500L
+        private const val GREET_UP = 1500L
+        private const val GREET_HOLD = 400L
+        private const val GREET_DOWN = 1400L
 
         /** Once for each start of the app, not each time the home screen comes back. */
         var greeted = false
