@@ -7,6 +7,7 @@ import android.graphics.LinearGradient
 import android.graphics.Path
 import android.graphics.Shader
 import android.graphics.Paint
+import android.os.SystemClock
 import android.util.AttributeSet
 import android.view.View
 import java.util.Locale
@@ -41,6 +42,45 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
     /** The part of the ring that is filled; it glides towards the speed. */
     private var filled = 0f
 
+    /** When the greeting sweep began, 0 while it has not. */
+    private var greetingFrom = 0L
+
+    /**
+     * Once after OllO is opened the needle runs up to the end of the dial and back.
+     * Answers how far it is along the dial, or null when there is nothing to show.
+     */
+    private fun greeting(): Float? {
+        if (greeted) return null
+        // Not while driving.
+        if ((speed ?: 0) > 5) {
+            greeted = true
+            return null
+        }
+        // Not behind a dialog or the opening animation of the system.
+        if (!hasWindowFocus()) return 0f
+        val now = SystemClock.uptimeMillis()
+        if (greetingFrom == 0L) greetingFrom = now
+        val at = now - greetingFrom - GREET_WAIT
+        postInvalidateOnAnimation()
+        return when {
+            at < 0 -> 0f
+            at < GREET_UP -> ease(at / GREET_UP.toFloat())
+            at < GREET_UP + GREET_HOLD -> 1f
+            at < GREET_UP + GREET_HOLD + GREET_DOWN -> 1f - ease((at - GREET_UP - GREET_HOLD) / GREET_DOWN.toFloat())
+            else -> {
+                greeted = true
+                null
+            }
+        }
+    }
+
+    private fun ease(t: Float) = if (t < 0.5f) 4 * t * t * t else 1 - (2 - 2 * t).let { it * it * it } / 2
+
+    override fun onWindowFocusChanged(hasWindowFocus: Boolean) {
+        super.onWindowFocusChanged(hasWindowFocus)
+        if (hasWindowFocus) invalidate()
+    }
+
     /** The 3D gauge turns into today's trip for a while when tapped. */
     private var trip = false
     private val back = Runnable { showTrip(false) }
@@ -72,7 +112,7 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
             .apply()
     }
 
-    private fun neon() = Look.prefs(context).getBoolean(NEON, false)
+    private fun neon() = Look.prefs(context).getBoolean(NEON, true)
 
     private fun showTrip(value: Boolean) {
         trip = value
@@ -149,16 +189,19 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         val accent = Accent.color(context)
         val light = Look.isLight(context)
         val top = if (Units.mph(context)) 140f else 220f
+        val sweep = greeting()
         val target = ((speed ?: 0) / top).coerceIn(0f, 1f)
         filled += (target - filled) * 0.15f
         if (abs(target - filled) < 0.002f) filled = target else postInvalidateOnAnimation()
+        if (sweep != null) filled = sweep
+        val shown = if (sweep != null && sweep > 0f) (sweep * top).roundToInt().toString() else speed?.toString() ?: "--"
         drawBase(canvas, (filled * 60).roundToInt())
 
         paint.style = Paint.Style.FILL
         paint.isFakeBoldText = true
         paint.color = if (warning) LOW_RED else context.getColor(R.color.text)
         paint.textSize = R3 * 0.46f
-        canvas.drawText(speed?.toString() ?: "--", 145f, 145f + R3 * 0.10f, paint)
+        canvas.drawText(shown, 145f, 145f + R3 * 0.10f, paint)
         paint.color = if (warning) LOW_RED else accent
         paint.textSize = R3 * 0.13f
         canvas.drawText(if (Units.mph(context)) "mph" else "km/h", 145f, 145f + R3 * 0.29f, paint)
@@ -191,9 +234,12 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         val cool = if (light) 0xFF2F7FDB.toInt() else 0xFF56BEF5.toInt()
         val ink = context.getColor(R.color.text)
         val top = if (Units.mph(context)) 160f else 240f
+        val sweep = greeting()
         val target = ((speed ?: 0) / top).coerceIn(0f, 1f)
         filled += (target - filled) * 0.15f
         if (abs(target - filled) < 0.002f) filled = target else postInvalidateOnAnimation()
+        if (sweep != null) filled = sweep
+        val shown = if (sweep != null && sweep > 0f) (sweep * top).roundToInt().toString() else speed?.toString() ?: "--"
         val hot = if (warning) LOW_RED else accent
 
         paint.style = Paint.Style.FILL
@@ -251,7 +297,7 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
         paint.color = if (warning) LOW_RED else ink
         paint.textSkewX = -0.18f
         paint.textSize = 68f
-        canvas.drawText(speed?.toString() ?: "--", 145f, 153f, paint)
+        canvas.drawText(shown, 145f, 153f, paint)
         paint.textSkewX = 0f
         paint.textSize = 20f
         canvas.drawText(if (Units.mph(context)) "mph" else "km/h", 145f, 181f, paint)
@@ -326,5 +372,12 @@ class SpeedGaugeView(context: Context, attrs: AttributeSet?) : View(context, att
 
     private companion object {
         const val NEON = "gauge_neon"
+        const val GREET_WAIT = 600L
+        const val GREET_UP = 1200L
+        const val GREET_HOLD = 250L
+        const val GREET_DOWN = 1100L
+
+        /** Once for each start of the app, not each time the home screen comes back. */
+        var greeted = false
     }
 }
