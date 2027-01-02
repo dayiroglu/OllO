@@ -216,7 +216,7 @@ class SceneView(context: Context) : View(context) {
     }
 
     /**
-     * Wear on the asphalt: a few repaired patches and one sealed crack along the road. They come
+     * Wear on the asphalt: a few repaired patches. They come
      * closer with the lane lines, so the ground under the car is seen to move.
      */
     private fun marks(canvas: Canvas) {
@@ -229,35 +229,25 @@ class SceneView(context: Context) : View(context) {
                 fun t(i: Int) = 2.2f / max(from + mark.points[i + 1], NEAREST)
                 fun x(i: Int) = HORIZON_X + mark.points[i] * t(i)
                 fun y(i: Int) = HORIZON_Y + (1080f - HORIZON_Y) * t(i)
-                if (mark.patch) {
-                    path.reset()
-                    path.moveTo(x(0), y(0))
-                    for (i in 2 until mark.points.size step 2) path.lineTo(x(i), y(i))
-                    path.close()
-                    paint.style = Paint.Style.FILL
-                    paint.color = (112 * fade).toInt() shl 24
-                    canvas.drawPath(path, paint)
-                    // The seam around a patch is darker than the patch.
-                    paint.style = Paint.Style.STROKE
-                    paint.strokeWidth = 3f
-                    paint.color = (80 * fade).toInt() shl 24
-                    canvas.drawPath(path, paint)
-                } else {
-                    paint.style = Paint.Style.STROKE
-                    paint.strokeCap = Paint.Cap.ROUND
-                    paint.color = (170 * fade).toInt() shl 24
-                    for (i in 0 until mark.points.size - 2 step 2) {
-                        paint.strokeWidth = max(17f * t(i), 1f)
-                        canvas.drawLine(x(i), y(i), x(i + 2), y(i + 2), paint)
-                    }
-                }
+                path.reset()
+                path.moveTo(x(0), y(0))
+                for (i in 2 until mark.points.size step 2) path.lineTo(x(i), y(i))
+                path.close()
+                paint.style = Paint.Style.FILL
+                paint.color = (112 * fade).toInt() shl 24
+                canvas.drawPath(path, paint)
+                // The seam around a patch is darker than the patch.
+                paint.style = Paint.Style.STROKE
+                paint.strokeWidth = 3f
+                paint.color = (80 * fade).toInt() shl 24
+                canvas.drawPath(path, paint)
             }
         }
         paint.style = Paint.Style.FILL
     }
 
     /** [points] are pairs: how far beside the middle of the road and how far along the mark. */
-    private class Mark(val patch: Boolean, val at: Float, val long: Float, val points: FloatArray)
+    private class Mark(val at: Float, val long: Float, val points: FloatArray)
 
     private fun lanes(canvas: Canvas) {
         paint.style = Paint.Style.FILL
@@ -549,21 +539,14 @@ class SceneView(context: Context) : View(context) {
             val shape = floatArrayOf(
                 0f, 0f, .32f, -.04f, .68f, .03f, 1f, 0f, 1.04f, .5f, .98f, 1f, .6f, 1.05f, .25f, .97f, 0f, 1f, -.04f, .5f
             )
-            return Mark(true, at, long, FloatArray(shape.size) {
+            return Mark(at, long, FloatArray(shape.size) {
                 if (it % 2 == 0) side + (shape[it] - .5f) * wide else shape[it] * long
-            })
-        }
-
-        private fun crack(at: Float, side: Float, long: Float): Mark {
-            val wander = floatArrayOf(0f, 14f, 22f, 8f, -6f, -18f, -9f, 5f, 19f, 27f, 15f, 2f, -11f, -4f, 10f, 4f)
-            return Mark(false, at, long, FloatArray(wander.size * 2) {
-                if (it % 2 == 0) side + wander[it / 2] else long * (it / 2) / (wander.size - 1)
             })
         }
 
         val MARKS = listOf(
             repair(2f, -150f, 330f, 2.6f),
-            crack(13f, 240f, 6f),
+            repair(13f, 0f, 190f, 1.4f),
             repair(26f, -640f, 300f, 3.2f),
             repair(38f, 180f, 380f, 2f)
         )
