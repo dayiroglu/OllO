@@ -156,6 +156,7 @@ class SceneView(context: Context) : View(context) {
         road?.let { canvas.drawBitmap(it, null, box, paint) }
         sky.clouds(canvas, now)
         headlights(canvas)
+        marks(canvas)
         lanes(canvas)
         signs(canvas)
         sky.veil(canvas, now)
@@ -213,6 +214,50 @@ class SceneView(context: Context) : View(context) {
         paint.shader = null
         paint.xfermode = null
     }
+
+    /**
+     * Wear on the asphalt: a few repaired patches and one sealed crack along the road. They come
+     * closer with the lane lines, so the ground under the car is seen to move.
+     */
+    private fun marks(canvas: Canvas) {
+        for (mark in MARKS) {
+            for (lap in 0..1) {
+                val from = (mark.at - travel + LAP) % LAP + lap * LAP - 6f
+                // Gone below the picture, or not yet to be made out.
+                if (from + mark.long < NEAREST_SEEN || from > FARTHEST) continue
+                val fade = ((FARTHEST - from) / 10f).coerceIn(0f, 1f)
+                fun t(i: Int) = 2.2f / max(from + mark.points[i + 1], NEAREST)
+                fun x(i: Int) = HORIZON_X + mark.points[i] * t(i)
+                fun y(i: Int) = HORIZON_Y + (1080f - HORIZON_Y) * t(i)
+                if (mark.patch) {
+                    path.reset()
+                    path.moveTo(x(0), y(0))
+                    for (i in 2 until mark.points.size step 2) path.lineTo(x(i), y(i))
+                    path.close()
+                    paint.style = Paint.Style.FILL
+                    paint.color = (112 * fade).toInt() shl 24
+                    canvas.drawPath(path, paint)
+                    // The seam around a patch is darker than the patch.
+                    paint.style = Paint.Style.STROKE
+                    paint.strokeWidth = 3f
+                    paint.color = (80 * fade).toInt() shl 24
+                    canvas.drawPath(path, paint)
+                } else {
+                    paint.style = Paint.Style.STROKE
+                    paint.strokeCap = Paint.Cap.ROUND
+                    paint.color = (170 * fade).toInt() shl 24
+                    for (i in 0 until mark.points.size - 2 step 2) {
+                        paint.strokeWidth = max(17f * t(i), 1f)
+                        canvas.drawLine(x(i), y(i), x(i + 2), y(i + 2), paint)
+                    }
+                }
+            }
+        }
+        paint.style = Paint.Style.FILL
+    }
+
+    /** [points] are pairs: how far beside the middle of the road and how far along the mark. */
+    private class Mark(val patch: Boolean, val at: Float, val long: Float, val points: FloatArray)
 
     private fun lanes(canvas: Canvas) {
         paint.style = Paint.Style.FILL
@@ -493,6 +538,35 @@ class SceneView(context: Context) : View(context) {
         const val BEAM_Y = 665f
         const val BEAM_ACROSS = 215f
         const val BEAM_DOWN = 140f
+
+        /** Marks nearer than [NEAREST_SEEN] are below the picture; [NEAREST] keeps the sums small. */
+        const val NEAREST_SEEN = 1.9f
+        const val NEAREST = 1.2f
+        const val FARTHEST = 26f
+
+        private fun repair(at: Float, side: Float, wide: Float, long: Float): Mark {
+            // A rough rectangle, its corners and edges a little out of true.
+            val shape = floatArrayOf(
+                0f, 0f, .32f, -.04f, .68f, .03f, 1f, 0f, 1.04f, .5f, .98f, 1f, .6f, 1.05f, .25f, .97f, 0f, 1f, -.04f, .5f
+            )
+            return Mark(true, at, long, FloatArray(shape.size) {
+                if (it % 2 == 0) side + (shape[it] - .5f) * wide else shape[it] * long
+            })
+        }
+
+        private fun crack(at: Float, side: Float, long: Float): Mark {
+            val wander = floatArrayOf(0f, 14f, 22f, 8f, -6f, -18f, -9f, 5f, 19f, 27f, 15f, 2f, -11f, -4f, 10f, 4f)
+            return Mark(false, at, long, FloatArray(wander.size * 2) {
+                if (it % 2 == 0) side + wander[it / 2] else long * (it / 2) / (wander.size - 1)
+            })
+        }
+
+        val MARKS = listOf(
+            repair(2f, -150f, 330f, 2.6f),
+            crack(13f, 240f, 6f),
+            repair(26f, -640f, 300f, 3.2f),
+            repair(38f, 180f, 380f, 2f)
+        )
 
         const val PLATE_WIDE = 400
         const val PLATE_HIGH = 89
